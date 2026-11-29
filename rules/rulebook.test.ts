@@ -263,3 +263,15 @@ test("606 to 608 and 701.5: Pancake, her sleeping drawing, the refuge, and where
   assert.ok(flat.includes("bites every living player next to it that no rule protects from its bite"));
   assert.ok(flat.indexOf("**701.4**") < flat.indexOf("**701.5**") && flat.indexOf("**701.5**") < flat.indexOf("### 702"));
 });
+test("107.10: a passed proposal or paid commission always goes into the rules, interpreted where needed; 107.7 carries one the night has no time for (the night's APPLY.md and BUILD.md land items under 107.10, and the night reads its presence)", () => {
+  const flat = rulesMd.replace(/\s+/g, " ");
+  assert.match(rulesMd, /^\*\*107\.10\*\*/m);   // moderator/process-day.mjs interpretationAdopted reads exactly this line start
+  assert.ok(flat.includes("**107.10** A passed proposal, or a commission that was paid for, always goes into the rules, its voted words unchanged."));
+  assert.ok(flat.includes("Each added sentence goes in that rule's own clauses, marked as interpreted with the proposal's or ticket's number."));
+  assert.ok(flat.includes("A part that needs a power the game doesn't have yet is in the rules and does nothing until it has it, and the moderator finishes it on a later night."));
+  assert.ok(flat.includes("**107.7** A passed proposal the night runs out of time or budget for (107.5, 107.6) stays passed: the moderator carries it to the next night, where it is applied first."));
+  assert.ok(flat.includes("the moderator reads it as closely as the new text allows (107.10)."));
+  assert.ok(flat.includes("A change whose code and tests can't be made to pass as written is interpreted until they do (107.10)."));
+  assert.ok(flat.includes("A rule it makes that conflicts with one already there gives way to it (108.1)."));
+  assert.ok(flat.indexOf("**107.9**") < flat.indexOf("**107.10**") && flat.indexOf("**107.10**") < flat.indexOf("### 108"));
+});

@@ -102,9 +102,9 @@ Play resumes when processing is done.
 the rule it changes by one.
 
 **107.3** If two passed proposals change the same rule, the moderator redrafts the later one onto the new text. If it
-no longer makes sense, it is not applied (rule 107.7).
+no longer makes sense there, the moderator reads it as closely as the new text allows (107.10).
 
-**107.4** Every rule has code and tests that check it. A change to a rule is made with its code and tests in the same step, and all go live together. A change whose code and tests can't be made to pass is not applied (107.7).
+**107.4** Every rule has code and tests that check it. A change to a rule is made with its code and tests in the same step, and all go live together. A change whose code and tests can't be made to pass as written is interpreted until they do (107.10).
 
 **107.5** Each passed proposal has its own budget: the moderator can spend at most 20 minutes
 [setting: night.apply_minutes] applying it, at medium effort [setting: night.apply_effort]. The budget is separate from
@@ -113,12 +113,14 @@ the deadline in rule 107.6. A proposal that runs over its budget is not applied 
 **107.6** The moderator has until 3:00 am to process the day; a passed proposal not applied by then is not applied
 (rule 107.7). The changes it made must be live by 4:00 am; a change not live by then is not applied either.
 
-**107.7** When a passed proposal is not applied, it goes back to its proposer with the moderator's reason and up to three changes that would fix it, or, when there are none, a suggestion such as splitting it into smaller proposals or simplifying it. The proposer can propose it again on a later day, as it was or with one of those changes (103.1). It is a new proposal (103.2).
+**107.7** A passed proposal the night runs out of time or budget for (107.5, 107.6) stays passed: the moderator carries it to the next night, where it is applied first. When a passed proposal is not applied for any other reason (108.4), it goes back to its proposer with the moderator's reason and up to three changes that would fix it, or, when there are none, a suggestion such as splitting it into smaller proposals or simplifying it. The proposer can propose it again on a later day, as it was or with one of those changes (103.1). It is a new proposal (103.2).
 
 **107.8** When a day is processed, the moderator tags the game's files with that day's number, so the rules in effect
 on any day can be read back.
 
 **107.9** If a passed proposal can't be applied as written because of how Gremlin wrote it (formatting, numbering, a missing setting tag or rule citation), the moderator makes that repair and applies it. A repair never changes what the proposal says. Each repair is listed in the night's report and can be appealed (301).
+
+**107.10** A passed proposal, or a commission that was paid for, always goes into the rules, its voted words unchanged. When it can't be carried out exactly as written, the moderator interprets it: fills in what it leaves unsaid and what it needs to work, such as a timing, a tie-break, a target, the end of a sentence that was cut short or a catalog entry it names, and adds nothing it doesn't need. Each added sentence goes in that rule's own clauses, marked as interpreted with the proposal's or ticket's number. Each interpretation is listed in the night's report, and can be appealed (301) or changed by proposal. A part that needs a power the game doesn't have yet is in the rules and does nothing until it has it, and the moderator finishes it on a later night.
 
 ### 108 When rules conflict [u]
 **108.1** Two rules conflict when they can't both be followed. A core rule prevails over a majority rule. Between two
@@ -360,7 +362,7 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **803.2** Each night, after the proposals that change rules (107.2), the moderator builds the commissions in the queue, in queue order, as far as the night's time allows. Its nights (801.7) are an estimate: a commission can be done sooner, and one the night has no time for waits for the next night.
 
-**803.3** Building a commission adds the entries it makes to the catalog, with the drawing its requester picked, and writes the rules it makes, with their code and tests (107.4). An entry it only uses adds nothing. They go live together, with the night's other changes (107.8), and the commission is Done.
+**803.3** Building a commission adds the entries it makes to the catalog, with the drawing its requester picked, and writes the rules it makes, with their code and tests (107.4). An entry it only uses adds nothing. A rule it makes that conflicts with one already there gives way to it (108.1). They go live together, with the night's other changes (107.8), and the commission is Done.
 
 **803.4** A build that fails is tried again the next night. One the night has no time for, or that waits on the site, is tried the next night and isn't a failure. After 3 failed nights the commission is Failed and goes back to its requester with the reason (107.7).
 
