@@ -380,5 +380,31 @@
     },
     "madeBy": "W5",
     "day": 5
+  },
+  {
+    "id": "C14",
+    "name": "Charlie",
+    "kind": "creature",
+    "attrs": {
+      "hearts": 3,
+      "temper": "neutral"
+    },
+    "flavor": {
+      "coat": "white",
+      "size": "big",
+      "species": "dog",
+      "breed": "Great Pyrenees"
+    },
+    "art": {
+      "saved": [
+        {
+          "key": "c61d8a4b361d2f1e71e906765a33f11a28c37e13ffa55cbabf0034d9ffa193f9",
+          "prompt": "A big, fluffy white Great Pyrenees dog with a thick double coat, a plumed tail and a gentle happy face, standing calmly."
+        }
+      ],
+      "default": "c61d8a4b361d2f1e71e906765a33f11a28c37e13ffa55cbabf0034d9ffa193f9"
+    },
+    "madeBy": "W3",
+    "day": 5
   }
 ]
