@@ -7,6 +7,6 @@
     "test": "node --test \"rules/*.test.ts\""
   },
   "devDependencies": {
-    "promptocracy": "github:busterbenson/promptocracy#33ce3d376bc48ff8fdfe71718421c3bd947cbac3"
+    "promptocracy": "github:busterbenson/promptocracy#b1d1e22682aa49a84005cd192a356bc1473b8cd3"
   }
 }
