@@ -187,7 +187,7 @@ midnight in the old zone.
 ### 402 Eras [m]
 **402.1** The game is played in Eras. The first Era starts on day 1.
 
-**402.2** The first player to reach 100 points wins the Era. [setting: eras.points_to_win] If several players reach it on the same night, the first one given the points wins (401.1, 107.2).
+**402.2** The first player to reach 50 points wins the Era. [setting: eras.points_to_win] If several players reach it on the same night, the first one given the points wins (401.1, 107.2).
 
 **402.3** When a player wins the Era (402.2), the Era ends that night. Everyone's points go back to 0, and the next Era starts the next day. The Era's final scores stay in the history. The winner is the Champion until someone else wins an Era. The Champion names the next Era.
 
