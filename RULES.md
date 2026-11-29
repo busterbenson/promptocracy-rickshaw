@@ -237,6 +237,9 @@ that a move onto it would chart (rule 504.1) is already charted.
 ### 506 Seeing creatures [m]
 **506.1** Every creature on the board is visible to every player, along with the tile it stands on.
 
+### 507 Stinky tiles [m]
+**507.1** A stinky tile can't be moved onto until the next day after a player's piece leaves it.
+
 ## 600. Hearts and creatures
 
 ### 601 Hearts [m]

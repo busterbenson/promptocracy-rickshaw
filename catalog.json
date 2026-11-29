@@ -360,5 +360,25 @@
     },
     "madeBy": "W6",
     "day": 4
+  },
+  {
+    "id": "T2",
+    "name": "Stinky Square",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {
+      "smell": "foul"
+    },
+    "art": {
+      "saved": [
+        {
+          "key": "a7fb786fb6a1bd19ded8a1106c63473c1aad65e3b9be89e639f77a644f233a66",
+          "prompt": "A grassy square tile with green stink fumes rising from it and buzzing flies."
+        }
+      ],
+      "default": "a7fb786fb6a1bd19ded8a1106c63473c1aad65e3b9be89e639f77a644f233a66"
+    },
+    "madeBy": "W5",
+    "day": 5
   }
 ]
