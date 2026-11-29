@@ -366,7 +366,7 @@ that a move onto it would chart (rule 504.1) is already charted.
 ## 900. Actions
 
 ### 901 Grant points [m]
-**901.1** You can propose that another player gets a whole number of points, from 1 to 10.
+**901.1** You can propose that another player gets a whole number of points, from 1 to 10. Your proposal must state, in its own words, an annoying task you have set that player. The points are given only if the proposal passes and is applied (901.3). Voters decide whether the task is annoying.
 
 **901.2** This action touches points (401) and winning (402).
 

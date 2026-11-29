@@ -49,11 +49,17 @@ test("901.3: an applied grant gives the named player the points; a proposal that
   const grant = rules.applyAction(ctx, { type: "grant", params: { to: "p2", amount: 4 }, number: 12, player: "p1" }) as any;
   assert.deepEqual(grant.map((e: any) => [e.player, e.delta]), [["p2", 4]]);
 });
+test("901.1: the annoying task is stated in the proposal's own words and judged by the voters, so applying a passed grant does not check it again", () => {
+  assert.ok(flat.includes("Your proposal must state, in its own words, an annoying task you have set that player."));
+  assert.ok(flat.includes("Voters decide whether the task is annoying."));
+  const out = apply({ to: "p2", amount: 5 }) as any;
+  assert.deepEqual(out.map((e: any) => [e.type, e.player, e.delta]), [["points", "p2", 5]]);
+});
 test("901: a type this game doesn't have is not applied (null, not an empty list)", () => {
   assert.equal(rules.applyAction(makeCtx(), { type: "resurrect", params: {}, number: 3, player: "p1" }), null);
 });
 test("901: the text says what the code does: a whole number of points from 1 to 10, another player, touches 401 and 402", () => {
-  assert.ok(flat.includes("**901.1** You can propose that another player gets a whole number of points, from 1 to 10."));
+  assert.ok(flat.includes("**901.1** You can propose that another player gets a whole number of points, from 1 to 10. Your proposal must state, in its own words, an annoying task you have set that player. The points are given only if the proposal passes and is applied (901.3). Voters decide whether the task is annoying."));
   assert.ok(flat.includes("**901.2** This action touches points (401) and winning (402)."));
   const d: any = rule.actionType!();
   assert.equal(d.params[1].min, 1);

@@ -1,6 +1,7 @@
 // Rule 901, Grant points: an action type (rule 103.5). You propose that another player gets 1 to 10 points; it touches points (401)
 // and winning (402), so it needs the votes of the strictest of them and of rule 901 itself (103.7). The details are checked again when
 // the action is applied (a rule changed tonight may have narrowed them), and an action the rules no longer allow is not applied.
+// The proposal must state an annoying task set for that player (901.1); the voters judge it when they vote, so the code doesn't check it.
 import { defineRule, effects, refuse } from "promptocracy/engine";
 
 const MIN_POINTS = 1, MAX_POINTS = 10;
