@@ -510,5 +510,23 @@
     },
     "madeBy": "W11",
     "day": 6
+  },
+  {
+    "id": "F1",
+    "name": "Notes and Comments",
+    "kind": "feature",
+    "attrs": {},
+    "flavor": {},
+    "art": {
+      "saved": [
+        {
+          "key": "0fdd476cdacedbcfef4cac007312450ba078fd02905795a6c3d382c46265a2bc",
+          "prompt": "A corkboard covered in pinned paper notes and little speech-bubble cards"
+        }
+      ],
+      "default": "0fdd476cdacedbcfef4cac007312450ba078fd02905795a6c3d382c46265a2bc"
+    },
+    "madeBy": "W12",
+    "day": 6
   }
 ]

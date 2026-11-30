@@ -181,6 +181,9 @@ midnight in the old zone.
 
 **206.2** The Flowers are given as the first thing the night does, to each player who is living when the night begins, and they hold them when the next day begins. [interpreted: P27]
 
+### 207 Notes and Comments [m]
+**207.1** Players, Gremlin and Chalant can leave notes on the site and comments replying under any note, and everyone in the game can read them.
+
 ## 300. Proposals and rulings
 
 ### 301 Overruling the moderator [m]
