@@ -213,7 +213,7 @@ test("the rules that had text under their title now state it as clause 1, word f
   assert.ok(flat.includes("**201.1** A game has at most 8 players."), "201");
   assert.ok(flat.includes("**204.1** A player may connect an AI client"), "204");
   assert.ok(flat.includes("**301.1** Any player may appeal a ruling within 24 hours"), "301");
-  assert.ok(flat.includes("**401.1** A player whose proposal passes and is applied gets 10 points when it is applied (rule 107)."), "401");
+  assert.ok(flat.includes("**401.1** A player whose proposal passes and is applied gets 15 points when it is applied (rule 107)."), "401");
   assert.ok(flat.includes("**403.1** If the rules are changed so that further play is impossible,"), "403");
   assert.ok(flat.includes("**501.1** The grid is infinite."), "501");
   assert.ok(flat.includes("**502.1** Tiles are named row first"), "502");

@@ -189,7 +189,7 @@ midnight in the old zone.
 ## 400. Points and winning
 
 ### 401 Points [m]
-**401.1** A player whose proposal passes and is applied gets 10 points when it is applied (rule 107).
+**401.1** A player whose proposal passes and is applied gets 15 points when it is applied (rule 107).
 
 ### 402 Eras [m]
 **402.1** The game is played in Eras. The first Era starts on day 1.
