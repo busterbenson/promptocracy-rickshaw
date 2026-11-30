@@ -242,6 +242,11 @@ that a move onto it would chart (rule 504.1) is already charted.
 ### 507 Stinky tiles [m]
 **507.1** A stinky tile can't be moved onto until the next day after a player's piece leaves it.
 
+### 509 Jostling [m]
+**509.1** At the end of each day, for each living player who is next to another living player (602.2), there is a 15% chance that the other player is moved 1 step in a random direction, onto an unoccupied charted tile.
+
+**509.2** Who is next to whom is taken from where the pieces stand when this rule acts, each pair is rolled in the order players joined, and the direction is picked at random from the steps that lead onto an unoccupied charted tile on the same level; a player with no such step stays where they are. [interpreted: P20]
+
 ## 600. Hearts and creatures
 
 ### 601 Hearts [m]
