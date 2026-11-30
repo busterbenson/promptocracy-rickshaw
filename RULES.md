@@ -252,6 +252,13 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **509.2** Who is next to whom is taken from where the pieces stand when this rule acts, each pair is rolled in the order players joined, and the direction is picked at random from the steps that lead onto an unoccupied charted tile on the same level; a player with no such step stays where they are. [interpreted: P20]
 
+### 510 Treasure chests [m]
+**510.1** At the end of each day on which three living players stand next to each other (602.2), a treasure chest appears on a random unoccupied charted tile 3 steps from one of them, in a random direction. The first living player to reach the chest receives one random treasure from the catalog: an invisible cloak, gold coins or a wish. A wish lets that player choose where to move on the board.
+
+**510.2** The three are found from where the pieces stand when this rule acts, each living and next to the other two on one level; at most one chest appears a night, on a tile picked at random from the charted tiles exactly 3 steps from one of them that no piece, creature or structure is on, none appears when no tile qualifies, and the chest is never placed otherwise (701.5). [interpreted: P28]
+
+**510.3** A living player reaches a chest by moving onto it or by standing on it at night, the treasure is picked at random from the three, and that chest then leaves the board. [interpreted: P28]
+
 ## 600. Hearts and creatures
 
 ### 601 Hearts [m]

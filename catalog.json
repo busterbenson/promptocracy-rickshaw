@@ -406,5 +406,45 @@
     },
     "madeBy": "W3",
     "day": 5
+  },
+  {
+    "id": "S2",
+    "name": "Treasure Chest",
+    "kind": "structure",
+    "attrs": {
+      "size": "1x1"
+    },
+    "madeBy": "P28",
+    "day": 6
+  },
+  {
+    "id": "I2",
+    "name": "Invisible Cloak",
+    "kind": "item",
+    "attrs": {
+      "acquired": "510"
+    },
+    "madeBy": "P28",
+    "day": 6
+  },
+  {
+    "id": "I3",
+    "name": "Gold Coins",
+    "kind": "item",
+    "attrs": {
+      "acquired": "510"
+    },
+    "madeBy": "P28",
+    "day": 6
+  },
+  {
+    "id": "I4",
+    "name": "Wish",
+    "kind": "item",
+    "attrs": {
+      "acquired": "510"
+    },
+    "madeBy": "P28",
+    "day": 6
   }
 ]
