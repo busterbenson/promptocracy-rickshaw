@@ -176,6 +176,11 @@ midnight in the old zone.
 ### 205 The moon [m]
 **205.1** Each day has a moon, which is full, new or neither: the real moon phase on that day's date in the game's time zone (203.1), calculated from the 29.53-day lunar cycle. Other rules can use it as a condition. By itself it changes nothing in play.
 
+### 206 Daily Flowers [m]
+**206.1** At the start of each day, each living player gets 1 Flower (W4).
+
+**206.2** The Flowers are given as the first thing the night does, to each player who is living when the night begins, and they hold them when the next day begins. [interpreted: P27]
+
 ## 300. Proposals and rulings
 
 ### 301 Overruling the moderator [m]
