@@ -259,6 +259,13 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **510.3** A living player reaches a chest by moving onto it or by standing on it at night, the treasure is picked at random from the three, and that chest then leaves the board. [interpreted: P28]
 
+### 511 Flowers on the board [m]
+**511.1** At the start of each day, a Flower (W4) appears on a random unoccupied charted tile. The first living player to move onto that tile picks it up and gets the Flower.
+
+**511.2** The Flower appears at night, when this rule acts, as the Flower lying on the board (a 1x1 structure entry of the catalog), on a tile picked at random from the charted tiles that no piece, creature or structure is on; none appears when no tile qualifies, and it is never placed otherwise (701.5). [interpreted: P33]
+
+**511.3** A living player moves onto that tile by their own move; they then hold one Flower (W4), and the Flower lying there leaves the board. [interpreted: P33]
+
 ## 600. Hearts and creatures
 
 ### 601 Hearts [m]
