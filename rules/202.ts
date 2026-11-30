@@ -1,6 +1,8 @@
 // Rule 202, Your turn: one turn a day each (202.1), and "you move at most once a day" (202.2).
 // ctx.turn.moved is whether the acting player has moved in today's turn. (One prompt a day is kept by the database
 // today; this module owns the move half. Ending a turn and the midnight lock are the engine's own gates, 202.4 and 107.1.)
+// Resetting your move (202.2, P36) is dormant: the engine has no player action that puts a piece back by day and gives its move
+// back, so no reset ever happens here and a second move the same day is still refused.
 import { defineRule, refuse } from "promptocracy/engine";
 
 export default defineRule({

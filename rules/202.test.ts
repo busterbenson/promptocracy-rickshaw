@@ -13,6 +13,12 @@ test("202: a second move the same day is refused with a 409", () => {
   const r = rule.actionAllowed!(makeCtx({ players: [me], turn: { moved: true } }), { ref: "a" }, { kind: "move" });
   assert.deepEqual(r, { error: "You already moved today.", status: 409 });
 });
+test("202.2: resetting your move is dormant: a reset is no action this rule knows, and after a move a second move is still refused", () => {
+  const ctx = makeCtx({ players: [me], turn: { moved: true } });
+  assert.equal(rule.actionAllowed!(ctx, { ref: "a" }, { kind: "reset_move" } as any), null);
+  assert.equal((rule as any).afterAction, undefined);
+  assert.deepEqual(rule.actionAllowed!(ctx, { ref: "a" }, { kind: "move" }), { error: "You already moved today.", status: 409 });
+});
 test("202: having moved does not stop a proposal", () => {
   assert.equal(rule.actionAllowed!(makeCtx({ players: [me], turn: { moved: true } }), { ref: "a" }, { kind: "propose" }), null);
 });
