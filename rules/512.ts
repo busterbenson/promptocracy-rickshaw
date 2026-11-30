@@ -8,13 +8,13 @@ import { defineRule, effects, entryMadeBy } from "promptocracy/engine";
 const pineconeOf = (ctx: any) => entryMadeBy(ctx.catalog, "W11", "item", "Pinecone");
 
 /** The once keys of the 3 start Pinecones: one each, so all 3 reach a player and none reaches them twice. @rule 512.1, 512.3 */
-export const ONCE_KEYS = ["W11-pinecone-1", "W11-pinecone-2", "W11-pinecone-3"];
+export const ONCE_KEYS = ["w11-pinecone-1", "w11-pinecone-2", "w11-pinecone-3"];
 
 /** The 3 start Pinecones for one player. @rule 512.1, 512.2, 512.3 */
-export const startGrants = (ref: string, id: string) => ONCE_KEYS.map((once) => (effects.grant as any)(ref, id, { once }));
+export const startGrants = (ref: string, id: string) => ONCE_KEYS.map((once) => effects.grant(ref, id, 1, { once }));
 
 /** Whether a grant keeps its once key, so the night can't give the Pinecones twice. @rule 512.3 */
-const onceKept = (id: string) => JSON.stringify(startGrants("_", id)[0]).includes(ONCE_KEYS[0]);
+const onceKept = (id: string) => (startGrants("_", id)[0] as any).once === ONCE_KEYS[0];
 
 export default defineRule({
   rule: 512,
