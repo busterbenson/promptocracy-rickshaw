@@ -266,6 +266,19 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **511.3** A living player moves onto that tile by their own move; they then hold one Flower (W4), and the Flower lying there leaves the board. [interpreted: P33]
 
+### 512 Pinecones [m]
+**512.1** Each player has an inventory and starts with 3 Pinecones.
+
+**512.2** Your inventory is the items you hold, and a player who joins gets their 3 Pinecones when they join. [interpreted: W11]
+
+**512.3** A player who was already in the game gets their 3 Pinecones the first night this rule is in effect, and nobody gets them more than once. [interpreted: W11]
+
+### 513 Douglas Fir Trees [m]
+**513.1** A player can spend a Pinecone to place a Douglas Fir Tree on a tile within 1 step of them; the tree stays on that tile.
+
+### 514 Chopping trees [m]
+**514.1** A player within 1 step of a Douglas Fir Tree can chop it down: the tree is destroyed and the player gets 3 Wood.
+
 ## 600. Hearts and creatures
 
 ### 601 Hearts [m]

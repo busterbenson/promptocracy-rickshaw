@@ -456,5 +456,59 @@
     },
     "madeBy": "P33",
     "day": 6
+  },
+  {
+    "id": "I5",
+    "name": "Pinecone",
+    "kind": "item",
+    "attrs": {},
+    "flavor": {},
+    "art": {
+      "saved": [
+        {
+          "key": "2fcaff3f584ce54f05ac9d410d55376adb388f93a4adfd3938b964cab4a37ec1",
+          "prompt": "A brown pinecone with overlapping scales."
+        }
+      ],
+      "default": "2fcaff3f584ce54f05ac9d410d55376adb388f93a4adfd3938b964cab4a37ec1"
+    },
+    "madeBy": "W11",
+    "day": 6
+  },
+  {
+    "id": "I6",
+    "name": "Wood",
+    "kind": "item",
+    "attrs": {},
+    "flavor": {},
+    "art": {
+      "saved": [
+        {
+          "key": "01c54a79b876116db6f30ece5cd57b85d719b907f112ef0d80bcc636c1b9cbfb",
+          "prompt": "A neat stack of cut logs."
+        }
+      ],
+      "default": "01c54a79b876116db6f30ece5cd57b85d719b907f112ef0d80bcc636c1b9cbfb"
+    },
+    "madeBy": "W11",
+    "day": 6
+  },
+  {
+    "id": "I7",
+    "name": "Douglas Fir Tree",
+    "kind": "item",
+    "attrs": {},
+    "flavor": {},
+    "art": {
+      "saved": [
+        {
+          "key": "efa6945a4622f437ad91bc2953a0b6e81f354cb80f841b4f1bc99f5e2d0b26cf",
+          "prompt": "A tall Douglas fir tree with dark green needles standing on a single square of grassy ground."
+        }
+      ],
+      "default": "efa6945a4622f437ad91bc2953a0b6e81f354cb80f841b4f1bc99f5e2d0b26cf"
+    },
+    "madeBy": "W11",
+    "day": 6
   }
 ]
