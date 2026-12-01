@@ -294,6 +294,13 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **515.3** The end of that day is the next night, when this rule acts: who stands on the rainbow is taken from where the pieces stand then, and the rainbow then leaves the board before the next roll. [interpreted: P42]
 
+### 516 Raincloud days [m]
+**516.1** Each day has a 1 in 7 chance to be a raincloud day. On a raincloud day, a raincloud appears on a random charted tile and a golden flower grows on that tile at once. A living player standing on that tile when the raincloud appears gets an umbrella.
+
+**516.2** The chance is rolled at night, when this rule acts, for the day that follows, and the raincloud appears then: it is weather, told in the night's log, not an entry on the board, and its tile is picked at random from the charted tiles that no creature or structure is on; none appears when no tile qualifies. [interpreted: P43]
+
+**516.3** The golden flower is the Golden Flower (a 1x1 structure entry of the catalog), it stays on that tile, and it is never placed otherwise (701.5); the umbrella is the Umbrella (an item of the catalog). [interpreted: P43]
+
 ## 600. Hearts and creatures
 
 ### 601 Hearts [m]

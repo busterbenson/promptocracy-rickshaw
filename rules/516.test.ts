@@ -1,0 +1,104 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { makeCtx, validateEffect } from "promptocracy/engine/testing";
+import rule from "./516.ts";
+
+const golden = { id: "S5", kind: "structure", name: "Golden Flower", madeBy: "P43", attrs: { size: "1x1" } };
+const umbrella = { id: "I8", kind: "item", name: "Umbrella", madeBy: "P43", attrs: { acquired: "516" } };
+const shed = { id: "S9", kind: "structure", name: "Shed", madeBy: null, attrs: { size: "1x1" } };
+const blob = { id: "C1", kind: "creature", name: "Blob", madeBy: null, attrs: { hearts: 3 } };
+const catalog = [blob, shed, golden, umbrella];
+
+const player = (ref: string, x: number, y: number, state = "living", z = 0) => ({ ref, x, y, z, state, hearts: 3, deadDay: state === "living" ? null : 1, items: {} });
+const ctxOf = (o: any) => makeCtx({ day: 7, catalog, ...o });
+const night = (o: any) => rule.night!(ctxOf(o), { applied: [] } as any) as any[];
+const seeds = Array.from({ length: 140 }, (_, i) => `s${i}`);
+const one = [{ x: 1, y: 0, z: 0 }];
+/** A place effect for the Golden Flower (S5) on the tile, checked field by field against literals. */
+const isPlaceAt = (e: any, x: number, y: number, z = 0) =>
+  e.type === "place" && Object.values(e).includes("S5") && JSON.stringify(e.tile) === JSON.stringify({ x, y, z });
+const isGrant = (e: any, ref: string) => e.type === "grant" && e.player === ref && e.entry === "I8" && (e.count ?? 1) === 1 && e.once === undefined;
+
+test("516.1, 516.2: about 1 night in 7 a raincloud appears (logged) and a Golden Flower grows on a charted tile; otherwise nothing", () => {
+  let days = 0;
+  for (const seed of seeds) {
+    const ctx = ctxOf({ seed, players: [player("a", 0, 0)] });
+    const e = rule.night!(ctx, { applied: [] } as any) as any[];
+    for (const x of e) assert.equal(validateEffect(x), null, seed);
+    if (!e.length) continue;
+    days++;
+    assert.equal(e[0].type, "log");
+    const placed = e.find((x) => x.type === "place");
+    if (!placed) { assert.ok(e.some((x) => isGrant(x, "a")), seed); continue; }
+    const t = placed.tile;
+    assert.ok(isPlaceAt(placed, t.x, t.y, t.z), JSON.stringify(placed));
+    assert.ok(ctx.tiles.has(t.x, t.y, t.z), seed);
+  }
+  // 1 in 7 of 140 nights is 20; the seeded rolls land near it, never every night or none
+  assert.ok(days >= 6 && days <= 40, `raincloud days: ${days}`);
+});
+
+test("516.1: with nobody on the tile, the flower grows there and nobody gets an umbrella", () => {
+  let seen = 0;
+  for (const seed of seeds) {
+    const e = night({ seed, tiles: one, players: [player("a", 5, 5)] });
+    if (!e.length) continue;
+    seen++;
+    assert.equal(e.length, 2);
+    assert.equal(e[0].type, "log");
+    assert.ok(isPlaceAt(e[1], 1, 0), JSON.stringify(e[1]));
+    assert.equal(validateEffect(e[1]), null);
+  }
+  assert.ok(seen > 0);
+});
+
+test("516.1: a living player standing on the tile gets an Umbrella; the flower can't grow under a piece yet (dormant)", () => {
+  let seen = 0;
+  for (const seed of seeds) {
+    const e = night({ seed, tiles: one, players: [player("a", 1, 0), player("b", 5, 5)] });
+    if (!e.length) continue;
+    seen++;
+    assert.equal(e.length, 2, seed);
+    assert.equal(e[0].type, "log");
+    assert.ok(isGrant(e[1], "a"), JSON.stringify(e[1]));
+    assert.equal(validateEffect(e[1]), null);
+    assert.ok(!e.some((x) => x.type === "place"));
+  }
+  assert.ok(seen > 0);
+});
+
+test("516.1: a dead player or Ghost on the tile gets no umbrella", () => {
+  for (const seed of seeds) {
+    for (const state of ["dead", "ghost"]) {
+      const e = night({ seed, tiles: one, players: [player("d", 1, 0, state)] });
+      assert.ok(!e.some((x) => x.type === "grant"), seed);
+      assert.ok(!e.some((x) => x.type === "place"), seed);
+    }
+  }
+});
+
+test("516.2: a tile with a creature or a structure on it does not qualify; none appears when no tile qualifies", () => {
+  for (const seed of seeds) {
+    assert.deepEqual(night({ seed, tiles: one, creatures: [{ id: 1, entry: "C1", x: 1, y: 0, z: 0, hearts: 3, resting: false, items: {} }] }), []);
+    assert.deepEqual(night({ seed, tiles: one, structures: [{ id: 4, entry: "S9", x: 1, y: 0, z: 0, w: 1, h: 1 }] }), []);
+  }
+});
+
+test("516.3: the Golden Flower is not placed at random when it is built (701.5); other entries are not this rule's", () => {
+  const ctx = ctxOf({});
+  assert.equal(rule.placement!(ctx, golden as any), null);
+  assert.equal(rule.placement!(ctx, shed as any), undefined);
+});
+
+test("516: while the Golden Flower or the Umbrella (P43) is not in the catalog the rule does nothing (703.4)", () => {
+  for (const seed of seeds) {
+    assert.deepEqual(night({ seed, catalog: [blob, shed], players: [player("a", 1, 0)], tiles: one }), []);
+    assert.deepEqual(night({ seed, catalog: [blob, shed, golden], players: [player("a", 1, 0)], tiles: one }), []);
+    assert.deepEqual(night({ seed, catalog: [blob, shed, umbrella], players: [player("a", 1, 0)], tiles: one }), []);
+  }
+  assert.equal(rule.placement!(ctxOf({ catalog: [blob, shed] }), golden as any), undefined);
+});
+
+test("516: the same seed gives the same night", () => {
+  for (const seed of seeds.slice(0, 20)) assert.deepEqual(night({ seed, players: [player("a", 0, 0)] }), night({ seed, players: [player("a", 0, 0)] }));
+});

@@ -538,5 +538,25 @@
     },
     "madeBy": "P42",
     "day": 7
+  },
+  {
+    "id": "S5",
+    "name": "Golden Flower",
+    "kind": "structure",
+    "attrs": {
+      "size": "1x1"
+    },
+    "madeBy": "P43",
+    "day": 7
+  },
+  {
+    "id": "I8",
+    "name": "Umbrella",
+    "kind": "item",
+    "attrs": {
+      "acquired": "516"
+    },
+    "madeBy": "P43",
+    "day": 7
   }
 ]
