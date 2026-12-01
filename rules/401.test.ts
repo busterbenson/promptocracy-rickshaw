@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { makeCtx } from "promptocracy/engine/testing";
+import { makeCtx, validateEffect } from "promptocracy/engine/testing";
 import rule from "./401.ts";
 
 test("401.1: the proposer of an applied proposal gets 15 points", () => {
@@ -13,4 +13,34 @@ test("401.1: no longer 10 points", () => {
   assert.equal(out.length, 1);
   assert.notEqual(out[0].delta, 10);
   assert.equal(out[0].player, "p2");
+});
+
+const charlie = { id: "C14", kind: "creature", name: "Charlie", madeBy: "W3", attrs: {} };
+const blob = { id: "C1", kind: "creature", name: "Blob", madeBy: null, attrs: {} };
+const player = (ref: string, x: number, y: number, state = "living", z = 0) => ({ ref, x, y, z, state, hearts: 3, deadDay: state === "living" ? null : 1, items: {} });
+const at = (x: number, y: number, entry = "C14", id = 1, z = 0) => ({ id, entry, x, y, z, hearts: 3, resting: false, items: {} });
+const night = (o: any) => rule.night!(makeCtx({ day: 7, catalog: [blob, charlie], ...o }), { applied: [] } as any) as any[];
+
+test("401.2: a living player next to Charlie gets 5 points, diagonals included", () => {
+  const out = night({ players: [player("a", 1, 0), player("b", 1, 1), player("c", 3, 0)], creatures: [at(0, 0)] });
+  assert.deepEqual(out, [
+    { type: "points", player: "a", delta: 5, reason: "next to Charlie" },
+    { type: "points", player: "b", delta: 5, reason: "next to Charlie" },
+  ]);
+  for (const e of out) assert.equal(validateEffect(e), null);
+});
+
+test("401.2: dead players and Ghosts get nothing; another level or 2 steps away is not next to", () => {
+  assert.deepEqual(night({ players: [player("d", 1, 0, "dead"), player("g", 0, 1, "ghost"), player("u", 1, 1, "living", 1), player("f", 2, 2)], creatures: [at(0, 0)] }), []);
+});
+
+test("401.2: once a day: 5 points even when next to two Charlies", () => {
+  const out = night({ players: [player("a", 1, 0)], creatures: [at(0, 0, "C14", 1), at(2, 0, "C14", 2)] });
+  assert.deepEqual(out, [{ type: "points", player: "a", delta: 5, reason: "next to Charlie" }]);
+});
+
+test("401.2: other creatures give nothing, and nothing without Charlie in the catalog or on the board", () => {
+  assert.deepEqual(night({ players: [player("a", 1, 0)], creatures: [at(0, 0, "C1")] }), []);
+  assert.deepEqual(night({ catalog: [blob], players: [player("a", 1, 0)], creatures: [at(0, 0)] }), []);
+  assert.deepEqual(night({ players: [player("a", 1, 0)], creatures: [] }), []);
 });

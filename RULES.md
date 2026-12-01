@@ -194,6 +194,8 @@ midnight in the old zone.
 ### 401 Points [m]
 **401.1** A player whose proposal passes and is applied gets 15 points when it is applied (rule 107).
 
+**401.2** Once a day, a living player next to Charlie (C14) gets 5 points. Next to means 1 step away (602.2).
+
 ### 402 Eras [m]
 **402.1** The game is played in Eras. The first Era starts on day 1.
 
