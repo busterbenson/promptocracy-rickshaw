@@ -49,6 +49,12 @@ test("703.4: with no Flower in the catalog the rule does nothing, and other item
   assert.equal(give({ entry: "I2" }), undefined);
   assert.deepEqual(after({ entry: "I2" }), []);
 });
+test("609.2 (dormant): a Flower given to a hostile creature gives no points yet, first today or not", () => {
+  const out = after({ players: [{ ref: "m", x: 0, y: 0, z: 0, state: "living" }] });
+  assert.equal(out.length, 2);
+  assert.equal(out.some((e: any) => e.kind === "points"), false);
+  assert.equal(after({ creatures: [creature({ entry: "C12" })] }).some((e: any) => e.kind === "points"), false);
+});
 test("609.1: other actions are not this rule's", () => {
   assert.deepEqual(rule.afterAction!(ctxOf(), { ref: "m" } as any, { kind: "move", to: { x: 1, y: 1, z: 0 } } as any), []);
 });

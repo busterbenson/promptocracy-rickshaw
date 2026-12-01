@@ -337,6 +337,8 @@ that a move onto it would chart (rule 504.1) is already charted.
 ### 609 Flowers for creatures [m]
 **609.1** A player next to a creature can give it a flower; a hostile creature eats the flower and loses 1 heart, and a neutral creature keeps it.
 
+**609.2** The first living player each day to give a Flower (W4) to a hostile creature gets 3 points.
+
 ## 700. Making things
 
 ### 701 The catalog [m]
