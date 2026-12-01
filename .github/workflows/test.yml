@@ -19,8 +19,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Node 22.18+ runs the .ts rule modules directly (type stripping); the platform's engine is pinned
-      # by the engine tag in package.json, so this checks the rules against the engine they were written for.
+      # Node 22.18+ runs the .ts rule modules directly (type stripping). package.json points the platform at its main
+      # branch, the same engine the production build and bundle-check below use: the night writes rules against the
+      # deployed platform, so a fixed commit pin went stale whenever a rule used a newer engine export (11-27..29
+      # 'unknown hook placement'; 12-01 'validateEffect' not exported by the pinned b1d1e22).
       - uses: actions/setup-node@v4
         with:
           node-version: 22
