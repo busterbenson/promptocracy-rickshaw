@@ -528,5 +528,15 @@
     },
     "madeBy": "W12",
     "day": 6
+  },
+  {
+    "id": "S4",
+    "name": "Rainbow",
+    "kind": "structure",
+    "attrs": {
+      "size": "1x1"
+    },
+    "madeBy": "P42",
+    "day": 7
   }
 ]
