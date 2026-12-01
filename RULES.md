@@ -252,6 +252,9 @@ that a move onto it would chart (rule 504.1) is already charted.
 ### 507 Stinky tiles [m]
 **507.1** A stinky tile can't be moved onto until the next day after a player's piece leaves it.
 
+### 508 Seeing inside the House [m]
+**508.1** A living player next to the House (S1) can see inside it: everything standing on its tiles is shown to that player. Next to means 1 step away (602.2).
+
 ### 509 Jostling [m]
 **509.1** At the end of each day, for each living player who is next to another living player (602.2), there is a 15% chance that the other player is moved 1 step in a random direction, onto an unoccupied charted tile.
 
