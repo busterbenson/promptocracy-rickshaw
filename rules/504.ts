@@ -7,14 +7,16 @@ import { SHARED_TILES, chartedAround, defineRule, effects, refuse, withinSteps }
 
 export default defineRule({
   rule: 504,
-  /** @rule 504.2, 602.2, 202.2 */
+  /** @rule 504.2, 602.2, 202.2, 518.2 */
   actionAllowed(ctx, actor, action) {
     if (action.kind !== "move" || !action.to) return null;
     const to = action.to;
     const me = ctx.players.find((p) => p.ref === actor.ref);
     if (!me) return refuse("Could not find your piece.", 500);
     if (to.z !== me.z) return refuse("You can only move on the level you are standing on.", 400);
-    const distance = ctx.settings["turn.move_distance"];
+    // A spell cast on this player last night (rule 518.2) gives them one step more or one fewer for the day, never fewer than 1.
+    const spell = (ctx.spells?.active ?? []).find((x: any) => x.target === actor.ref && (x.effect === "extra_step" || x.effect === "fewer_step"));
+    const distance = Math.max(1, ctx.settings["turn.move_distance"] + (spell ? (spell.effect === "extra_step" ? 1 : -1) : 0));
     if (!withinSteps(me.x, me.y, to.x, to.y, distance)) {
       return refuse(`That is not within ${distance} step${distance === 1 ? "" : "s"} of you.`, 400);
     }

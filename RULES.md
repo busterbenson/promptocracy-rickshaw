@@ -310,8 +310,16 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **517.2** The DIY Spellbook is the item W15 makes. [interpreted: W15] It goes at night, when this rule acts, to a living player picked at random, on a night when no player or creature holds it, and the player it first goes to is its first finder. [interpreted: W15]
 
+**517.3** Only the DIY Spellbook's first finder can name it, and only once; its name shows wherever the book shows. [interpreted: W15]
+
 ### 518 Spells [m]
 **518.1** A player holding the Spellbook writes and names one spell, a good or moderately unpleasant effect lasting one round, and the book then passes to a random player, who gets that spell's effect.
+
+**518.2** The spell is written by a living player holding the book, one at a time: a name (up to 40 characters), its words (up to 280, shown in History and never carried out) and one effect from this list, good or moderately unpleasant. Good: +1 point, 1 heart back, one extra step the next day, safe from creature bites for the day. Unpleasant: -1 point (never below 0), one fewer step the next day (never fewer than 1), can't give items for the day. [interpreted: W15]
+
+**518.3** At night the spell is cast: the book passes to a random living player other than its writer and its first finder, and the spell's effect lands on that player for one day, the day that opens and the night that ends it; +1 point, -1 point and 1 heart back are given at once. If no player qualifies the spell lands on no one and the book stays. [interpreted: W15]
+
+**518.4** A Spellbook held by a player who has died is not stuck: at night it passes to a random living player other than its first finder, like any other pass, and carries no spell (a spell its dead holder wrote but never cast lands on no one). [interpreted: W15]
 
 ### 519 The hidden Flashlight [m]
 **519.1** The Flashlight is hidden once on a random unoccupied charted tile, and the first living player to move onto that tile receives it.
