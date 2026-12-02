@@ -3,13 +3,23 @@
 // A creature with no hearts in the catalog can't lose any (601.2), so it only eats the Flower.
 // 609.2 (P39): the first living player each day to give a Flower to a hostile creature gets 3 points. "First" is read from ctx.today.gives, which lists what every
 // player gave today before this give; the site holds the give back (a 409) if another give to a creature landed first.
-import { canBeDefeated } from "./605.ts";
 import { attr, defineRule, effects, entryMadeBy, refuse } from "promptocracy/engine";
 
 type Pos = { x: number; y: number; z: number };
 
 /** Next to means 1 step away, diagonals included, on the same level. @rule 602.2 */
 const nextTo = (a: Pos, b: Pos) => a.z === b.z && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) === 1;
+
+/**
+ * Whether two living players flank the creature (605.1): on opposite sides in a straight line through it, each next to it, on its level. The same check as 605's canBeDefeated,
+ * written out here because a rule module may import only the engine (the bundler's lint refuses "./605.ts"). @rule 605.1
+ */
+const flanked = (ctx: any, c: Pos): boolean => {
+  const living = ctx.players.filter((p: any) => p.state === "living" && p.z === c.z);
+  /** Is a living player on this tile? @rule 605.1 */
+  const at = (x: number, y: number) => living.some((p: any) => p.x === x && p.y === y);
+  return [[1, 0], [0, 1], [1, 1], [1, -1]].some(([dx, dy]) => at(c.x + dx, c.y + dy) && at(c.x - dx, c.y - dy));
+};
 
 /** The creature a give names, whether the engine hands its id or the creature itself. @rule 609.1 */
 const findCreature = (ctx: any, c: any) => (c && typeof c === "object" ? ctx.creatures.find((x: any) => x.id === c.id) ?? c : ctx.creatures.find((x: any) => x.id === c));
@@ -51,7 +61,7 @@ export default defineRule({
     const hearts = attr(ctx.catalog.find((e: any) => e.id === c.entry), "hearts");
     // 605.1 prevails (108.1, P12): the last heart goes only while two living players flank the creature; unflanked, a Flower still hurts it but stops at 1 heart
     const lastHeart = typeof c.hearts === "number" && c.hearts <= 1;
-    if (typeof hearts === "number" && (!lastHeart || canBeDefeated(ctx, c))) out.push(effects.hurt(c.id, 1)); // 601.2: a creature with no hearts can't lose any
+    if (typeof hearts === "number" && (!lastHeart || flanked(ctx, c))) out.push(effects.hurt(c.id, 1)); // 601.2: a creature with no hearts can't lose any
     out.push(...firstFlowerPoints(ctx, actor, flower.id));         // 609.2
     return out;
   },
