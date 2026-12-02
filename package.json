@@ -7,6 +7,6 @@
     "test": "node --test \"rules/*.test.ts\""
   },
   "devDependencies": {
-    "promptocracy": "github:busterbenson/promptocracy#feat/w15-spellbook-powers"
+    "promptocracy": "github:busterbenson/promptocracy#main"
   }
 }
