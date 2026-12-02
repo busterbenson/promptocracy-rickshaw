@@ -360,15 +360,21 @@
       },
       "refuge": true
     },
-    "flavor": {},
+    "flavor": {
+      "look": "white walls, thatched roof"
+    },
     "art": {
       "saved": [
+        {
+          "key": "81a8a234c803c7752b859790e85752e6f17b1358b1cb6ba8ef02b6f591187219",
+          "prompt": "A compact, cube-like cottage with cream plaster walls, its walls as deep as they are wide so the whole house fills a square footprint, a thatched roof sitting on top, a tall brick chimney curling smoke, a round wooden door, flower boxes and a warmly lit window, with no garden"
+        },
         {
           "key": "a30fd5f38c1323f8d5024699fe2271c71e1e888ad3a56f78f4a9e12fdea34efe",
           "prompt": "A snug English country cottage with a thatched roof, a tall brick chimney curling smoke, a round wooden door, flowerboxes and a warmly lit window."
         }
       ],
-      "default": "a30fd5f38c1323f8d5024699fe2271c71e1e888ad3a56f78f4a9e12fdea34efe",
+      "default": "81a8a234c803c7752b859790e85752e6f17b1358b1cb6ba8ef02b6f591187219",
       "scale": "large"
     },
     "madeBy": "W6",
