@@ -558,5 +558,49 @@
     },
     "madeBy": "P43",
     "day": 7
+  },
+  {
+    "id": "C15",
+    "name": "Mole",
+    "kind": "creature",
+    "attrs": {
+      "hearts": 3,
+      "temper": "neutral"
+    },
+    "flavor": {},
+    "art": {
+      "saved": [
+        {
+          "key": "3fee479a013d3d723cea15b3cbd278b477c49dff90bf2ae00e48e079d00e040e",
+          "prompt": "A small round dark-furred mole with pink paws and tiny eyes, poking out of a mound of earth."
+        }
+      ],
+      "default": "3fee479a013d3d723cea15b3cbd278b477c49dff90bf2ae00e48e079d00e040e"
+    },
+    "madeBy": "W14",
+    "day": 8
+  },
+  {
+    "id": "S6",
+    "name": "Mole Hole",
+    "kind": "structure",
+    "attrs": {
+      "size": {
+        "w": 1,
+        "h": 1
+      }
+    },
+    "flavor": {},
+    "art": {
+      "saved": [
+        {
+          "key": "0b9f2666a19311e39574edf40bdf0acc43677c276f1a7ad4ee01aa2b3e01c2c6",
+          "prompt": "A round dark hole in the ground ringed with a mound of loose soil."
+        }
+      ],
+      "default": "0b9f2666a19311e39574edf40bdf0acc43677c276f1a7ad4ee01aa2b3e01c2c6"
+    },
+    "madeBy": "W14",
+    "day": 8
   }
 ]

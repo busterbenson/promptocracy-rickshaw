@@ -370,6 +370,19 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **611.2** A tile a structure stands on is occupied, as is a tile a piece or creature stands on. [interpreted: P47]
 
+### 612 The Mole [m]
+**612.1** Once in each Era the Mole appears on a random unoccupied charted tile and digs two Mole Holes on random unoccupied charted tiles.
+
+**612.2** The Mole is the creature W14 makes and a Mole Hole is the 1x1 structure W14 makes, and neither is placed at random when it is built (701.5). [interpreted: W14] The Mole comes at night, when this rule acts, on a night when no Mole Hole is on the board, so it comes again only after its Mole Holes close (614.1). [interpreted: W14] The Mole and its two Mole Holes go on three different charted tiles that no piece, creature or structure is on, and none of them comes when fewer than three tiles qualify. [interpreted: W14]
+
+### 613 Mole Holes [m]
+**613.1** A player who moves onto a Mole Hole is moved to the other Mole Hole.
+
+**613.2** The move is made at night, when this rule acts, for each living player who moved today and stands on a Mole Hole then, in the order players joined. [interpreted: W14] A player is not moved while a piece or creature stands on the other Mole Hole, or while the board has more or fewer than two Mole Holes. [interpreted: W14]
+
+### 614 Mole Holes close [m]
+**614.1** When an Era ends (402.3), both Mole Holes close and are removed from the board.
+
 ## 700. Making things
 
 ### 701 The catalog [m]
