@@ -184,6 +184,8 @@ midnight in the old zone.
 ### 207 Notes and Comments [m]
 **207.1** Players, Gremlin and Chalant can leave notes on the site and comments replying under any note, and everyone in the game can read them.
 
+**207.2** Gremlin answers a note or comment that names him. It counts as one of your messages to him (106.7).
+
 ## 300. Proposals and rulings
 
 ### 301 Overruling the moderator [m]
