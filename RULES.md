@@ -305,6 +305,14 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **516.4** A living player who moves onto the Golden Flower's tile picks a Flower (W4) from it, at most once a day; the Golden Flower stays. [interpreted: P43]
 
+### 517 The DIY Spellbook [m]
+**517.1** The DIY Spellbook goes to a random player; its first finder names it and is not affected by a spell.
+
+**517.2** The DIY Spellbook is the item W15 makes. [interpreted: W15] It goes at night, when this rule acts, to a living player picked at random, on a night when no player or creature holds it, and the player it first goes to is its first finder. [interpreted: W15]
+
+### 518 Spells [m]
+**518.1** A player holding the Spellbook writes and names one spell, a good or moderately unpleasant effect lasting one round, and the book then passes to a random player, who gets that spell's effect.
+
 ## 600. Hearts and creatures
 
 ### 601 Hearts [m]

@@ -602,5 +602,23 @@
     },
     "madeBy": "W14",
     "day": 8
+  },
+  {
+    "id": "I9",
+    "name": "DIY Spellbook",
+    "kind": "item",
+    "attrs": {},
+    "flavor": {},
+    "art": {
+      "saved": [
+        {
+          "key": "b047bfc00480211525df20b16dee8bc895170f7c0899284449f4f4c6e51dea3b",
+          "prompt": "A thick old leather spellbook with blank pages, a ribbon bookmark and a faint magical glow."
+        }
+      ],
+      "default": "b047bfc00480211525df20b16dee8bc895170f7c0899284449f4f4c6e51dea3b"
+    },
+    "madeBy": "W15",
+    "day": 8
   }
 ]
