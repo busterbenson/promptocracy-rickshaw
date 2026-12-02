@@ -1,6 +1,6 @@
 // The House (S1) is 4x4 and size class large (Buster, 2026-12-02: "change the house to take up 4x4 tiles instead of 2x2 so that they have the space they need").
 // Its catalog entry and the board it stands on: the structure keeps its anchor (4,-3, "3S 5E") and covers x 4..7, y -3..0. The other structures, the pieces and the creatures
-// are the live board as read on 2026-12-02 (day 9); the platform's resize-structure script grows the row and charts the tiles that were not charted.
+// follow the live board's layout as read on 2026-12-02 (day 9), with invented player names; the platform's resize-structure script grows the row and charts the tiles that were not charted.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadGame } from "promptocracy/engine/testing";
@@ -40,17 +40,26 @@ test("the board is still a playable shape: the 4x4 House at 4,-3 covers 16 disti
   assert.ok(tiles.includes("4,-3") && tiles.includes("7,0") && !tiles.includes("8,0"));
   for (const o of structures.slice(1)) for (const t of cover(o)) assert.ok(!tiles.includes(t), `${o.entry} at ${t}`);
 });
-test("who is inside it on the live board: Buster (4,-1) and Christin (4,-3) stand on House tiles, vicki, Sarah and Dott and the Blob do not", () => {
+test("who is inside it on a board laid out like the live one: the players at 4,-1 and 4,-3 stand on House tiles, the ones at 7,-5, 2,-1 and 2,-5 and the creature at 1,0 do not", () => {
   const house4 = new Set(cover(structures[0]));
   const at = (x: number, y: number) => house4.has(`${x},${y}`);
-  assert.deepEqual([["Buster", 4, -1], ["Christin", 4, -3], ["vicki", 7, -5], ["Sarah", 2, -1], ["Dott", 2, -5], ["Blob", 1, 0]].filter(([, x, y]) => at(x as number, y as number)).map(([n]) => n), ["Buster", "Christin"]);
+  assert.deepEqual([["Ada", 4, -1], ["Bo", 4, -3], ["Cy", 7, -5], ["Dee", 2, -1], ["Eli", 2, -5], ["Blob", 1, 0]].filter(([, x, y]) => at(x as number, y as number)).map(([n]) => n), ["Ada", "Bo"]);
 });
 test("608 and 610 read the footprint from the structure, not from the catalog's old size: the same board, the rows as the script leaves them", () => {
-  const players = [{ ref: "buster", x: 4, y: -1 }, { ref: "sarah", x: 3, y: -1 }];
+  const players = [{ ref: "ada", x: 4, y: -1 }, { ref: "dee", x: 3, y: -1 }];
   const ctx = makeCtx({ day: 9, catalog, modules: [rule608, rule610], structures, players: players.map((p) => ({ ...p, state: "living", hearts: 2, z: 0 })) });
   const blob = { id: 1, entry: "C1", x: 5, y: -1, z: 0, hearts: 3, resting: false };
-  assert.equal(ctx.mayBite(blob, "buster"), false, "inside: a refuge");
-  assert.equal(ctx.mayBite(blob, "sarah"), true, "one step outside: not");
+  assert.equal(ctx.mayBite(blob, "ada"), false, "inside: a refuge");
+  assert.equal(ctx.mayBite(blob, "dee"), true, "one step outside: not");
   const heals = (rule610.night!(ctx, { applied: [] }) as any[]).map((e) => e.player);
-  assert.deepEqual(heals, ["sarah"]);
+  assert.deepEqual(heals, ["dee"]);
+});
+test("until the placed row is grown the rules still read the ROW, not the catalog: with the row still 2x2 under the 4x4 catalog entry, the refuge and the healing are the 2x2's (so the order of the go-live steps changes how much House is a refuge, not whether the rules work)", () => {
+  const old = [{ id: 1, entry: "S1", x: 4, y: -3, z: 0, w: 2, h: 2 }];
+  const players = [{ ref: "ada", x: 4, y: -1 }, { ref: "bo", x: 5, y: -3 }, { ref: "cy", x: 6, y: -3 }].map((p) => ({ ...p, state: "living", hearts: 2, z: 0 }));
+  const ctx = makeCtx({ day: 9, catalog, modules: [rule608, rule610], structures: old, players });
+  const blob = { id: 1, entry: "C1", x: 9, y: -9, z: 0, hearts: 3, resting: false };
+  assert.equal(ctx.mayBite(blob, "bo"), false, "5,-3 is on the 2x2");
+  assert.equal(ctx.mayBite(blob, "ada"), true, "4,-1 is not (yet)");
+  assert.deepEqual((rule610.night!(ctx, { applied: [] }) as any[]).map((e) => e.player).sort(), ["ada", "cy"]);
 });
