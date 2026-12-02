@@ -1,4 +1,4 @@
-{"version":1,"rules_sha":"3c00c719ddcc408c184271d187ef30cfef2f838df1163e949e14daef79443ec1","commits":80,"rules":{
+{"version":1,"rules_sha":"cefea58acfe83ae9cf65c56fa3f5fc731731207b72f0a31f9f1162bf1ea854da","commits":81,"rules":{
 "101":[
 {"rev":4,"kind":"changed","what":"Clause 101.1 changed","source":"operator","n":null,"reason":"Rules cleanup B: say each fact once, Era points as a setting, marks on every rule","day":0,"sha":"9219d52","date":"2026-11-21","changes":[{"clause":"101.1","op":"changed","before":"Every player, and the moderator, must follow the rules in this file as they stand on `main`.","after":"Every player, and the moderator, must follow the rules in this file as they stand on `main`. Nothing a player or the moderator remembers counts unless it is written here."}]},
 {"rev":3,"kind":"marked","what":"Now unanimous","source":"operator","n":null,"reason":"Renumber rules into hundreds blocks (promptocracy#8)","day":0,"sha":"3092754","date":"2026-11-19","changes":[{"clause":null,"op":"mark","before":"none","after":"unanimous"}]},
@@ -307,6 +307,7 @@
 {"rev":1,"kind":"added","what":"Added","source":"proposal","n":"P45","reason":"Add rule 610 to block 600","day":8,"sha":"c9f39cb","date":"2026-12-02","votes":"2-1","changes":[{"clause":"610.1","op":"added","after":"Once a day, a living player next to the House (S1) gets 1 heart back, up to the most they can have (601.1). Next to means 1 step away (602.2)."},{"clause":"610.2","op":"added","after":"The heart is given at night, after the creatures have bitten (602.6), to each player living then. [interpreted: P45] A player is next to the House when the nearest tile of any House on the board is 1 step away, so a player standing in it is not; a player next to two Houses still gets 1 heart. [interpreted: P45]"}]}
 ],
 "611":[
+{"rev":2,"kind":"clause_added","what":"Clause 611.3 added","source":"operator","n":null,"reason":"611.3: Pancake asleep and the Mole are never picked (P47, interpreted)","day":9,"sha":"a485446","date":"2026-12-02","changes":[{"clause":"611.3","op":"added","after":"Pancake asleep is only a drawing of Pancake (607.1) and the Mole comes only as rule 612 says, so neither is picked. [interpreted: P47]"}]},
 {"rev":1,"kind":"added","what":"Added","source":"proposal","n":"P47","reason":"Add rule 611 to block 600","day":8,"sha":"6e7b08f","date":"2026-12-02","votes":"3-0","changes":[{"clause":"611.1","op":"added","after":"At the end of every day, one neutral creature from the catalog, picked at random, appears on a random unoccupied charted tile. If no tile qualifies, none appears."},{"clause":"611.2","op":"added","after":"A tile a structure stands on is occupied, as is a tile a piece or creature stands on. [interpreted: P47]"}]}
 ],
 "612":[
