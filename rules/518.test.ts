@@ -87,6 +87,14 @@ test("518.2: can't give items: a player under that spell gives no item, whicheve
   assert.equal(rule.giveItem!(ctx, { ref: "c" }, "b", "I1"), undefined);
 });
 
+test("518.2: can't give items covers gifts to creatures: the player under the spell can't give a creature anything; others are not stopped", () => {
+  const ctx = makeCtx({ day: 8, catalog: [book], players: base.players, spells: [active(1, "b", "no_give")] });
+  assert.equal((rule.giveCreature!(ctx, { ref: "b" } as any, 1, "I1") as any).status, 409);
+  assert.equal(rule.giveCreature!(ctx, { ref: "c" } as any, 1, "I1"), undefined);
+  const over = makeCtx({ day: 9, catalog: [book], players: base.players, spells: [active(1, "b", "no_give")] });
+  assert.equal(rule.giveCreature!(over, { ref: "b" } as any, 1, "I1"), undefined, "over by day 9");
+});
+
 test("518.4: a book held by a dead player passes to a random living player other than the first finder, carrying no spell", () => {
   const seen = new Set<string>();
   for (let i = 0; i < 40; i++) {

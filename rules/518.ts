@@ -26,9 +26,13 @@ export default defineRule({
   giveItem(ctx: any, giver: any, _target: string, _entry: string) {
     return under(ctx, giver.ref, "no_give") ? refuse("A spell stops you giving items today (518.2).", 409) : undefined;
   },
+  /** The same spell stops gifts to creatures too: "can't give items" means any item, to anyone (a Flower to a creature, 609). Nothing to say otherwise. @rule 518.2 */
+  giveCreature(ctx: any, giver: any, _creature: any, _entry: string) {
+    return under(ctx, giver.ref, "no_give") ? refuse("A spell stops you giving items today (518.2).", 409) : undefined;
+  },
   /**
    * Each written spell is cast: the book passes from its writer to a random living player other than the writer and the first finder, the spell lands on them, and +1 point, -1 point and
-   * 1 heart back are given at once (the other effects are carried out by the rules they touch: 504, this rule's biteAllowed and giveItem). With nobody to pass to, the spell lands on no one
+   * 1 heart back are given at once (the other effects are carried out by the rules they touch: 504, this rule's biteAllowed, giveItem and giveCreature). With nobody to pass to, the spell lands on no one
    * and the book stays. @rule 518.1, 518.2, 518.3
    */
   night(ctx: any) {
