@@ -441,11 +441,15 @@
     "art": {
       "saved": [
         {
+          "key": "ea75505fb7ffa0abf706e9292484052dc36eabff8c4dfb20e18bc0770dc8a713",
+          "prompt": "A folded invisible cloak, drawn as a shimmering translucent fabric with only faint outlines and glints showing its edges, lying alone with nothing beneath or behind it."
+        },
+        {
           "key": "7cbb3884c3d70d38dc5101368318a6580aed5f173875bc540f1520c2654e3de5",
           "prompt": "A folded shimmering cloak of translucent grey-blue fabric, its edges fading into faint air, resting on a dark wooden surface with a soft glassy sheen and no person inside it."
         }
       ],
-      "default": "7cbb3884c3d70d38dc5101368318a6580aed5f173875bc540f1520c2654e3de5"
+      "default": "ea75505fb7ffa0abf706e9292484052dc36eabff8c4dfb20e18bc0770dc8a713"
     },
     "flavor": {
       "look": "shimmering translucent grey-blue fabric"
@@ -485,11 +489,15 @@
     "art": {
       "saved": [
         {
+          "key": "24aaa087790eb56ba953d390fb1ed658ce78b7eb4b6e51c09a26343741c9ce4e",
+          "prompt": "A single wish, drawn as a small glowing star-shaped charm of pale gold on a thin silver chain, floating alone against nothing behind it."
+        },
+        {
           "key": "abbafcfcb6cd86db8579d6e3c17d50a02f1f110930e51ce311f7d629e9b5c7ab",
           "prompt": "A small glowing wishbone made of pale gold, its two forked ends curled slightly, resting on a dark velvet cushion with a faint shimmer of starlight across its surface."
         }
       ],
-      "default": "abbafcfcb6cd86db8579d6e3c17d50a02f1f110930e51ce311f7d629e9b5c7ab"
+      "default": "24aaa087790eb56ba953d390fb1ed658ce78b7eb4b6e51c09a26343741c9ce4e"
     },
     "flavor": {
       "look": "pale gold glowing wishbone"
@@ -601,11 +609,15 @@
     "art": {
       "saved": [
         {
+          "key": "455f2bf713276bf96862c97039a515548e4202191cc41df9fe55b226f88eddff",
+          "prompt": "A single arching rainbow made of seven bands of bright red, orange, yellow, green, blue, indigo and violet, floating alone in empty space with nothing beneath or behind it."
+        },
+        {
           "key": "d9bbcfa27da9d6c08e2f2d70109c4774b59c76165117b03a3147d83190f4b7df",
           "prompt": "A small square tile-sized patch of glossy arched rainbow, a bright band of red, orange, yellow, green, blue and violet stripes curving across a flat base, with no people, faces or text."
         }
       ],
-      "default": "d9bbcfa27da9d6c08e2f2d70109c4774b59c76165117b03a3147d83190f4b7df"
+      "default": "455f2bf713276bf96862c97039a515548e4202191cc41df9fe55b226f88eddff"
     },
     "flavor": {
       "look": "bright glossy rainbow arc stripes"
@@ -623,11 +635,15 @@
     "art": {
       "saved": [
         {
+          "key": "8667f22a48b28e48f63451de137a5e08132c081da5dddf558fda3e5c60241260",
+          "prompt": "A single golden flower with bright gold petals and a short green stem, standing alone with nothing beneath it and nothing behind it."
+        },
+        {
           "key": "d2ffaff82a69d08c143cf80525ae703f1993baf4318eb41faa83875c4f8d21dc",
           "prompt": "A single golden flower with a bright yellow-gold bloom and layered petals on a slender green stem with two narrow leaves, rooted in a small square of soil, with no face."
         }
       ],
-      "default": "d2ffaff82a69d08c143cf80525ae703f1993baf4318eb41faa83875c4f8d21dc"
+      "default": "8667f22a48b28e48f63451de137a5e08132c081da5dddf558fda3e5c60241260"
     },
     "flavor": {
       "look": "bright gold petals, green stem"
