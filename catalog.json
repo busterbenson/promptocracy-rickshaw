@@ -620,5 +620,25 @@
     },
     "madeBy": "W15",
     "day": 8
+  },
+  {
+    "id": "I10",
+    "name": "Flashlight",
+    "kind": "item",
+    "attrs": {},
+    "flavor": {
+      "clues": "mysterious"
+    },
+    "art": {
+      "saved": [
+        {
+          "key": "6ea54076094fc0e7ae2872f9be1d492167620dbfc56d062653e4a0d322226535",
+          "prompt": "A battered brass flashlight casting a wide warm beam of light."
+        }
+      ],
+      "default": "6ea54076094fc0e7ae2872f9be1d492167620dbfc56d062653e4a0d322226535"
+    },
+    "madeBy": "W16",
+    "day": 8
   }
 ]

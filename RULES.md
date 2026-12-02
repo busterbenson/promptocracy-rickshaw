@@ -313,6 +313,16 @@ that a move onto it would chart (rule 504.1) is already charted.
 ### 518 Spells [m]
 **518.1** A player holding the Spellbook writes and names one spell, a good or moderately unpleasant effect lasting one round, and the book then passes to a random player, who gets that spell's effect.
 
+### 519 The hidden Flashlight [m]
+**519.1** The Flashlight is hidden once on a random unoccupied charted tile, and the first living player to move onto that tile receives it.
+
+**519.2** The Flashlight is the item W16 makes, and it is hidden from the moment it is in the catalog on one ground tile of the starting island (503.1), drawn at random from its id, so it is the same tile every day. [interpreted: W16] A living player receives it by their own move onto that tile while no player or creature holds it, and nobody receives it there more than once. [interpreted: W16]
+
+### 520 Flashlight light [m]
+**520.1** When a player holding the Flashlight moves, every tile within 3 tiles of them is charted instead of 2 (rule 504.1), except the 4 corners of that square.
+
+**520.2** The tiles this adds are the ones in that square that rule 504.1 doesn't already chart around where they land, and each newly charted one is a tile entry picked as rule 504.3 says. [interpreted: W16] The Flashlight (W16) lights this way unless its flashlight attribute is No. [interpreted: W16]
+
 ## 600. Hearts and creatures
 
 ### 601 Hearts [m]
