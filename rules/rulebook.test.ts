@@ -106,7 +106,7 @@ test("Gremlin's rules: 106.1 to 106.4 and 106.7, the settings the site reads (th
   assert.ok(flat.includes("up to 25 points [setting: workshop.price_ceiling]"));
   assert.equal(settings["gremlin.messages_per_day"], 100);
   assert.equal(settings["workshop.price_ceiling"], 25);
-  assert.ok(flat.includes("**802.1** Nothing the workshop builds can share players' private information, weaken the site's security, break the law, or reach outside this game."));
+  assert.ok(flat.includes("**802.1** Nothing the workshop builds can share players' private information, weaken the site's security, or break the law."));
 });
 test("the workshop's text says nothing the site doesn't do yet: building only in 803.2-803.4 (the night builder), no budgets or nightly limits, no creature (805)", () => {
   const block = rulesMd.slice(rulesMd.indexOf("## 800."));

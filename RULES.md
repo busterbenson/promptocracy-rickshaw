@@ -418,7 +418,7 @@ that a move onto it would chart (rule 504.1) is already charted.
 **801.10** You can cancel your commission while it's Ready or on hold. Nothing is paid, and the ticket closes. Rule 801 gives way to rule 106.
 
 ### 802 Limits [m]
-**802.1** Nothing the workshop builds can share players' private information, weaken the site's security, break the law, or reach outside this game.
+**802.1** Nothing the workshop builds can share players' private information, weaken the site's security, or break the law.
 
 ### 803 The queue [m]
 **803.1** A commission joins the workshop's queue when it is paid for, in the order paid.
