@@ -360,6 +360,11 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **609.2** The first living player each day to give a Flower (W4) to a hostile creature gets 3 points.
 
+### 610 Healing at the House [m]
+**610.1** Once a day, a living player next to the House (S1) gets 1 heart back, up to the most they can have (601.1). Next to means 1 step away (602.2).
+
+**610.2** The heart is given at night, after the creatures have bitten (602.6), to each player living then. [interpreted: P45] A player is next to the House when the nearest tile of any House on the board is 1 step away, so a player standing in it is not; a player next to two Houses still gets 1 heart. [interpreted: P45]
+
 ## 700. Making things
 
 ### 701 The catalog [m]
