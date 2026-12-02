@@ -42,3 +42,27 @@ test("608: ctx.mayBite runs this rule's answer", () => {
 test("608: it defines the refuge attribute, a yes or no for structures", () => {
   assert.deepEqual(attributes.map((a) => [a.key, a.type, a.kinds.join()]), [["refuge", "yesno", "structure"]]);
 });
+
+// The House is 4x4 (Buster, 2026-12-02), anchored where it was, at (4,-3): a refuge on every one of its 16 tiles, nothing around it.
+const house4 = { id: "S1", kind: "structure", name: "House", madeBy: "W6", attrs: { size: { w: 4, h: 4 }, refuge: true } };
+const catalog4 = catalog.map((e) => (e.id === "S1" ? house4 : e));
+const at4 = { id: 1, entry: "S1", x: 4, y: -3, z: 0, w: 4, h: 4 };
+test("608: a 4x4 House is a refuge on all 16 of its tiles (x 4..7, y -3..0), including the 4 in the middle, and on none of the 20 tiles around it", () => {
+  const inside = [];
+  for (let x = 4; x <= 7; x++) for (let y = -3; y <= 0; y++) inside.push([x, y]);
+  assert.equal(inside.length, 16);
+  for (const [x, y] of inside) {
+    const r = ask({ catalog: catalog4, players: [{ ref: "a", x, y, z: 0 }], structures: [at4] }, blob, "a") as any;
+    assert.match(r?.error ?? "", /608\.1/, `${x},${y}`);
+  }
+  for (let x = 3; x <= 8; x++) for (let y = -4; y <= 1; y++) {
+    if (x >= 4 && x <= 7 && y >= -3 && y <= 0) continue;
+    assert.equal(ask({ catalog: catalog4, players: [{ ref: "a", x, y, z: 0 }], structures: [at4] }, blob, "a"), null, `${x},${y}`);
+  }
+});
+test("608: the creature standing in the House is not the one protected: a hostile creature on a House tile still can't bite a player on another House tile, and one outside can't either", () => {
+  for (const c of [{ ...blob, x: 6, y: -1 }, { ...blob, x: 3, y: -1 }]) {
+    const r = ask({ catalog: catalog4, players: [{ ref: "a", x: 4, y: -1, z: 0 }], structures: [at4] }, c, "a") as any;
+    assert.match(r?.error ?? "", /608\.1/);
+  }
+});
