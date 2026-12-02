@@ -56,3 +56,21 @@ test("611: the same seed picks the same creature and tile", () => {
   const o = { players: [at("a", 0, 0)], seed: "same" };
   assert.deepEqual(night(o), night(o));
 });
+
+test("611.3: Pancake asleep (only a drawing, 607.1) and the Mole (it comes only as 612 says) are never picked", () => {
+  const cat = [
+    { id: "C12", kind: "creature", name: "Pancake", madeBy: "W2", attrs: { temper: "neutral", hearts: 3 } },
+    { id: "C13", kind: "creature", name: "Pancake asleep", madeBy: "W2", attrs: { temper: "neutral", hearts: 3 } },
+    { id: "C14", kind: "creature", name: "Charlie", madeBy: "W3", attrs: { temper: "neutral", hearts: 3 } },
+    { id: "C15", kind: "creature", name: "Mole", madeBy: "W14", attrs: { temper: "neutral", hearts: 3 } },
+  ];
+  const picked = new Set<string>();
+  for (let i = 0; i < 60; i++) {
+    const e = rule.night!(makeCtx({ day: 9, catalog: cat, players: [at("a", 0, 0)], seed: `s${i}` }), { applied: [] }) as any[];
+    assert.equal(e.length, 1);
+    picked.add(e[0].entry);
+  }
+  assert.ok(!picked.has("C13"), "Pancake asleep picked");
+  assert.ok(!picked.has("C15"), "the Mole picked");
+  assert.deepEqual([...picked].sort(), ["C12", "C14"]);
+});

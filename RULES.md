@@ -396,6 +396,8 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **611.2** A tile a structure stands on is occupied, as is a tile a piece or creature stands on. [interpreted: P47]
 
+**611.3** Pancake asleep is only a drawing of Pancake (607.1) and the Mole comes only as rule 612 says, so neither is picked. [interpreted: P47]
+
 ### 612 The Mole [m]
 **612.1** Once in each Era the Mole appears on a random unoccupied charted tile and digs two Mole Holes on random unoccupied charted tiles.
 

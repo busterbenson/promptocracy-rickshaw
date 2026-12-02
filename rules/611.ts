@@ -1,16 +1,26 @@
 // Rule 611, Neutral creatures appear (P47). Each night (the end of the day), one neutral creature entry of the catalog, picked at random
 // (602.1: a creature with no temper is neutral), appears on a random charted tile that no piece, creature or structure is on (611.1, 611.2).
 // It acts after rule 602 (602.6), so it sees the hostile creature that rule placed tonight. With no neutral entry or no free tile, nothing appears.
-import { attr, defineRule, effects, structureAt } from "promptocracy/engine";
+import { attr, defineRule, effects, entryMadeBy, structureAt } from "promptocracy/engine";
 
 type Pos = { x: number; y: number; z: number };
 
+/** Entries that are never picked: Pancake asleep is only a drawing of Pancake (607.1), and the Mole comes only as 612 says (612.2). @rule 611.3 */
+const notPicked = (ctx: any): Set<string> => {
+  const asleep = entryMadeBy(ctx.catalog, "W2", "creature", "pancake asleep");
+  const mole = entryMadeBy(ctx.catalog, "W14", "creature");
+  const out = new Set<string>();
+  if (asleep && String(asleep.name ?? "").toLowerCase() === "pancake asleep") out.add(asleep.id);
+  if (mole) out.add(mole.id);
+  return out;
+};
+
 export default defineRule({
   rule: 611,
-  /** @rule 611.1, 611.2 */
+  /** @rule 611.1, 611.2, 611.3 */
   night(ctx) {
     /** A creature entry whose temper is not hostile is neutral. @rule 602.1 */
-    const entries = ctx.catalog.filter((e: any) => e.kind === "creature" && attr(e, "temper") !== "hostile");
+    const entries = ctx.catalog.filter((e: any) => e.kind === "creature" && attr(e, "temper") !== "hostile" && !notPicked(ctx).has(e.id));
     if (!entries.length) return [];
     /** A tile no piece, creature or structure is on. @rule 611.2 */
     const free = (t: Pos) =>
