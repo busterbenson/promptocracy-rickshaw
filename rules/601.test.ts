@@ -21,6 +21,7 @@ const ctxOf = (o: any = {}) => makeCtx({
   catalog: o.catalog ?? [lying, flower, gold],
   players: [{ ref: "a", state: "living", hearts: 2, x: 0, y: 0, z: 0, ...o.me }],
   structures: o.structures ?? [{ id: 1, entry: "S3", x: 1, y: 0, z: 0, w: 1, h: 1 }, { id: 2, entry: "S5", x: 5, y: 5, z: 0, w: 1, h: 1 }],
+  today: { gives: [], pickups: o.pickups ?? [], moves: [] },
 });
 const move = (x: number, y: number, o: any = {}) => rule.afterAction!(ctxOf(o), { ref: "a" } as any, { kind: "move", to: { x, y, z: 0 } } as any) as any[];
 
@@ -29,9 +30,13 @@ test("601.4: a living player who moves onto the Flower lying on the board gets 1
   assert.equal(validateEffect(move(1, 0)[0]), null);
   assert.deepEqual(move(1, 0, { me: { hearts: 3 } }), [effects.heal("a", 1)]);   // at the max: the engine writes nothing, the rule need not know
 });
-test("601.4: nothing for another tile, the Golden Flower, another action, or a player who is not living", () => {
+test("601.4 with 516.4 (Codex P2 on #42): picking a Flower from the Golden Flower heals too, once a day like the pick itself", () => {
+  assert.deepEqual(move(5, 5), [effects.heal("a", 1)]);
+  assert.deepEqual(move(5, 5, { pickups: [{ player: "a", entry: "I1" }] }), []);   // already picked a Flower today: 516.4 gives none, so no heal
+  assert.deepEqual(move(5, 5, { pickups: [{ player: "b", entry: "I1" }] }), [effects.heal("a", 1)]);
+});
+test("601.4: nothing for another tile, another action, or a player who is not living", () => {
   assert.deepEqual(move(2, 0), []);
-  assert.deepEqual(move(5, 5), []);
   assert.deepEqual(rule.afterAction!(ctxOf(), { ref: "a" } as any, { kind: "give_item", entry: "I1" } as any), []);
   assert.deepEqual(move(1, 0, { me: { state: "dead", hearts: 0, deadDay: 1 } }), []);
   assert.deepEqual(move(1, 0, { me: { state: "ghost", hearts: 0, deadDay: 1 } }), []);
@@ -39,4 +44,5 @@ test("601.4: nothing for another tile, the Golden Flower, another action, or a p
 test("601.4 and 703.4: while the Flower on the board or the Flower item is not in the catalog, nothing happens", () => {
   assert.deepEqual(move(1, 0, { catalog: [flower] }), []);
   assert.deepEqual(move(1, 0, { catalog: [lying] }), []);
+  assert.deepEqual(move(5, 5, { catalog: [lying, gold] }), []);
 });

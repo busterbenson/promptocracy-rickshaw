@@ -12,17 +12,22 @@ export const attributes = [
 export default defineRule({
   rule: 601,
   /**
-   * A living player who moves onto the Flower lying on the board (P33's structure, 511.2) picks it up (511.3) and gets 1 heart back; the engine stops it at the most they can have (601.1).
-   * While either Flower entry is missing from the catalog this does nothing (703.4), as rule 511 does. @rule 601.4
+   * A living player who picks up a Flower (W4) from a tile gets 1 heart back; the engine stops it at the most they can have (601.1). That is a move onto the
+   * Flower lying on the board (P33's structure, 511.2-511.3), or onto the Golden Flower (P43's, 516.4) on a day they have not yet picked a Flower: the same
+   * once-a-day test 516.4 uses, so a second visit that gives no Flower heals nothing. While the Flower item is missing from the catalog nothing happens (703.4). @rule 601.4
    */
   afterAction(ctx, actor, action: any) {
     if (!action || action.kind !== "move" || !action.to) return [];
-    const lying = entryMadeBy(ctx.catalog, "P33", "structure");
     const flower = entryMadeBy(ctx.catalog, "W4", "item");
-    if (!lying || !flower) return [];
+    if (!flower) return [];
     const me = ctx.players.find((p) => p.ref === actor.ref);
     if (!me || me.state !== "living") return [];
     const s = structureAt(ctx, action.to.x, action.to.y, action.to.z);
-    return s && s.entry === lying.id ? [effects.heal(me.ref, 1)] : [];
+    if (!s) return [];
+    const lying = entryMadeBy(ctx.catalog, "P33", "structure"), golden = entryMadeBy(ctx.catalog, "P43", "structure");
+    if (lying && s.entry === lying.id) return [effects.heal(me.ref, 1)];
+    const pickedToday = (ctx.today?.pickups ?? []).some((k: any) => k.player === me.ref && k.entry === flower.id);
+    if (golden && s.entry === golden.id && !pickedToday) return [effects.heal(me.ref, 1)];
+    return [];
   },
 });
