@@ -47,7 +47,8 @@
           "prompt": "A sweating cartoon thermostat with tiny melting legs and a fixed grin, standing in a puddle with a small flame behind it."
         }
       ],
-      "default": "2c077249da9c14cf11dc18749f8fa6f63ab3487f1c6680cb9e148dbaa5b52dbc"
+      "default": "2c077249da9c14cf11dc18749f8fa6f63ab3487f1c6680cb9e148dbaa5b52dbc",
+      "scale": "medium"
     },
     "madeBy": "W7",
     "day": 3
@@ -71,7 +72,8 @@
           "prompt": "A towering heap of envelopes and paper with a blank robotic face on top, shuffling forward on spindly legs."
         }
       ],
-      "default": "a78d09afe925e850aa48213a227e2bebce00c40f2de07a274f6221245547184c"
+      "default": "a78d09afe925e850aa48213a227e2bebce00c40f2de07a274f6221245547184c",
+      "scale": "medium"
     },
     "madeBy": "W7",
     "day": 3
@@ -95,7 +97,8 @@
           "prompt": "A tall grandfather clock in a tiny hooded robe, holding a clipboard, with a sand timer for a face."
         }
       ],
-      "default": "8b163f2b5ad0750a72edc589a005b3be385c739447912fcc3d30b7c804a98022"
+      "default": "8b163f2b5ad0750a72edc589a005b3be385c739447912fcc3d30b7c804a98022",
+      "scale": "medium"
     },
     "madeBy": "W7",
     "day": 3
@@ -119,7 +122,8 @@
           "prompt": "A limp leather wallet with moths flying out of it, hollow eyes and a thin sad mouth, shuffling on tiny coin feet."
         }
       ],
-      "default": "3d6b5ce74dae8bb18f4af7696aaa41c48515d4879db45ab4e41c1541b20b1430"
+      "default": "3d6b5ce74dae8bb18f4af7696aaa41c48515d4879db45ab4e41c1541b20b1430",
+      "scale": "small"
     },
     "madeBy": "W7",
     "day": 3
@@ -143,7 +147,8 @@
           "prompt": "A big smartphone with a blank dark screen and a single tear, hunched over with spindly arms hugging itself."
         }
       ],
-      "default": "112f4b8546fbcc3d38d1b751e11068da58e6e95329fa5b4cc9616561bee6f7fc"
+      "default": "112f4b8546fbcc3d38d1b751e11068da58e6e95329fa5b4cc9616561bee6f7fc",
+      "scale": "small"
     },
     "madeBy": "W7",
     "day": 3
@@ -167,7 +172,8 @@
           "prompt": "A curling old photograph in a cracked frame, the faces rubbed away to blank smudges, walking on frame corners like legs."
         }
       ],
-      "default": "364ebddb8729ed0919ef4697511325f12829439b506b14d8b22aa10d26b86275"
+      "default": "364ebddb8729ed0919ef4697511325f12829439b506b14d8b22aa10d26b86275",
+      "scale": "small"
     },
     "madeBy": "W7",
     "day": 3
@@ -191,7 +197,8 @@
           "prompt": "A long unrolling scroll of paper covered in tiny alarming scribbles, with wide red eyes and a tangle of ribbons trailing behind it."
         }
       ],
-      "default": "a1d93c7cb655a52664c7c527833ac79d1cf97229d52e60c101850cfc2e2df23f"
+      "default": "a1d93c7cb655a52664c7c527833ac79d1cf97229d52e60c101850cfc2e2df23f",
+      "scale": "medium"
     },
     "madeBy": "W7",
     "day": 3
@@ -215,7 +222,8 @@
           "prompt": "A giant grumpy knee joint with a wrinkled face and a small cane, hobbling along with a visible creak."
         }
       ],
-      "default": "54e00009ca7cb55cdee6950602a1cb497eaf99590bc126dbd2d7d3d26cfc9567"
+      "default": "54e00009ca7cb55cdee6950602a1cb497eaf99590bc126dbd2d7d3d26cfc9567",
+      "scale": "medium"
     },
     "madeBy": "W7",
     "day": 3
@@ -239,7 +247,8 @@
           "prompt": "A low black shapeless puddle of darkness with two small pale eyes, spilling out from under a tiny wooden bed."
         }
       ],
-      "default": "a9e6e1474755ebb82cf24091242d49472b25ecd6ce043325aba2e43504fd026e"
+      "default": "a9e6e1474755ebb82cf24091242d49472b25ecd6ce043325aba2e43504fd026e",
+      "scale": "medium"
     },
     "madeBy": "W7",
     "day": 3
@@ -263,7 +272,8 @@
           "prompt": "A shiny friendly robot with a wide painted smile, holding a tiny nameplate and a P45 envelope, rolling forward on one wheel."
         }
       ],
-      "default": "e8bb6813681bc603493c74477e38ee9ff6cb3caa4ede1501dfc35b2e38a74f40"
+      "default": "e8bb6813681bc603493c74477e38ee9ff6cb3caa4ede1501dfc35b2e38a74f40",
+      "scale": "medium"
     },
     "madeBy": "W7",
     "day": 3
@@ -308,7 +318,8 @@
           "prompt": "A small bengal cat with a dark brown coat, bold black rosette spots, yellow eyes and no white patch on her chest, sitting alert."
         }
       ],
-      "default": "34c04596a146c12ae0fb244aecdd954a9affd3617cc9789efa92e987f8787b54"
+      "default": "34c04596a146c12ae0fb244aecdd954a9affd3617cc9789efa92e987f8787b54",
+      "scale": "small"
     },
     "madeBy": "W2",
     "day": 4
@@ -332,7 +343,8 @@
           "prompt": "A small bengal cat with a dark brown coat, bold black rosette spots and no white patch on her chest, curled up asleep with her eyes shut."
         }
       ],
-      "default": "6f75a4269d1b6b6cd8a87fed1dc76c6aafe610d0d30118f7f53981275e11d394"
+      "default": "6f75a4269d1b6b6cd8a87fed1dc76c6aafe610d0d30118f7f53981275e11d394",
+      "scale": "small"
     },
     "madeBy": "W2",
     "day": 4
@@ -402,7 +414,8 @@
           "prompt": "A big, fluffy white Great Pyrenees dog with a thick double coat, a plumed tail and a gentle happy face, standing calmly."
         }
       ],
-      "default": "c61d8a4b361d2f1e71e906765a33f11a28c37e13ffa55cbabf0034d9ffa193f9"
+      "default": "c61d8a4b361d2f1e71e906765a33f11a28c37e13ffa55cbabf0034d9ffa193f9",
+      "scale": "medium"
     },
     "madeBy": "W3",
     "day": 5
@@ -423,7 +436,8 @@
           "prompt": "A closed wooden treasure chest with brass corner fittings and a heavy iron padlock, sitting on the ground, its lid slightly ajar with a faint golden glow spilling out."
         }
       ],
-      "default": "289a9182df403252d1d467946c2454377544d11df8201c27e65cc4cb113915b1"
+      "default": "289a9182df403252d1d467946c2454377544d11df8201c27e65cc4cb113915b1",
+      "scale": "small"
     },
     "flavor": {
       "look": "weathered wood, brass, iron padlock"
@@ -519,7 +533,8 @@
           "prompt": "A single small flower with five rounded red petals and a short green stem with two leaves, standing upright as a solitary object on a plain surface."
         }
       ],
-      "default": "b4bc9b011ef733e3435c25f72efb3559ba4b9c6d60d16a6c06f19e82911a4847"
+      "default": "b4bc9b011ef733e3435c25f72efb3559ba4b9c6d60d16a6c06f19e82911a4847",
+      "scale": "tiny"
     },
     "flavor": {
       "look": "small red flower, green stem"
@@ -617,7 +632,8 @@
           "prompt": "A small square tile-sized patch of glossy arched rainbow, a bright band of red, orange, yellow, green, blue and violet stripes curving across a flat base, with no people, faces or text."
         }
       ],
-      "default": "455f2bf713276bf96862c97039a515548e4202191cc41df9fe55b226f88eddff"
+      "default": "455f2bf713276bf96862c97039a515548e4202191cc41df9fe55b226f88eddff",
+      "scale": "tiny"
     },
     "flavor": {
       "look": "bright glossy rainbow arc stripes"
@@ -643,7 +659,8 @@
           "prompt": "A single golden flower with a bright yellow-gold bloom and layered petals on a slender green stem with two narrow leaves, rooted in a small square of soil, with no face."
         }
       ],
-      "default": "8667f22a48b28e48f63451de137a5e08132c081da5dddf558fda3e5c60241260"
+      "default": "8667f22a48b28e48f63451de137a5e08132c081da5dddf558fda3e5c60241260",
+      "scale": "tiny"
     },
     "flavor": {
       "look": "bright gold petals, green stem"
@@ -687,7 +704,8 @@
           "prompt": "A small round dark-furred mole with pink paws and tiny eyes, poking out of a mound of earth."
         }
       ],
-      "default": "3fee479a013d3d723cea15b3cbd278b477c49dff90bf2ae00e48e079d00e040e"
+      "default": "3fee479a013d3d723cea15b3cbd278b477c49dff90bf2ae00e48e079d00e040e",
+      "scale": "tiny"
     },
     "madeBy": "W14",
     "day": 8
@@ -710,7 +728,8 @@
           "prompt": "A round dark hole in the ground ringed with a mound of loose soil."
         }
       ],
-      "default": "0b9f2666a19311e39574edf40bdf0acc43677c276f1a7ad4ee01aa2b3e01c2c6"
+      "default": "0b9f2666a19311e39574edf40bdf0acc43677c276f1a7ad4ee01aa2b3e01c2c6",
+      "scale": "tiny"
     },
     "madeBy": "W14",
     "day": 8
