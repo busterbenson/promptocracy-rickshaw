@@ -384,7 +384,9 @@
     "id": "T2",
     "name": "Stinky Square",
     "kind": "tile",
-    "attrs": {},
+    "attrs": {
+      "stinky": true
+    },
     "flavor": {
       "smell": "foul"
     },

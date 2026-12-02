@@ -44,3 +44,13 @@ test("507: other actions and a move with no destination pass", () => {
 test("507: it defines the stinky attribute, a yes or no for tiles", () => {
   assert.deepEqual(attributes.map((a) => [a.key, a.type, a.kinds.join()]), [["stinky", "yesno", "tile"]]);
 });
+
+test("507: the game's own Stinky Square (W5) is stinky in catalog.json, so the rule acts on the board", async () => {
+  // The day-5 build left T2's attrs empty, and a missing stinky reads No, so the rule never fired until 12-02.
+  const { readFileSync } = await import("node:fs");
+  const raw = JSON.parse(readFileSync(new URL("../catalog.json", import.meta.url), "utf8"));
+  const entries = Array.isArray(raw) ? raw : raw.entries;
+  const made = entries.filter((e: any) => e.kind === "tile" && e.madeBy === "W5");
+  assert.ok(made.length > 0, "W5 made a tile");
+  for (const e of made) assert.equal(e.attrs?.stinky, true, `${e.id} ${e.name} is stinky`);
+});
