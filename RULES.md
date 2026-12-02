@@ -404,7 +404,7 @@ that a move onto it would chart (rule 504.1) is already charted.
 ### 613 Mole Holes [m]
 **613.1** A player who moves onto a Mole Hole is moved to the other Mole Hole.
 
-**613.2** The move is made at night, when this rule acts, for each living player who moved today and stands on a Mole Hole then, in the order players joined. [interpreted: W14] A player is not moved while a piece or creature stands on the other Mole Hole, or while the board has more or fewer than two Mole Holes. [interpreted: W14]
+**613.2** The move is made at night, when this rule acts, for each player, living or Ghost, who moved today and stands on a Mole Hole then, in the order players joined. [interpreted: W14] A player is not moved while a piece or creature stands on the other Mole Hole, or while the board has more or fewer than two Mole Holes. [interpreted: W14]
 
 ### 614 Mole Holes close [m]
 **614.1** When an Era ends (402.3), both Mole Holes close and are removed from the board.

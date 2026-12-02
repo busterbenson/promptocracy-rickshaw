@@ -33,10 +33,17 @@ test("613.2: a move recorded only as a tile left today counts too", () => {
   assert.ok(isMove(e[0], "a", -2, 3));
 });
 
-test("613.2: a player who didn't move today, a dead player or a Ghost, or a player off the holes is not moved", () => {
+test("613.2: a Ghost who moved today onto a Mole Hole is moved to the other one too", () => {
+  const e = night({ players: [player("g", 1, 1, "ghost")], today: movedBy("g") });
+  assert.equal(e.length, 1);
+  assert.equal(validateEffect(e[0]), null);
+  assert.ok(isMove(e[0], "g", -2, 3), JSON.stringify(e[0]));
+  assert.deepEqual(night({ players: [player("g", 1, 1, "ghost")], today: movedBy() }), []);
+});
+
+test("613.2: a player who didn't move today, a dead player, or a player off the holes is not moved", () => {
   assert.deepEqual(night({ players: [player("a", 1, 1)], today: movedBy() }), []);
   assert.deepEqual(night({ players: [player("d", 1, 1, "dead")], today: movedBy("d") }), []);
-  assert.deepEqual(night({ players: [player("g", 1, 1, "ghost")], today: movedBy("g") }), []);
   assert.deepEqual(night({ players: [player("a", 2, 2)], today: movedBy("a") }), []);
 });
 
