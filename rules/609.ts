@@ -1,9 +1,8 @@
 // Rule 609, Flowers for creatures (commission W9). A player next to a creature (602.2) can give it a Flower (the item W4 made). The site moves it: the giver loses one
 // and the creature holds it. Then a hostile creature (602.1) eats the Flower and loses 1 heart (at 0 it dies and leaves the board, 601.3, 603.2); a neutral one keeps it.
 // A creature with no hearts in the catalog can't lose any (601.2), so it only eats the Flower.
-// 609.2 (P39): the first living player each day to give a Flower to a hostile creature gets 3 points. Dormant: the game records only the acting
-// player's own gives today (ctx.turn.given), not whether another player already gave a hostile creature a Flower today, so no one can be
-// told to be first. Until the game records each day's gives to creatures, this part gives no points.
+// 609.2 (P39): the first living player each day to give a Flower to a hostile creature gets 3 points. "First" is read from ctx.today.gives, which lists what every
+// player gave today before this give; the site holds the give back (a 409) if another give to a creature landed first.
 import { attr, defineRule, effects, entryMadeBy, refuse } from "promptocracy/engine";
 
 type Pos = { x: number; y: number; z: number };
@@ -17,8 +16,15 @@ const findCreature = (ctx: any, c: any) => (c && typeof c === "object" ? ctx.cre
 /** A creature's temper: hostile, or neutral when its entry has none. @rule 602.1 */
 const isHostile = (ctx: any, creature: any) => attr(ctx.catalog.find((e: any) => e.id === creature.entry), "temper") === "hostile";
 
-/** The 3 points for the first Flower given to a hostile creature today. Dormant: who gave first today is not recorded, so it gives none. @rule 609.2 */
-const firstFlowerPoints = (_ctx: any, _giver: any): any[] => [];
+/** The 3 points for the first Flower a living player gives a hostile creature today: none when anyone already gave a hostile creature a Flower today (ctx.today.gives, which has not got this give yet). @rule 609.2 */
+const firstFlowerPoints = (ctx: any, giver: any, flowerId: string): any[] => {
+  const me = ctx.players.find((p: any) => p.ref === giver.ref);
+  if (!me || me.state !== "living") return [];
+  /** A creature entry whose temper is hostile. @rule 602.1 */
+  const hostileEntry = (id: string) => attr(ctx.catalog.find((e: any) => e.id === id), "temper") === "hostile";
+  const earlier = ctx.today.gives.some((g: any) => g.entry === flowerId && g.to.creature !== undefined && hostileEntry(g.to.entry));
+  return earlier ? [] : [effects.points(me.ref, 3, "the first Flower to a hostile creature today (609.2)")];
+};
 
 export default defineRule({
   rule: 609,
@@ -43,7 +49,7 @@ export default defineRule({
     const out: any[] = [effects.eat(c.id, flower.id)];
     const hearts = attr(ctx.catalog.find((e: any) => e.id === c.entry), "hearts");
     if (typeof hearts === "number") out.push(effects.hurt(c.id, 1)); // 601.2: a creature with no hearts can't lose any
-    out.push(...firstFlowerPoints(ctx, actor));                    // 609.2: dormant, gives nothing yet
+    out.push(...firstFlowerPoints(ctx, actor, flower.id));         // 609.2
     return out;
   },
 });

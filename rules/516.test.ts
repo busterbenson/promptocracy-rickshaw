@@ -16,7 +16,7 @@ const seeds = Array.from({ length: 140 }, (_, i) => `s${i}`);
 const one = [{ x: 1, y: 0, z: 0 }];
 /** A place effect for the Golden Flower (S5) on the tile, checked field by field against literals. */
 const isPlaceAt = (e: any, x: number, y: number, z = 0) =>
-  e.type === "place" && Object.values(e).includes("S5") && JSON.stringify(e.tile) === JSON.stringify({ x, y, z });
+  e.type === "place" && e.entry === "S5" && e.under === true && JSON.stringify(e.tile) === JSON.stringify({ x, y, z });
 const isGrant = (e: any, ref: string) => e.type === "grant" && e.player === ref && e.entry === "I8" && (e.count ?? 1) === 1 && e.once === undefined;
 
 test("516.1, 516.2: about 1 night in 7 a raincloud appears (logged) and a Golden Flower grows on a charted tile; otherwise nothing", () => {
@@ -29,7 +29,7 @@ test("516.1, 516.2: about 1 night in 7 a raincloud appears (logged) and a Golden
     days++;
     assert.equal(e[0].type, "log");
     const placed = e.find((x) => x.type === "place");
-    if (!placed) { assert.ok(e.some((x) => isGrant(x, "a")), seed); continue; }
+    assert.ok(placed, seed);   // the flower always grows, even on the tile "a" stands on
     const t = placed.tile;
     assert.ok(isPlaceAt(placed, t.x, t.y, t.z), JSON.stringify(placed));
     assert.ok(ctx.tiles.has(t.x, t.y, t.z), seed);
@@ -38,7 +38,7 @@ test("516.1, 516.2: about 1 night in 7 a raincloud appears (logged) and a Golden
   assert.ok(days >= 6 && days <= 40, `raincloud days: ${days}`);
 });
 
-test("516.1: with nobody on the tile, the flower grows there and nobody gets an umbrella", () => {
+test("516.1: with nobody on the tile, the flower grows there (placed with under, which costs nothing when the tile is clear) and nobody gets an umbrella", () => {
   let seen = 0;
   for (const seed of seeds) {
     const e = night({ seed, tiles: one, players: [player("a", 5, 5)] });
@@ -52,17 +52,17 @@ test("516.1: with nobody on the tile, the flower grows there and nobody gets an 
   assert.ok(seen > 0);
 });
 
-test("516.1: a living player standing on the tile gets an Umbrella; the flower can't grow under a piece yet (dormant)", () => {
+test("516.1: a living player standing on the tile gets an Umbrella, and the flower grows at once under their piece", () => {
   let seen = 0;
   for (const seed of seeds) {
     const e = night({ seed, tiles: one, players: [player("a", 1, 0), player("b", 5, 5)] });
     if (!e.length) continue;
     seen++;
-    assert.equal(e.length, 2, seed);
+    assert.equal(e.length, 3, seed);
     assert.equal(e[0].type, "log");
-    assert.ok(isGrant(e[1], "a"), JSON.stringify(e[1]));
-    assert.equal(validateEffect(e[1]), null);
-    assert.ok(!e.some((x) => x.type === "place"));
+    assert.ok(isPlaceAt(e[1], 1, 0), JSON.stringify(e[1]));
+    assert.ok(isGrant(e[2], "a"), JSON.stringify(e[2]));
+    for (const x of e) assert.equal(validateEffect(x), null);
   }
   assert.ok(seen > 0);
 });
@@ -72,7 +72,7 @@ test("516.1: a dead player or Ghost on the tile gets no umbrella", () => {
     for (const state of ["dead", "ghost"]) {
       const e = night({ seed, tiles: one, players: [player("d", 1, 0, state)] });
       assert.ok(!e.some((x) => x.type === "grant"), seed);
-      assert.ok(!e.some((x) => x.type === "place"), seed);
+      if (e.length) assert.ok(e.some((x) => isPlaceAt(x, 1, 0)), seed);   // the flower still grows under a body that is not living
     }
   }
 });
