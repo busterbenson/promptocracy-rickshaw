@@ -2,8 +2,7 @@
 // raincloud appears, told in the night's log, over a random charted tile no creature or structure is on (516.2); a Golden Flower grows on that
 // tile at once (516.1, 516.3), and a living player standing there gets an Umbrella (516.1, 516.3). The Golden Flower and the Umbrella are the
 // catalog entries P43 made; the Golden Flower is never placed at random when it is built (701.5), and while either is missing the rule does
-// nothing (703.4). The engine can't put a structure on a tile a piece stands on, so when a player stands there the flower doesn't grow yet
-// (that part waits for the power, 107.10); the player still gets the Umbrella.
+// nothing (703.4). The flower grows at once even when a piece stands on the tile: it is placed under it ({under: true}) and the board draws the piece in front.
 import { defineRule, effects, entryMadeBy, structureAt } from "promptocracy/engine";
 
 type Pos = { x: number; y: number; z: number };
@@ -23,6 +22,22 @@ export default defineRule({
     const flower = flowerOf(ctx);
     return flower && entry.id === flower.id ? null : undefined;
   },
+  /**
+   * A living player who moves onto the Golden Flower's tile picks a Flower (W4) from it, at most once a day; the Golden Flower stays (Buster, 2026-12-01). "Once a day" is read from
+   * ctx.today.pickups: a player who has already been handed a Flower by a rule after an action today (this one or rule 511's) gets none. @rule 516.4
+   */
+  afterAction(ctx, actor, action: any) {
+    if (!action || action.kind !== "move" || !action.to) return [];
+    const golden = flowerOf(ctx);
+    const flower = entryMadeBy(ctx.catalog, "W4", "item");
+    if (!golden || !flower) return [];
+    const me = ctx.players.find((p) => p.ref === actor.ref);
+    if (!me || me.state !== "living") return [];
+    const s = structureAt(ctx, action.to.x, action.to.y, action.to.z);
+    if (!s || s.entry !== golden.id) return [];
+    if (ctx.today.pickups.some((k: any) => k.player === me.ref && k.entry === flower.id)) return [];
+    return [effects.grant(me.ref, flower.id)];
+  },
   /** Roll for the day that follows; on a raincloud day the raincloud appears, the flower grows and the player there gets an umbrella. @rule 516.1, 516.2, 516.3 */
   night(ctx) {
     const flower = flowerOf(ctx);
@@ -38,8 +53,8 @@ export default defineRule({
     const tile = { x: t.x, y: t.y, z: t.z };
     const out: any[] = [effects.log(`A raincloud appears over the tile at ${t.x}, ${t.y}, ${t.z} (516.1).`)];
     const standing = ctx.players.filter((p) => p.x === t.x && p.y === t.y && p.z === t.z);
-    // 516.1: the flower grows at once; the engine can't place it under a piece, so with a piece there it waits (dormant, 107.10)
-    if (!standing.length) out.push(effects.place(flower.id, tile));
+    // 516.1: the flower grows at once, under a piece if one stands there
+    out.push(effects.place(flower.id, tile, { under: true }));
     for (const p of standing) if (p.state === "living") out.push(effects.grant(p.ref, umbrella.id));
     return out;
   },
