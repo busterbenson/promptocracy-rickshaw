@@ -1,8 +1,8 @@
 // Rule 613, Mole Holes (W14). A player who moves onto a Mole Hole is moved to the other one (613.1). The engine moves a piece only at night,
-// so the move is made when this rule acts: each living player who moved today (ctx.today.moves, or ctx.leftToday) and stands on a Mole Hole
+// so the move is made when this rule acts: each player, living or Ghost, who moved today (ctx.today.moves, or ctx.leftToday) and stands on a Mole Hole
 // then is moved onto the other Mole Hole, in player order, unless a piece or creature stands there or the board has other than two Mole Holes
 // (613.2). A player moved there did not move onto it by their own move, so they are not moved back the next night unless they move again.
-// A Ghost is not moved: the move effect moves only a living player's piece. While the Mole Hole is not in the catalog the rule does nothing (703.4).
+// A Ghost is a player and is moved too (the move effect moves a Ghost's piece, W14 D2); a dead player, whose piece only lies where it fell, is not. While the Mole Hole is not in the catalog the rule does nothing (703.4).
 import { defineRule, effects, entryMadeBy } from "promptocracy/engine";
 
 type Pos = { x: number; y: number; z: number };
@@ -12,7 +12,7 @@ const holeOf = (ctx: any) => entryMadeBy(ctx.catalog, "W14", "structure");
 
 export default defineRule({
   rule: 613,
-  /** A living player who moved today and stands on a Mole Hole is moved onto the other one. @rule 613.1, 613.2 */
+  /** A player, living or Ghost, who moved today and stands on a Mole Hole is moved onto the other one. @rule 613.1, 613.2 */
   night(ctx) {
     const hole = holeOf(ctx);
     if (!hole) return [];
@@ -29,7 +29,7 @@ export default defineRule({
       pieces.some((p) => p.x === t.x && p.y === t.y && p.z === t.z) || ctx.creatures.some((c) => c.x === t.x && c.y === t.y && c.z === t.z);
     const out: any[] = [];
     for (const p of pieces) {
-      if (p.state !== "living" || !movedToday(p.ref)) continue;
+      if ((p.state !== "living" && p.state !== "ghost") || !movedToday(p.ref)) continue;
       const i = holes.findIndex((s: any) => on(s, p));
       if (i < 0) continue;
       const other = holes[1 - i];
