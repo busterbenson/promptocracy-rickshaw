@@ -85,3 +85,14 @@ test("701.5: a hostile creature that is built is not placed (602.3 says where ho
   assert.equal(rule.placement!(ctx, ctx.catalog[0]), null);
   assert.equal(rule.placement!(ctx, ctx.catalog[1]), undefined);
 });
+test("602.5: in a 4x4 House (608 refuge) a player on any tile of it is not bitten, even from the middle, with the creature right beside them", () => {
+  const catalogS = [...catalog, { id: "S1", kind: "structure", name: "House", attrs: { size: { w: 4, h: 4 }, refuge: true } }];
+  const house = [{ id: 1, entry: "S1", x: 4, y: -3, z: 0, w: 4, h: 4 }];
+  for (const [px, py, cx, cy] of [[5, -2, 6, -2], [4, -3, 3, -3], [7, 0, 8, 1], [6, -1, 5, -1]]) {
+    const c = { id: 1, entry: "C1", x: cx, y: cy, z: 0, hearts: 3, resting: false };
+    assert.deepEqual(old(night({ catalog: catalogS, modules: [rule608], creatures: [c], structures: house, players: [at("a", px, py)] })), [], `${px},${py}`);
+  }
+  const c = { id: 1, entry: "C1", x: 8, y: -4, z: 0, hearts: 3, resting: false };
+  const e = old(night({ catalog: catalogS, modules: [rule608], creatures: [c], structures: house, players: [at("b", 9, -4)] }));
+  assert.deepEqual(e.filter((x) => x.type === "bite").map((x) => x.target.player), ["b"]);
+});

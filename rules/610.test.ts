@@ -35,3 +35,24 @@ test("610.1: nothing next to another structure, with no House on the board, or n
   assert.deepEqual(night({ structures: [], players: [player("a", 2, 0)] }), []);
   assert.deepEqual(night({ catalog: [], players: [player("a", 2, 0)] }), []);
 });
+
+// The House is 4x4 (Buster, 2026-12-02), anchored at (4,-3): x 4..7, y -3..0.
+const house4 = { id: "S1", entry: "S1", x: 4, y: -3, z: 0, w: 4, h: 4 };
+test("610.2: every one of the 20 tiles around a 4x4 House is next to it, and none of the 16 tiles in it, nor any 2 steps away", () => {
+  const ring: number[][] = [], within: number[][] = [], far: number[][] = [];
+  for (let x = 1; x <= 10; x++) for (let y = -6; y <= 3; y++) {
+    const inX = x >= 4 && x <= 7, inY = y >= -3 && y <= 0;
+    if (inX && inY) within.push([x, y]);
+    else if (x >= 3 && x <= 8 && y >= -4 && y <= 1) ring.push([x, y]);
+    else far.push([x, y]);
+  }
+  assert.equal(within.length, 16);
+  assert.equal(ring.length, 20);
+  for (const [x, y] of ring) assert.deepEqual(night({ structures: [house4], players: [player("a", x, y)] }), [heal1], `${x},${y}`);
+  for (const [x, y] of [...within, ...far]) assert.deepEqual(night({ structures: [house4], players: [player("a", x, y)] }), [], `${x},${y}`);
+});
+test("610.2: on a board laid out like the live one (12-02) nobody is next to the 4x4 House: players at 4,-1 and 4,-3 are inside it, one at 7,-5 is 2 steps off, 2,-1 and 2,-5 too; one step west of the House (3,-1) is next to it", () => {
+  const players = [player("ada", 4, -1), player("bo", 4, -3), player("cy", 7, -5), player("dee", 2, -1), player("eli", 2, -5)];
+  assert.deepEqual(night({ structures: [house4], players }), []);
+  assert.deepEqual(night({ structures: [house4], players: [...players.slice(0, 3), player("dee", 3, -1), players[4]] }), [effects.heal("dee", 1)]);
+});
