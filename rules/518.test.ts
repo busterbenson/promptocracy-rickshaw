@@ -62,7 +62,6 @@ test("518.3: with nobody to pass to (only the writer and the first finder are li
 
 test("518.3: a spell whose writer no longer holds the book (or is not living) waits; a spell for another item is not this rule's", () => {
   assert.deepEqual(night({ ...base, players: [player("a"), player("b"), player("c")], spells: [written(1, "b", "heal")] }), []);
-  assert.deepEqual(night({ ...base, players: [player("a"), player("b", { I9: 1 }, "dead"), player("c")], spells: [written(1, "b", "heal")] }), []);
   assert.deepEqual(night({ ...base, spells: [{ ...written(1, "a", "heal"), entry: "I1" }] }), []);
 });
 
@@ -86,4 +85,27 @@ test("518.2: can't give items: a player under that spell gives no item, whicheve
   assert.equal((rule.giveItem!(ctx, { ref: "b" }, "c", "I1") as any).status, 409);
   assert.equal((rule.giveItem!(ctx, { ref: "b" }, "c", "I9") as any).status, 409);
   assert.equal(rule.giveItem!(ctx, { ref: "c" }, "b", "I1"), undefined);
+});
+
+test("518.4: a book held by a dead player passes to a random living player other than the first finder, carrying no spell", () => {
+  const seen = new Set<string>();
+  for (let i = 0; i < 40; i++) {
+    const e = night({ ...base, seed: `d${i}`, players: [player("a"), player("b", { I9: 1 }, "dead"), player("c"), player("d"), player("g", {}, "ghost"), player("x", {}, "dead")] });
+    assert.equal(e.length, 1);
+    assert.deepEqual(e[0], pass("b", e[0].to));
+    assert.equal(validateEffect(e[0]), null);
+    seen.add(e[0].to);
+  }
+  assert.deepEqual([...seen].sort(), ["c", "d"], "never the first finder (a), a Ghost or the dead");
+});
+
+test("518.4: a spell the dead holder wrote but never cast lands on no one, and the book still passes", () => {
+  const e = night({ ...base, seed: "t", players: [player("a"), player("b", { I9: 1 }, "dead"), player("c")], spells: [written(1, "b", "points_up")] });
+  assert.deepEqual(e, [cast(1, null), pass("b", "c")]);
+  assert.ok(e.every((x) => validateEffect(x) === null));
+});
+
+test("518.4: nobody qualifies (only the first finder is living): the book stays; a living holder's book is not touched by this", () => {
+  assert.deepEqual(night({ ...base, players: [player("a"), player("b", { I9: 1 }, "dead")] }), []);
+  assert.deepEqual(night({ ...base, players: [player("a"), player("b", { I9: 1 }), player("c")] }), []);
 });

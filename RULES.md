@@ -319,6 +319,8 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **518.3** At night the spell is cast: the book passes to a random living player other than its writer and its first finder, and the spell's effect lands on that player for one day, the day that opens and the night that ends it; +1 point, -1 point and 1 heart back are given at once. If no player qualifies the spell lands on no one and the book stays. [interpreted: W15]
 
+**518.4** A Spellbook held by a player who has died is not stuck: at night it passes to a random living player other than its first finder, like any other pass, and carries no spell (a spell its dead holder wrote but never cast lands on no one). [interpreted: W15]
+
 ### 519 The hidden Flashlight [m]
 **519.1** The Flashlight is hidden once on a random unoccupied charted tile, and the first living player to move onto that tile receives it.
 

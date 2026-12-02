@@ -1,5 +1,5 @@
 // Rule 518, Spells (W15). A living player holding the Spellbook writes a spell (a name, its words and one effect from a fixed menu), and at night it is cast: the book passes to a random living
-// player other than its writer and its first finder, who gets the spell's effect for a day (518.1, 518.2, 518.3). The site stores the spell and the book's passing; this rule says who may write,
+// player other than its writer and its first finder, who gets the spell's effect for a day (518.1, 518.2, 518.3, 518.4). The site stores the spell and the book's passing; this rule says who may write,
 // whom a spell lands on, and what each effect does. The spell's words are never read here (they are History only). While the book is not in the catalog the rule does nothing (703.4).
 import { defineRule, effects, entryMadeBy, refuse } from "promptocracy/engine";
 
@@ -38,7 +38,7 @@ export default defineRule({
     const first = ctx.firstFinders?.[book.id];
     for (const s of (ctx.spells?.written ?? []).filter((x: any) => x.entry === book.id)) {
       const writer = ctx.players.find((p: any) => p.ref === s.caster);
-      if (!writer || writer.state !== "living" || (writer.items?.[book.id] ?? 0) < 1) continue;   // the writer no longer holds it: the spell waits
+      if (!writer || writer.state !== "living" || (writer.items?.[book.id] ?? 0) < 1) continue;   // the writer no longer holds it or has died: the spell waits, or is settled below if the book is stuck with a dead holder
       const pool = ctx.players.filter((p: any) => p.state === "living" && p.ref !== s.caster && p.ref !== first);
       if (!pool.length) { out.push(effects.castSpell(s.id, null)); continue; }
       const to = pool[Math.floor(ctx.rng() * pool.length)].ref;
@@ -46,6 +46,12 @@ export default defineRule({
       if (s.effect === "points_up") out.push(effects.points(to, 1, "the DIY Spellbook's spell"));
       else if (s.effect === "points_down") out.push(effects.points(to, -1, "the DIY Spellbook's spell"));
       else if (s.effect === "heal") out.push(effects.heal(to, 1));
+    }
+    // A book held by a player who has died is not stuck: it passes like any other pass, carrying no spell (a spell its dead holder had written but not cast lands on no one). @rule 518.4
+    for (const dead of ctx.players.filter((p: any) => p.state === "dead" && (p.items?.[book.id] ?? 0) >= 1)) {
+      for (const s of (ctx.spells?.written ?? []).filter((x: any) => x.entry === book.id && x.caster === dead.ref)) out.push(effects.castSpell(s.id, null));
+      const pool = ctx.players.filter((p: any) => p.state === "living" && p.ref !== first);
+      if (pool.length) out.push(effects.moveItem(book.id, dead.ref, pool[Math.floor(ctx.rng() * pool.length)].ref));
     }
     return out;
   },
