@@ -109,3 +109,8 @@ test("518.4: nobody qualifies (only the first finder is living): the book stays;
   assert.deepEqual(night({ ...base, players: [player("a"), player("b", { I9: 1 }, "dead")] }), []);
   assert.deepEqual(night({ ...base, players: [player("a"), player("b", { I9: 1 }), player("c")] }), []);
 });
+
+test("518.4: a dead holder's unsent spell is settled even when nobody can take the book (it stays)", () => {
+  const e = night({ ...base, players: [player("a"), player("b", { I9: 1 }, "dead")], spells: [written(1, "b", "heal")] });
+  assert.deepEqual(e, [cast(1, null)]);
+});
