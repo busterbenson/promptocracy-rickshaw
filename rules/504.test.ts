@@ -115,3 +115,16 @@ test("504.3: an already charted tile gets no entry", () => {
 test("504.3: a creature entry is never picked", () => {
   assert.ok(charted({ catalog: tileCatalog("T1") }).every((t) => t.entry !== "C1"));
 });
+
+const spell = (effect: string, target = "a", castNight = 4) => ({ id: 1, entry: "I9", caster: "z", effect, target, castNight });
+test("518.2 in 504: a spell cast last night gives the player one extra step, or one fewer (never fewer than 1), for the day only", () => {
+  const two = { x: 2, y: 0, z: 0 };
+  assert.match(ask(two, { day: 5 })!.error, /not within 1 step/);
+  assert.equal(ask(two, { day: 5, spells: [spell("extra_step")] }), null, "an extra step: 1 + 1");
+  assert.equal(ask(two, { day: 6, spells: [spell("extra_step")] })!.status, 400, "the day after, it is over");
+  assert.equal(ask({ x: 2, y: 0, z: 0 }, { day: 5, settings: { "turn.move_distance": 2 }, spells: [spell("fewer_step")] })!.status, 400, "2 - 1 = 1: two steps away is out");
+  assert.equal(ask({ x: 0, y: 1, z: 0 }, { day: 5, settings: { "turn.move_distance": 2 }, spells: [spell("fewer_step")] }), null, "one step is still fine");
+  assert.equal(ask({ x: 0, y: 1, z: 0 }, { day: 5, spells: [spell("fewer_step")] }), null, "never fewer than 1: at distance 1 a fewer-step spell still allows one step");
+  assert.equal(ask(two, { day: 5, spells: [spell("extra_step", "b")] })!.status, 400, "a spell on someone else changes nothing");
+  assert.equal(ask(two, { day: 5, spells: [spell("heal")] })!.status, 400, "another effect changes nothing");
+});

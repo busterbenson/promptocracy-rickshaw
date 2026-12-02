@@ -47,3 +47,14 @@ test("517: while the DIY Spellbook (W15) is not in the catalog the rule does not
     assert.deepEqual(night({ catalog: cat, players: [player("a")] }), []);
   }
 });
+
+test("517.3: only the first finder names the book; nothing to say about another item", () => {
+  const ctx = makeCtx({ catalog, players: [player("a", "living", { I9: 1 }), player("b")], firstFinders: { I9: "a" } });
+  assert.equal(rule.nameItem!(ctx, { ref: "a" }, "I9"), null);
+  assert.deepEqual(rule.nameItem!(ctx, { ref: "b" }, "I9"), { error: "Only the DIY Spellbook's first finder can name it (517.3).", status: 403 });
+  assert.equal(rule.nameItem!(ctx, { ref: "a" }, "I1"), undefined);
+});
+test("517.3: nothing to name while the book is not in the catalog (703.4), and nobody names it before there is a first finder", () => {
+  assert.equal(rule.nameItem!(makeCtx({ catalog: [flower], players: [player("a")] }), { ref: "a" }, "I9"), undefined);
+  assert.equal((rule.nameItem!(makeCtx({ catalog, players: [player("a")] }), { ref: "a" }, "I9") as any).status, 403);
+});
