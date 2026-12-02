@@ -581,15 +581,22 @@
     "name": "Douglas Fir Tree",
     "kind": "item",
     "attrs": {},
-    "flavor": {},
+    "flavor": {
+      "look": "tall dark green conifer"
+    },
     "art": {
       "saved": [
+        {
+          "key": "0208cdd67b3edad5d1856534ea27e71d23d23f06dd3865499183b512f35cdc59",
+          "prompt": "A Douglas fir tree, a tall conifer with dark green needles, a straight brown trunk, and drooping lower branches, standing alone with no ground or base beneath it."
+        },
         {
           "key": "efa6945a4622f437ad91bc2953a0b6e81f354cb80f841b4f1bc99f5e2d0b26cf",
           "prompt": "A tall Douglas fir tree with dark green needles standing on a single square of grassy ground."
         }
       ],
-      "default": "efa6945a4622f437ad91bc2953a0b6e81f354cb80f841b4f1bc99f5e2d0b26cf"
+      "default": "0208cdd67b3edad5d1856534ea27e71d23d23f06dd3865499183b512f35cdc59",
+      "scale": "huge"
     },
     "madeBy": "W11",
     "day": 6
