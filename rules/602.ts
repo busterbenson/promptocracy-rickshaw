@@ -1,4 +1,4 @@
-// Rule 602, Hostile creatures. `night` runs every night (602.3 only on a night when nothing was applied): a hostile creature may appear, then each
+// Rule 602, Hostile creatures. `night` runs every night: a hostile creature may appear (602.3), then each
 // hostile creature that isn't resting steps toward the nearest living player (602.4), then bites every living player next to it and rests (602.5).
 // It works on a copy of the board, so a later step sees what an earlier one did.
 import { attr, chartedAround, defineRule, effects } from "promptocracy/engine";
@@ -19,7 +19,7 @@ export default defineRule({
     return entry.kind === "creature" && attr(entry, "temper") === "hostile" ? null : undefined;
   },
   /** @rule 602.3, 602.4, 602.5 */
-  night(ctx, { applied }) {
+  night(ctx) {
     const out: any[] = [];
     /** @rule 602.1 */
     const hostile = (entry: string) => attr(ctx.catalog.find((e) => e.id === entry), "temper") === "hostile";
@@ -27,8 +27,8 @@ export default defineRule({
     let creatures = ctx.creatures.map((c) => ({ ...c }));
     /** @rule 602.2 */
     const occupied = (t: Pos) => ctx.players.some((p) => p.x === t.x && p.y === t.y && p.z === t.z) || creatures.some((c) => c.x === t.x && c.y === t.y && c.z === t.z);
-    // 602.3: one hostile entry, at random, on a random charted unoccupied tile at least appear_steps from every living player
-    if (applied.length === 0) {
+    // 602.3: every night, one hostile entry, at random, on a random charted unoccupied tile at least appear_steps from every living player
+    {
       const entries = ctx.catalog.filter((e) => e.kind === "creature" && hostile(e.id));
       const far = ctx.settings["creatures.appear_steps"];
       const tiles = ctx.tiles.list().filter((t) => t.z === 0 && !occupied(t) && living.every((p) => p.z !== t.z || dist(p, t) >= far));
