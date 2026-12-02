@@ -102,3 +102,29 @@ test("516: while the Golden Flower or the Umbrella (P43) is not in the catalog t
 test("516: the same seed gives the same night", () => {
   for (const seed of seeds.slice(0, 20)) assert.deepEqual(night({ seed, players: [player("a", 0, 0)] }), night({ seed, players: [player("a", 0, 0)] }));
 });
+
+const flowerItem = { id: "I1", kind: "item", name: "Flower", madeBy: "W4", attrs: {} };
+const pick = (o: any = {}) => rule.afterAction!(
+  ctxOf({ catalog: o.catalog ?? [...catalog, flowerItem], players: [player("a", 1, 0, o.state ?? "living")], structures: o.structures ?? [{ id: 3, entry: "S5", x: 1, y: 0, z: 0, w: 1, h: 1 }], today: { gives: [], pickups: o.pickups ?? [], moves: [] } }),
+  { ref: "a" } as any, { kind: "move", to: o.to ?? { x: 1, y: 0, z: 0 } } as any) as any[];
+
+test("516.4: a living player who moves onto the Golden Flower's tile picks a Flower (W4); the flower stays (no remove)", () => {
+  const e = pick();
+  assert.equal(e.length, 1);
+  assert.equal(e[0].type, "grant");
+  assert.equal(e[0].player, "a");
+  assert.equal(e[0].entry, "I1");
+  assert.equal(validateEffect(e[0]), null);
+});
+test("516.4: at most once a day: not when they were already handed a Flower today", () => {
+  assert.deepEqual(pick({ pickups: [{ player: "a", entry: "I1" }] }), []);
+  assert.equal(pick({ pickups: [{ player: "b", entry: "I1" }] }).length, 1);   // someone else's pick-up does not count
+});
+test("516.4: nothing on another tile, another structure, for a dead player or Ghost, another action, or before the Flower item exists (703.4)", () => {
+  assert.deepEqual(pick({ to: { x: 2, y: 0, z: 0 } }), []);
+  assert.deepEqual(pick({ structures: [{ id: 3, entry: "S9", x: 1, y: 0, z: 0, w: 1, h: 1 }] }), []);
+  assert.deepEqual(pick({ state: "dead" }), []);
+  assert.deepEqual(pick({ state: "ghost" }), []);
+  assert.deepEqual(pick({ catalog }), []);
+  assert.deepEqual(rule.afterAction!(ctxOf({ catalog: [...catalog, flowerItem], players: [player("a", 1, 0)] }), { ref: "a" } as any, { kind: "give_item" } as any), []);
+});

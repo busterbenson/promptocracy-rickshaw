@@ -22,6 +22,22 @@ export default defineRule({
     const flower = flowerOf(ctx);
     return flower && entry.id === flower.id ? null : undefined;
   },
+  /**
+   * A living player who moves onto the Golden Flower's tile picks a Flower (W4) from it, at most once a day; the Golden Flower stays (Buster, 2026-12-01). "Once a day" is read from
+   * ctx.today.pickups: a player who has already been handed a Flower by a rule after an action today (this one or rule 511's) gets none. @rule 516.4
+   */
+  afterAction(ctx, actor, action: any) {
+    if (!action || action.kind !== "move" || !action.to) return [];
+    const golden = flowerOf(ctx);
+    const flower = entryMadeBy(ctx.catalog, "W4", "item");
+    if (!golden || !flower) return [];
+    const me = ctx.players.find((p) => p.ref === actor.ref);
+    if (!me || me.state !== "living") return [];
+    const s = structureAt(ctx, action.to.x, action.to.y, action.to.z);
+    if (!s || s.entry !== golden.id) return [];
+    if (ctx.today.pickups.some((k: any) => k.player === me.ref && k.entry === flower.id)) return [];
+    return [effects.grant(me.ref, flower.id)];
+  },
   /** Roll for the day that follows; on a raincloud day the raincloud appears, the flower grows and the player there gets an umbrella. @rule 516.1, 516.2, 516.3 */
   night(ctx) {
     const flower = flowerOf(ctx);

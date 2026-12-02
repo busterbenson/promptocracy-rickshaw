@@ -301,6 +301,8 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **516.3** The golden flower is the Golden Flower (a 1x1 structure entry of the catalog), it stays on that tile, and it is never placed otherwise (701.5); the umbrella is the Umbrella (an item of the catalog). [interpreted: P43]
 
+**516.4** A living player who moves onto the Golden Flower's tile picks a Flower (W4) from it, at most once a day; the Golden Flower stays. [interpreted: P43]
+
 ## 600. Hearts and creatures
 
 ### 601 Hearts [m]

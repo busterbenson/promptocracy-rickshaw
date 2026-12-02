@@ -73,3 +73,18 @@ test("609.2: a giver who is not living, or a neutral target, earns nothing", () 
 test("609.1: other actions are not this rule's", () => {
   assert.deepEqual(rule.afterAction!(ctxOf(), { ref: "m" } as any, { kind: "move", to: { x: 1, y: 1, z: 0 } } as any), []);
 });
+
+const flankers = [{ ref: "m", x: 0, y: 0, z: 0 }, { ref: "n", x: 2, y: 0, z: 0 }];
+test("609.1 with 605.1 (P12 prevails, 108.1): unflanked, a Flower still hurts a creature but never takes its last heart", () => {
+  assert.deepEqual(after({ creatures: [creature({ hearts: 1 })] }), [effects.eat(4, "I1"), bonus]);        // 1 heart, nobody opposite: not hurt
+  assert.deepEqual(after({ creatures: [creature({ hearts: 2 })] }), [effects.eat(4, "I1"), effects.hurt(4, 1), bonus]);   // 2 -> 1 is allowed
+});
+test("609.1 with 605.1: flanked by two living players on opposite sides, the last heart goes", () => {
+  assert.deepEqual(after({ creatures: [creature({ hearts: 1 })], players: flankers }), [effects.eat(4, "I1"), effects.hurt(4, 1), bonus]);
+});
+test("609.1 with 605.1: a flanker who is not living, or on the same side, does not flank", () => {
+  const dead = [flankers[0], { ...flankers[1], state: "dead", hearts: 0, deadDay: 1 }];
+  const sameSide = [flankers[0], { ref: "n", x: 1, y: 1, z: 0 }];
+  assert.equal(after({ creatures: [creature({ hearts: 1 })], players: dead }).some((e: any) => e.type === "hurt"), false);
+  assert.equal(after({ creatures: [creature({ hearts: 1 })], players: sameSide }).some((e: any) => e.type === "hurt"), false);
+});

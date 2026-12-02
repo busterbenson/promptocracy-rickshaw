@@ -3,6 +3,7 @@
 // A creature with no hearts in the catalog can't lose any (601.2), so it only eats the Flower.
 // 609.2 (P39): the first living player each day to give a Flower to a hostile creature gets 3 points. "First" is read from ctx.today.gives, which lists what every
 // player gave today before this give; the site holds the give back (a 409) if another give to a creature landed first.
+import { canBeDefeated } from "./605.ts";
 import { attr, defineRule, effects, entryMadeBy, refuse } from "promptocracy/engine";
 
 type Pos = { x: number; y: number; z: number };
@@ -48,7 +49,9 @@ export default defineRule({
     if (!c || !isHostile(ctx, c)) return [];                       // a neutral creature keeps it
     const out: any[] = [effects.eat(c.id, flower.id)];
     const hearts = attr(ctx.catalog.find((e: any) => e.id === c.entry), "hearts");
-    if (typeof hearts === "number") out.push(effects.hurt(c.id, 1)); // 601.2: a creature with no hearts can't lose any
+    // 605.1 prevails (108.1, P12): the last heart goes only while two living players flank the creature; unflanked, a Flower still hurts it but stops at 1 heart
+    const lastHeart = typeof c.hearts === "number" && c.hearts <= 1;
+    if (typeof hearts === "number" && (!lastHeart || canBeDefeated(ctx, c))) out.push(effects.hurt(c.id, 1)); // 601.2: a creature with no hearts can't lose any
     out.push(...firstFlowerPoints(ctx, actor, flower.id));         // 609.2
     return out;
   },
