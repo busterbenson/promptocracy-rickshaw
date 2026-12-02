@@ -43,6 +43,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: game
+          fetch-depth: 0   # the rule history is generated from RULES.md's whole git log
       - uses: actions/checkout@v4
         with:
           repository: busterbenson/promptocracy
@@ -58,3 +59,10 @@ jobs:
           T="$(mktemp -d)"
           git -C ../game archive HEAD | tar -x -C "$T"
           node -e 'import("./scripts/bundle-games.mjs").then((m) => { m.checkTree(process.argv[1], "this game"); console.log("checkTree: ok"); })' "$T"
+      # Every rule's History (rules-history.json) is generated from RULES.md's git log; the production build refuses a game whose file is out of date.
+      # After a change to RULES.md run `node scripts/rule-history.mjs <this repo> --write` in the platform repo and commit the file as its own commit; the night
+      # does it for its own changes. This step only asks that the file was made for this RULES.md (a squash-merged change carries its branch's commit shas, which the
+      # next night's regeneration replaces); the build is strict.
+      - name: rules-history.json was made for this RULES.md
+        working-directory: platform
+        run: node scripts/rule-history.mjs ../game --check --loose
