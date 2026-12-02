@@ -5,6 +5,9 @@ import { attr, defineRule, effects, entryMadeBy, structureAt } from "promptocrac
 
 type Pos = { x: number; y: number; z: number };
 
+/** A neutral creature already on the board isn't picked again while it's there (611.4). @rule 611.4 */
+const onBoard = (ctx: any, id: string): boolean => (ctx.creatures ?? []).some((c: any) => c.entry === id);
+
 /** Entries that are never picked: Pancake asleep is only a drawing of Pancake (607.1), and the Mole comes only as 612 says (612.2). @rule 611.3 */
 const notPicked = (ctx: any): Set<string> => {
   const asleep = entryMadeBy(ctx.catalog, "W2", "creature", "pancake asleep");
@@ -17,10 +20,10 @@ const notPicked = (ctx: any): Set<string> => {
 
 export default defineRule({
   rule: 611,
-  /** @rule 611.1, 611.2, 611.3 */
+  /** @rule 611.1, 611.2, 611.3, 611.4 */
   night(ctx) {
     /** A creature entry whose temper is not hostile is neutral. @rule 602.1 */
-    const entries = ctx.catalog.filter((e: any) => e.kind === "creature" && attr(e, "temper") !== "hostile" && !notPicked(ctx).has(e.id));
+    const entries = ctx.catalog.filter((e: any) => e.kind === "creature" && attr(e, "temper") !== "hostile" && !notPicked(ctx).has(e.id) && !onBoard(ctx, e.id));
     if (!entries.length) return [];
     /** A tile no piece, creature or structure is on. @rule 611.2 */
     const free = (t: Pos) =>

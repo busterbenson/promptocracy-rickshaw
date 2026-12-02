@@ -398,6 +398,8 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **611.3** Pancake asleep is only a drawing of Pancake (607.1) and the Mole comes only as rule 612 says, so neither is picked. [interpreted: P47]
 
+**611.4** A neutral creature already on the board isn't picked again while it's there, so Pancake and Charlie stay one of a kind. If every neutral creature is already on the board, none appears. [interpreted: P47]
+
 ### 612 The Mole [m]
 **612.1** Once in each Era the Mole appears on a random unoccupied charted tile and digs two Mole Holes on random unoccupied charted tiles.
 

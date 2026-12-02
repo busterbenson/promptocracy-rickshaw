@@ -74,3 +74,19 @@ test("611.3: Pancake asleep (only a drawing, 607.1) and the Mole (it comes only 
   assert.ok(!picked.has("C15"), "the Mole picked");
   assert.deepEqual([...picked].sort(), ["C12", "C14"]);
 });
+
+test("611.4: a neutral creature already on the board isn't picked again while it's there (P47, Buster 2026-12-02)", () => {
+  const cat = [
+    { id: "C12", kind: "creature", name: "Pancake", madeBy: "W2", attrs: { temper: "neutral", hearts: 3 } },
+    { id: "C14", kind: "creature", name: "Charlie", madeBy: "W3", attrs: { temper: "neutral", hearts: 3 } },
+  ];
+  const creatures = [{ id: 1, entry: "C12", x: 5, y: 5, z: 0, hearts: 3, resting: false }];
+  for (let i = 0; i < 40; i++) {
+    const e = rule.night!(makeCtx({ day: 9, catalog: cat, players: [at("a", 0, 0)], creatures, seed: `u${i}` }), { applied: [] }) as any[];
+    assert.equal(e.length, 1);
+    assert.equal(e[0].entry, "C14", `seed u${i}`);
+  }
+  const both = [...creatures, { id: 2, entry: "C14", x: 6, y: 5, z: 0, hearts: 3, resting: false }];
+  const none = rule.night!(makeCtx({ day: 9, catalog: cat, players: [at("a", 0, 0)], creatures: both, seed: "x" }), { applied: [] }) as any[];
+  assert.deepEqual(none, [], "every neutral one is on the board: none appears");
+});
