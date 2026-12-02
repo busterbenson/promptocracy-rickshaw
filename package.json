@@ -7,6 +7,6 @@
     "test": "node --test \"rules/*.test.ts\""
   },
   "devDependencies": {
-    "promptocracy": "github:busterbenson/promptocracy#feat/footprint-classes"
+    "promptocracy": "github:busterbenson/promptocracy#main"
   }
 }

@@ -47,7 +47,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: busterbenson/promptocracy
-          ref: feat/footprint-classes   # PINNED while the platform PR is open (Buster 12-02, the House 4x4); back to main when it merges
           path: platform
       - uses: actions/setup-node@v4
         with:
