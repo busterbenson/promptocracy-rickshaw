@@ -418,6 +418,9 @@ that a move onto it would chart (rule 504.1) is already charted.
 ### 614 Mole Holes close [m]
 **614.1** When an Era ends (402.3), both Mole Holes close and are removed from the board.
 
+### 615 Mole Hole refuge [m]
+**615.1** A Mole Hole (W14) is a refuge: a living player standing on a Mole Hole cannot be bitten by hostile creatures (608.1).
+
 ## 700. Making things
 
 ### 701 The catalog [m]
