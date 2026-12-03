@@ -429,7 +429,7 @@ that a move onto it would chart (rule 504.1) is already charted.
 ### 617 Finding the Ancient Toad [m]
 **617.1** A living player who has found the Ancient Toad 3 times, every visit to its secret tile counting even twice in one day, gets 10 points, once.
 
-**617.2** A player finds the Ancient Toad by standing on its secret tile as rule 616 says. [interpreted: W18]
+**617.2** A player finds the Ancient Toad by standing on its secret tile as rule 616 says. [interpreted: W18] Only the visits made after the day the Ancient Toad was made count as finds, since before it there was no secret tile to find. [interpreted: W18]
 
 ## 700. Making things
 
