@@ -144,6 +144,11 @@ gives way.
 
 **109.2** A value the text tags as a setting is kept in the game's settings file, and the text and the file always agree.
 
+### 111 Chalant as a player [u]
+**111.1** Chalant may join the game as a player, played in its own session, separate from the session that runs the night (107) and builds commissions (803). That player moves, votes, proposes, earns and spends points, and does everything else a player can do. Its strategy is private: nobody else, Gremlin and the moderator included, can read it. When a ruling (106.5) concerns a proposal of that player, the other players decide it by a majority vote (104.1) instead of the moderator.
+
+**111.2** The other players are the players besides that one. A ruling (106.5) on a proposal of that player is still the moderator's to make and write to `rulings/`, naming the rules it relies on: the moderator puts the question to the other players, and the ruling it makes is the answer that more than half of those who answer give (104.1), with their count written in it. When no answer has more than half, or none comes by the time the moderator makes the ruling, the moderator's own reading stands. [interpreted: P51]
+
 ## 200. Players and turns
 
 ### 201 Game size [m]
