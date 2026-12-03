@@ -421,6 +421,16 @@ that a move onto it would chart (rule 504.1) is already charted.
 ### 615 Mole Hole refuge [m]
 **615.1** A Mole Hole (W14) is a refuge: a living player standing on a Mole Hole cannot be bitten by hostile creatures (608.1).
 
+### 616 The Ancient Toad [m]
+**616.1** Once, a random unoccupied charted tile is picked as the secret tile of the Ancient Toad and stays the same; each time a living player stands on it, a Toad card with a limerick is shown to that player.
+
+**616.2** The Ancient Toad is the creature W18 makes. [interpreted: W18] The game keeps no record a rule could keep the secret tile in, so it is one ground tile of the starting island (503.1), drawn at random from the Toad's id, so it is the same tile every day. [interpreted: W18] A living player stands on it when they move onto it by their own move. [interpreted: W18]
+
+### 617 Finding the Ancient Toad [m]
+**617.1** A living player who has found the Ancient Toad 3 times, every visit to its secret tile counting even twice in one day, gets 10 points, once.
+
+**617.2** A player finds the Ancient Toad by standing on its secret tile as rule 616 says. [interpreted: W18]
+
 ## 700. Making things
 
 ### 701 The catalog [m]

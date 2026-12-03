@@ -787,5 +787,28 @@
     },
     "madeBy": "W16",
     "day": 8
+  },
+  {
+    "id": "C16",
+    "name": "The Ancient Toad",
+    "kind": "creature",
+    "attrs": {
+      "hearts": 3,
+      "temper": "neutral"
+    },
+    "flavor": {
+      "wisdom": "Limericks of ancient frog wisdom that seem unhelpful but add up"
+    },
+    "art": {
+      "saved": [
+        {
+          "key": "d971fa7470ab700cc20eac82a20f28a477f58e9dc9603c8266ceaaecec687194",
+          "prompt": "A huge, ancient warty toad with mossy skin and wise half-closed eyes, sitting calmly."
+        }
+      ],
+      "default": "d971fa7470ab700cc20eac82a20f28a477f58e9dc9603c8266ceaaecec687194"
+    },
+    "madeBy": "W18",
+    "day": 9
   }
 ]
