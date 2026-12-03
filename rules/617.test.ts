@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { makeCtx } from "promptocracy/engine/testing";
-import rule, { FINDS_NEEDED, isFind } from "./617.ts";
+import rule, { FINDS_NEEDED, FIND_POINTS, isFind } from "./617.ts";
 import { secretTile } from "./616.ts";
 
-const toad = { id: "C16", kind: "creature", name: "The Ancient Toad", madeBy: "W18", attrs: { hearts: 3, temper: "neutral" } };
+const toad = { id: "C16", kind: "creature", name: "The Ancient Toad", madeBy: "W18", attrs: { hearts: 3, temper: "neutral" }, day: 9 };
 const blob = { id: "C1", kind: "creature", name: "Blob", madeBy: null, attrs: {} };
 const catalog = [blob, toad];
 
@@ -22,12 +22,36 @@ test("617.2: a find is a living player's own move onto the Toad's secret tile (6
   assert.equal(isFind(ctx, { ref: "a" }, move({ x: b.x, y: b.y + 1, z: 0 })), false);
 });
 
-test("617.1: the game keeps no count of finds, so no points are given yet, even on a find", () => {
-  assert.equal(FINDS_NEEDED, 3);
+const pointsFor = (visits: any[], ref = "a", state = "living") => {
   const t = secretTile(ctxOf({}), toad);
   const b = besideOf(t);
-  const ctx = ctxOf({ players: [player("a", b.x, b.y)] });
-  assert.deepEqual(rule.afterAction!(ctx, { ref: "a" } as any, move(t)), []);
+  const ctx = ctxOf({ players: [player(ref, b.x, b.y, state)], visits });
+  return rule.afterAction!(ctx, { ref } as any, move(t));
+};
+const visitsOn = (...days: number[]) => { const t = secretTile(ctxOf({}), toad); return days.map((day) => ({ player: "a", x: t.x, y: t.y, z: 0, day })); };
+
+test("617.1: the third find gives 10 points, once: the first, second, fourth and later finds give nothing", () => {
+  assert.equal(FINDS_NEEDED, 3);
+  assert.deepEqual(pointsFor(visitsOn(10, 11)), [{ type: "points", player: "a", delta: FIND_POINTS, reason: "found the Ancient Toad 3 times (617.1)" }]);
+  assert.deepEqual(pointsFor([]), []);
+  assert.deepEqual(pointsFor(visitsOn(10)), []);
+  assert.deepEqual(pointsFor(visitsOn(10, 11, 12)), []);
+  assert.deepEqual(pointsFor(visitsOn(10, 11, 12, 13)), []);
+});
+
+test("617.1: every visit counts, twice in one day too", () => {
+  assert.equal(pointsFor(visitsOn(10, 10)).length, 1);
+});
+
+test("617.1, 617.2: visits on or before the day the Toad was made do not count, and another player's visits are not yours", () => {
+  assert.deepEqual(pointsFor(visitsOn(7, 8, 9)), []);
+  assert.equal(pointsFor(visitsOn(9, 10)).length, 0, "the day-9 visit is before the Toad existed: this is only the second find");
+  assert.equal(pointsFor(visitsOn(9, 10, 11)).length, 1, "days 10 and 11 count, so this is the third find");
+  assert.deepEqual(pointsFor(visitsOn(10, 11), "b"), [], "player b has no visits of their own");
+});
+
+test("617.1: a player who is not living is given nothing", () => {
+  assert.deepEqual(pointsFor(visitsOn(10, 11), "a", "ghost"), []);
 });
 
 test("617: while the Ancient Toad (W18) is not in the catalog there is nothing to find (703.4)", () => {
