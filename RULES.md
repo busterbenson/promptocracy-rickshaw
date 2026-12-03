@@ -331,6 +331,11 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **520.2** The tiles this adds are the ones in that square that rule 504.1 doesn't already chart around where they land, and each newly charted one is a tile entry picked as rule 504.3 says. [interpreted: W16] The Flashlight (W16) lights this way unless its flashlight attribute is No. [interpreted: W16]
 
+### 521 Storms [m]
+**521.1** Each day has local weather: at night, when this rule acts, a storm appears over a random charted tile and the charted tiles next to it (602.2), and stays there until the next night. A living player standing in the storm cannot be bitten by hostile creatures (602.5) while it lasts. The storm is weather, told in the night's log, not an entry on the board.
+
+**521.2** The game keeps no record of where the storm is, so its middle tile is drawn at random from the night's day number among the charted tiles, and every question about the storm that night finds the same tile. [interpreted: P52] The storm keeps the bites of that night away, the night it appears, as creatures bite only at night (602.5). [interpreted: P52]
+
 ## 600. Hearts and creatures
 
 ### 601 Hearts [m]
