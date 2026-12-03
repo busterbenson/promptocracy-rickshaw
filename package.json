@@ -7,6 +7,6 @@
     "test": "node --test \"rules/*.test.ts\""
   },
   "devDependencies": {
-    "promptocracy": "github:busterbenson/promptocracy#feat/w18-private-card-find-count"
+    "promptocracy": "github:busterbenson/promptocracy#main"
   }
 }
