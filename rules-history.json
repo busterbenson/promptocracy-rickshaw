@@ -1,4 +1,4 @@
-{"version":1,"rules_sha":"c76effb294fb7cda1984ad47e4ededce3443c8e75fe5bca375f30681a1d6f48d","commits":82,"rules":{
+{"version":1,"rules_sha":"1c598a05a8c90130f64c2368d7233d0c4bb7ac13ec21c5b32075df241820b895","commits":85,"rules":{
 "101":[
 {"rev":4,"kind":"changed","what":"Clause 101.1 changed","source":"operator","n":null,"reason":"Rules cleanup B: say each fact once, Era points as a setting, marks on every rule","day":0,"sha":"9219d52","date":"2026-11-21","changes":[{"clause":"101.1","op":"changed","before":"Every player, and the moderator, must follow the rules in this file as they stand on `main`.","after":"Every player, and the moderator, must follow the rules in this file as they stand on `main`. Nothing a player or the moderator remembers counts unless it is written here."}]},
 {"rev":3,"kind":"marked","what":"Now unanimous","source":"operator","n":null,"reason":"Renumber rules into hundreds blocks (promptocracy#8)","day":0,"sha":"3092754","date":"2026-11-19","changes":[{"clause":null,"op":"mark","before":"none","after":"unanimous"}]},
@@ -271,6 +271,9 @@
 "520":[
 {"rev":1,"kind":"added","what":"Added","source":"ticket","n":"W16","reason":"The Hidden Flashlight","day":8,"sha":"fb80f04","date":"2026-12-02","changes":[{"clause":"520.1","op":"added","after":"When a player holding the Flashlight moves, every tile within 3 tiles of them is charted instead of 2 (rule 504.1), except the 4 corners of that square."},{"clause":"520.2","op":"added","after":"The tiles this adds are the ones in that square that rule 504.1 doesn't already chart around where they land, and each newly charted one is a tile entry picked as rule 504.3 says. [interpreted: W16] The Flashlight (W16) lights this way unless its flashlight attribute is No. [interpreted: W16]"}]}
 ],
+"521":[
+{"rev":1,"kind":"added","what":"Added","source":"proposal","n":"P52","reason":"Add rule 521 to block 500","day":9,"sha":"80ac8b0","date":"2026-12-03","votes":"3-0","changes":[{"clause":"521.1","op":"added","after":"Each day has local weather: at night, when this rule acts, a storm appears over a random charted tile and the charted tiles next to it (602.2), and stays there until the next night. A living player standing in the storm cannot be bitten by hostile creatures (602.5) while it lasts. The storm is weather, told in the night's log, not an entry on the board."},{"clause":"521.2","op":"added","after":"The game keeps no record of where the storm is, so its middle tile is drawn at random from the night's day number among the charted tiles, and every question about the storm that night finds the same tile. [interpreted: P52] The storm keeps the bites of that night away, the night it appears, as creatures bite only at night (602.5). [interpreted: P52]"}]}
+],
 "601":[
 {"rev":2,"kind":"clause_added","what":"Clause 601.4 added","source":"proposal","n":"P34","reason":"Add a clause to rule 601 (Hearts)","day":6,"sha":"3fd46e2","date":"2026-11-30","votes":"3-0","changes":[{"clause":"601.4","op":"added","after":"A living player who picks up a Flower (W4) from a tile gets 1 heart back, up to the most they can have (601.1)."}]},
 {"rev":1,"kind":"added","what":"Added","source":"operator","n":null,"reason":"Rules 404, 601-604: death, Ghosts, giving a heart, how the game ends (#30)","day":0,"sha":"2101fa2","date":"2026-11-22","changes":[{"clause":"601.1","op":"added","after":"You start with 3 hearts. [setting: hearts.start] You can't have more hearts than you started with."},{"clause":"601.2","op":"added","after":"A creature has the hearts its catalog entry gives it. A creature with no hearts in the catalog can't lose any."},{"clause":"601.3","op":"added","after":"A player or creature that reaches 0 hearts dies (603)."}]}
@@ -320,6 +323,15 @@
 ],
 "614":[
 {"rev":1,"kind":"added","what":"Added","source":"ticket","n":"W14","reason":"Mole and the Mole Hole portals","day":8,"sha":"5e5a5ea","date":"2026-12-02","changes":[{"clause":"614.1","op":"added","after":"When an Era ends (402.3), both Mole Holes close and are removed from the board."}]}
+],
+"615":[
+{"rev":1,"kind":"added","what":"Added","source":"proposal","n":"P53","reason":"Add rule 615 to block 600","day":9,"sha":"5589fb7","date":"2026-12-03","votes":"3-0","changes":[{"clause":"615.1","op":"added","after":"A Mole Hole (W14) is a refuge: a living player standing on a Mole Hole cannot be bitten by hostile creatures (608.1)."}]}
+],
+"616":[
+{"rev":1,"kind":"added","what":"Added","source":"ticket","n":"W18","reason":"The Ancient Toad and its Limericks","day":9,"sha":"0ee7553","date":"2026-12-03","changes":[{"clause":"616.1","op":"added","after":"Once, a random unoccupied charted tile is picked as the secret tile of the Ancient Toad and stays the same; each time a living player stands on it, a Toad card with a limerick is shown to that player."},{"clause":"616.2","op":"added","after":"The Ancient Toad is the creature W18 makes. [interpreted: W18] The game keeps no record a rule could keep the secret tile in, so it is one ground tile of the starting island (503.1), drawn at random from the Toad's id, so it is the same tile every day. [interpreted: W18] A living player stands on it when they move onto it by their own move. [interpreted: W18]"}]}
+],
+"617":[
+{"rev":1,"kind":"added","what":"Added","source":"ticket","n":"W18","reason":"The Ancient Toad and its Limericks","day":9,"sha":"0ee7553","date":"2026-12-03","changes":[{"clause":"617.1","op":"added","after":"A living player who has found the Ancient Toad 3 times, every visit to its secret tile counting even twice in one day, gets 10 points, once."},{"clause":"617.2","op":"added","after":"A player finds the Ancient Toad by standing on its secret tile as rule 616 says. [interpreted: W18]"}]}
 ],
 "701":[
 {"rev":4,"kind":"clause_added","what":"Clause 701.5 added","source":"operator","n":null,"reason":"701.5: built creatures and structures are placed (operator edit)","day":4,"sha":"fa8e257","date":"2026-11-27","changes":[{"clause":"701.5","op":"added","after":"A creature or structure that is built is placed once, the night it is built, on a random unoccupied charted tile, like a creature that appears (602.3), unless a rule says where it goes or that it isn't placed. A structure needs every one of its tiles charted and unoccupied."}]},
