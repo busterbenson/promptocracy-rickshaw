@@ -436,6 +436,11 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **617.2** A player finds the Ancient Toad by standing on its secret tile as rule 616 says. [interpreted: W18] Only the visits made after the day the Ancient Toad was made count as finds, since before it there was no secret tile to find. [interpreted: W18]
 
+### 618 Striking [m]
+**618.1** A living player next to a hostile creature (602.2) may strike it so it loses 1 heart (601.2).
+
+**618.2** A strike never takes a creature's last heart unless two living players flank it as rule 605.1 says; otherwise the creature stays at 1 heart. [interpreted: P54]
+
 ## 700. Making things
 
 ### 701 The catalog [m]
