@@ -828,5 +828,23 @@
     },
     "madeBy": "W17",
     "day": 10
+  },
+  {
+    "id": "F2",
+    "name": "The Daily Gremlin",
+    "kind": "feature",
+    "attrs": {},
+    "flavor": {},
+    "art": {
+      "saved": [
+        {
+          "key": "32c1d69119c57c2117fcc7cb30234630aa40bf7d422ced486401e7b2654d80a1",
+          "prompt": "A rolled-up newspaper tied with string, with a bold headline and columns of print visible at the curled ends."
+        }
+      ],
+      "default": "32c1d69119c57c2117fcc7cb30234630aa40bf7d422ced486401e7b2654d80a1"
+    },
+    "madeBy": "W19",
+    "day": 10
   }
 ]

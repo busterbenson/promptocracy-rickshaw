@@ -191,6 +191,9 @@ midnight in the old zone.
 
 **207.2** Gremlin answers a note or comment that names him. It counts as one of your messages to him (106.7).
 
+### 208 The Daily Gremlin [m]
+**208.1** At the start of each day, once the night has been processed (107.1), Gremlin writes a short newsletter shown at the top of the Summary tab: it recaps how the previous night's votes went (104.4), adds dramatic and silly color, weaves in threads and themes from earlier newsletters, and ends with a cliffhanger about the coming day.
+
 ## 300. Proposals and rulings
 
 ### 301 Overruling the moderator [m]
