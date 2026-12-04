@@ -1,13 +1,20 @@
-// Rule 208, The Daily Gremlin (commission W19). The newsletter is part of the site, not the board (702.1): the feature The
-// Daily Gremlin (W19). Gremlin writing a newsletter each morning and the site showing it at the top of the Summary tab wait
-// for a power the game doesn't have yet: no hook or effect lets a rule have Gremlin write text or put it on the Summary tab.
-// Until then the rule is in the rules and does nothing (107.10), so this module has no hooks; it only finds the feature
-// (703.4) for the day the power comes.
-import { defineRule, entryMadeBy } from "promptocracy/engine";
+// Rule 208, The Daily Gremlin (commission W19). Each night, while the feature The Daily Gremlin (W19) is in the catalog (703.4), the
+// night hook asks the site for the next day's newsletter under the feature's name (the platform's `newsletter` effect). The site
+// has Gremlin write it once the night has been processed and the day has opened (107.1), from what History shows (104.4) and the
+// earlier issues (208.3), and shows it at the top of the Summary tab. The issue is text on the site, not the board (702.1): the
+// hook changes nothing on the board and adds no History line. A day whose issue can't be written has none (208.4).
+import { defineRule, effects, entryMadeBy } from "promptocracy/engine";
 
 /** The Daily Gremlin feature (W19), or null while it is not in the catalog (703.4). @rule 208.1 */
 export function dailyGremlinFeature(ctx: { catalog: any[] }): any | null {
   return entryMadeBy(ctx.catalog, "W19", "feature") ?? null;
 }
 
-export default defineRule({ rule: 208 });
+export default defineRule({
+  rule: 208,
+  /** One issue a night, for the day the night opens. @rule 208.1 */
+  night(ctx) {
+    const f = dailyGremlinFeature(ctx);
+    return f ? [effects.newsletter(f.id)] : [];
+  },
+});
