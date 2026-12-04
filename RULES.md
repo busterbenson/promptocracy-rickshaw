@@ -194,6 +194,12 @@ midnight in the old zone.
 ### 208 The Daily Gremlin [m]
 **208.1** At the start of each day, once the night has been processed (107.1), Gremlin writes a short newsletter shown at the top of the Summary tab: it recaps how the previous night's votes went (104.4), adds dramatic and silly color, weaves in threads and themes from earlier newsletters, and ends with a cliffhanger about the coming day.
 
+**208.2** The newsletter is at most 1500 characters and is written from what History shows of the previous day's ballot and night. [interpreted: W19]
+
+**208.3** To weave in earlier threads, Gremlin reads the last 5 newsletters. [interpreted: W19]
+
+**208.4** A day whose newsletter Gremlin can't write has none, and the day is not held for it. [interpreted: W19]
+
 ## 300. Proposals and rulings
 
 ### 301 Overruling the moderator [m]

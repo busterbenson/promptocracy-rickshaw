@@ -10,11 +10,22 @@ test("208.1: with the feature in the catalog, the rule finds The Daily Gremlin (
   const ctx = makeCtx({ day: 11, catalog: [notes, feature], players: [{ ref: "a", x: 0, y: 0 }] });
   assert.equal(dailyGremlinFeature(ctx)?.id, "F2");
 });
-test("208.1: without it, the rule has nothing to act on (703.4)", () => {
+
+test("208.1: each night with the feature in the catalog, the hook asks for exactly one newsletter, under the feature", () => {
+  const ctx = makeCtx({ day: 11, catalog: [notes, feature], players: [{ ref: "a", x: 0, y: 0 }] });
+  const out = rule.night!(ctx) as any[];
+  assert.equal(out.length, 1);
+  assert.equal(out[0].type, "newsletter");
+  assert.equal(out[0].entry, "F2");
+});
+
+test("208.1: without the feature, the night asks for nothing (703.4)", () => {
   const ctx = makeCtx({ day: 11, catalog: [notes], players: [{ ref: "a", x: 0, y: 0 }] });
   assert.equal(dailyGremlinFeature(ctx), null);
+  assert.deepEqual(rule.night!(ctx), []);
 });
-test("208.1: the newsletter is dormant: the module has no hooks, so it changes nothing on the board, at night or in a turn", () => {
+
+test("208.1: the newsletter is site text, not the board (702.1): the rule only has a night hook", () => {
   assert.equal(rule.rule, 208);
-  assert.deepEqual(Object.keys(rule), ["rule"]);
+  assert.deepEqual(Object.keys(rule).sort(), ["night", "rule"]);
 });
