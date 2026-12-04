@@ -810,5 +810,23 @@
     },
     "madeBy": "W18",
     "day": 9
+  },
+  {
+    "id": "T3",
+    "name": "Water",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {},
+    "art": {
+      "saved": [
+        {
+          "key": "c2878d393007e01a920f975c11f435dc82e8016d749950f8ea1bb2a15a00aeca",
+          "prompt": "A square of blue rippling water seen from above."
+        }
+      ],
+      "default": "c2878d393007e01a920f975c11f435dc82e8016d749950f8ea1bb2a15a00aeca"
+    },
+    "madeBy": "W17",
+    "day": 10
   }
 ]

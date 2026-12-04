@@ -341,6 +341,11 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **521.2** The game keeps no record of where the storm is, so its middle tile is drawn at random from the night's day number among the charted tiles, and every question about the storm that night finds the same tile. [interpreted: P52] The storm keeps the bites of that night away, the night it appears, as creatures bite only at night (602.5). [interpreted: P52]
 
+### 522 Clustering tiles [m]
+**522.1** When a move charts a tile (504.3), it has a 25% chance to be the same type as a randomly chosen charted neighbouring tile; otherwise it is picked at random from the tile entries.
+
+**522.2** A tile's neighbouring tiles are the 8 tiles next to it on its level that were charted before the move and are a tile entry of the catalog, and a new tile with no such neighbour is picked at random as rule 504.3 says. [interpreted: W17] This counts for every tile a move charts, the ones the Flashlight adds (520.2) included. [interpreted: W17]
+
 ## 600. Hearts and creatures
 
 ### 601 Hearts [m]
