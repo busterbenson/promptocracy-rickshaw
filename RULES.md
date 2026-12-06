@@ -462,6 +462,14 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **620.2** The seam is mended after the creatures have bitten (602.6), and the three stand on the same level. [interpreted: P69] On a longer diagonal line, every three players in a row along it are a set of their own, each rolled on its own, so a player in two mended sets gets a heart back from each. [interpreted: P69]
 
+### 621 Petting Charlie [m]
+**621.1** Once a day, each living player who started their turn within 5 steps of Charlie (C14) and moves next to him (602.2) pets him and gets 1 Charlie's Snowy Fur.
+
+**621.2** Charlie's Snowy Fur is the item W21 makes, and the player gets it right after the move that ends next to Charlie. [interpreted: W21] Where a player started their turn is where their piece stood before their own move that day, and Charlie does not move by day (611.5), so both are counted on Charlie's level from where he stands. [interpreted: W21] A player who has already got a Charlie's Snowy Fur after a move today gets no other that day. [interpreted: W21]
+
+### 622 Snowy Fur for gold [m]
+**622.1** From the day after they get it, a player can turn Charlie's Snowy Fur into a random 1 to 5 Gold Coins (I3), and a fur not turned in by the 5th day after it was given disappears with no gold.
+
 ## 700. Making things
 
 ### 701 The catalog [m]

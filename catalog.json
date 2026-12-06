@@ -846,5 +846,25 @@
     },
     "madeBy": "W19",
     "day": 10
+  },
+  {
+    "id": "I11",
+    "name": "Charlie's Snowy Fur",
+    "kind": "item",
+    "attrs": {},
+    "flavor": {
+      "look": "A small tuft of snowy white fur"
+    },
+    "art": {
+      "saved": [
+        {
+          "key": "047a1b25ca4f9108f095d9b5ba0801cfe5acb77c5732dcd777e2cbdf7e05ccb1",
+          "prompt": "A small fluffy tuft of snowy white dog fur."
+        }
+      ],
+      "default": "047a1b25ca4f9108f095d9b5ba0801cfe5acb77c5732dcd777e2cbdf7e05ccb1"
+    },
+    "madeBy": "W21",
+    "day": 12
   }
 ]
