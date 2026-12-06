@@ -34,11 +34,47 @@ test("618.1 (P65): a punch at a neutral creature takes 1 heart", () => {
   assert.deepEqual(out, [effects.hurt(4, 1)]);
   assert.equal(validateEffect(out[0]), null);
 });
-test("618.1 (P65, dormant): punching a player and the once-a-day limit do nothing: every punch next to a creature is allowed", () => {
-  const ctx = ctxOf();
-  assert.equal(rule.strikeCreature!(ctx, { ref: "m" } as any, 4), null);
-  assert.equal(rule.strikeCreature!(ctx, { ref: "m" } as any, 4), null);
-  assert.equal((rule as any).giveHeart, undefined);
+const struckBy = (ref: string, to: any) => ({ striker: ref, to });
+const withToday = (strikes: any[], o: any = {}) => makeCtx({ day: 5, catalog, creatures: o.creatures ?? [creature()], players: o.players ?? [me, other], today: { gives: [], pickups: [], moves: [], strikes } });
+const other = { ref: "o", x: 0, y: 1, z: 0, hearts: 3 };
+const punch = (ctx: any, ref = "m", target = "o") => rule.strikePlayer!(ctx, { ref } as any, target) as any;
+test("618.1 (P65): a living player next to another living player may punch them, diagonals included", () => {
+  assert.equal(punch(withToday([])), null);
+  assert.equal(punch(withToday([], { players: [me, { ...other, x: 1, y: 1 }] })), null);
+  assert.equal(punch(withToday([], { players: [me, { ...other, x: -1, y: -1 }] })), null);
+});
+test("618.1 (P65): not from farther away, on another level, at someone not living, or by someone not living", () => {
+  assert.match(punch(withToday([], { players: [me, { ...other, x: 2, y: 0 }] })).error, /next to them/);
+  assert.match(punch(withToday([], { players: [me, { ...other, z: 1 }] })).error, /next to them/);
+  assert.match(punch(withToday([], { players: [me, { ...other, state: "dead", hearts: 0, deadDay: 1 }] })).error, /another living player/);
+  assert.match(punch(withToday([], { players: [me, { ...other, state: "ghost", hearts: 0, deadDay: 1 }] })).error, /another living player/);
+  assert.equal(punch(withToday([], { players: [{ ...me, state: "dead", hearts: 0, deadDay: 1 }, other] })).status, 403);
+  assert.equal(punch(withToday([]), "nobody").status, 403);
+  assert.match(punch(withToday([]), "m", "nobody").error, /another living player/);
+  assert.match(punch(withToday([]), "m", "m").error, /next to them/);   // never yourself
+});
+test("618.1 (P65): you can punch once a day: a punch at a player, or at a creature, uses it", () => {
+  assert.match(punch(withToday([struckBy("m", { player: "o" })])).error, /once a day/);
+  assert.match(punch(withToday([struckBy("m", { creature: 4, entry: "C1" })])).error, /once a day/);
+  assert.match(rule.strikeCreature!(withToday([struckBy("m", { player: "o" })]), { ref: "m" } as any, 4)!.error, /once a day/);
+  assert.match(rule.strikeCreature!(withToday([struckBy("m", { creature: 4, entry: "C1" })]), { ref: "m" } as any, 4)!.error, /once a day/);
+  assert.equal(rule.strikeCreature!(withToday([]), { ref: "m" } as any, 4), null);
+});
+test("618.1 (P65): another player's punch, or none today (the day's record empty again), does not use yours", () => {
+  assert.equal(punch(withToday([struckBy("o", { player: "m" })])), null);
+  assert.equal(rule.strikeCreature!(withToday([struckBy("o", { creature: 4, entry: "C1" })]), { ref: "m" } as any, 4), null);
+  assert.match(punch(withToday([struckBy("o", { player: "m" })]), "o", "m").error, /once a day/);   // o has punched today, so o is refused
+});
+test("618.1 (P65): a punch at a player takes 1 heart from that player, even their last (601.3)", () => {
+  const out = rule.afterAction!(withToday([]), { ref: "m" } as any, { kind: "strike_player", target: "o" } as any) as any[];
+  assert.deepEqual(out, [effects.hurtPlayer("o", 1)]);
+  assert.equal(validateEffect(out[0]), null);
+  const last = rule.afterAction!(withToday([], { players: [me, { ...other, hearts: 1 }] }), { ref: "m" } as any, { kind: "strike_player", target: "o" } as any) as any[];
+  assert.deepEqual(last, [effects.hurtPlayer("o", 1)]);   // 618.2 protects a creature's last heart, not a player's
+  assert.deepEqual(rule.afterAction!(withToday([]), { ref: "m" } as any, { kind: "strike_player" } as any), []);
+});
+test("618.1 (P65): 618.2's flanking does not apply to a player: a lone puncher takes a player's last heart", () => {
+  assert.deepEqual(rule.afterAction!(withToday([], { players: [me, { ...other, hearts: 1 }] }), { ref: "m" } as any, { kind: "strike_player", target: "o" } as any), [effects.hurtPlayer("o", 1)]);
 });
 test("618.1: not by a dead player or a Ghost, and not by someone who isn't a player", () => {
   assert.equal(strike({ players: [{ ...me, state: "dead", hearts: 0, deadDay: 1 }] }).status, 403);

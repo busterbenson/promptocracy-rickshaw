@@ -457,6 +457,8 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **618.2** A strike never takes a creature's last heart unless two living players flank it as rule 605.1 says; otherwise the creature stays at 1 heart. [interpreted: P54]
 
+**618.3** Once a day means one punch a day in all, at a creature or at a player, so a punch at a creature uses the day's punch. A punch at a player takes 1 heart from them, even their last, and no rule protects a player from punches; 618.2 is only about creatures. [interpreted: P65]
+
 ### 620 Diagonal Darning [m]
 **620.1** Diagonal Darning: at night, for each set of three living players standing on one diagonal line, each next to the one beside them (602.2), the diagonal is a seam and there is a 1 in 10 chance, rolled once for the set, that it mends them back together: each of the three gets 1 heart back, up to the most they can have (601.1). Players in a row or column are not stitched and do not count.
 
