@@ -22,6 +22,7 @@ test("the modules assemble: exactly one spawn rule and one order rule", () => {
   assert.deepEqual(rules.implementers("giveHeart"), [603]);
   assert.deepEqual(rules.implementers("giveItem"), [518, 706]);
   assert.deepEqual(rules.implementers("strikeCreature"), [618]);
+  assert.deepEqual(rules.implementers("strikePlayer"), [618]);
   assert.deepEqual(rules.implementers("nameItem"), [517]);
   assert.deepEqual(rules.implementers("writeSpell"), [518]);
   assert.deepEqual(rules.implementers("night"), [206, 208, 401, 509, 510, 511, 512, 515, 516, 517, 518, 521, 602, 603, 606, 610, 611, 612, 613, 614, 620, 706]);
