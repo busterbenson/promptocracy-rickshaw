@@ -15,7 +15,7 @@ const ctxOf = (o: any = {}) => makeCtx({ day: 5, catalog, creatures: o.creatures
 const strike = (o: any = {}) => rule.strikeCreature!(ctxOf(o), { ref: "m" } as any, o.id ?? 4) as any;
 const after = (o: any = {}) => { const ctx = ctxOf(o); return rule.afterAction!(ctx, { ref: "m" } as any, { kind: "strike", creature: o.id ?? ctx.creatures[0].id } as any) as any[]; };
 
-test("618.1: a living player next to a hostile creature may strike it, diagonals included", () => {
+test("618.1: a living player next to a creature may punch it, diagonals included", () => {
   assert.equal(strike(), null);
   assert.equal(strike({ creatures: [creature({ x: 1, y: 1 })] }), null);
   assert.equal(strike({ creatures: [creature({ x: -1, y: -1 })] }), null);
@@ -24,10 +24,21 @@ test("618.1: not from farther away, or on another level", () => {
   assert.match(strike({ creatures: [creature({ x: 2, y: 0 })] }).error, /next to it/);
   assert.match(strike({ creatures: [creature({ z: 1 })] }).error, /next to it/);
 });
-test("618.1: not a creature that isn't hostile (neutral, or no temper at all), and not one that isn't on the board", () => {
-  assert.match(strike({ creatures: [creature({ entry: "C12" })] }).error, /only a hostile creature/);
-  assert.match(strike({ creatures: [creature({ entry: "C20" })] }).error, /only a hostile creature/);
+test("618.1 (P65): any creature can be punched, hostile or not, but not one that isn't on the board", () => {
+  assert.equal(strike({ creatures: [creature({ entry: "C12" })] }), null);
+  assert.equal(strike({ creatures: [creature({ entry: "C20" })] }), null);
   assert.match(strike({ id: 99 }).error, /isn't on the board/);
+});
+test("618.1 (P65): a punch at a neutral creature takes 1 heart", () => {
+  const out = after({ creatures: [creature({ entry: "C12" })] });
+  assert.deepEqual(out, [effects.hurt(4, 1)]);
+  assert.equal(validateEffect(out[0]), null);
+});
+test("618.1 (P65, dormant): punching a player and the once-a-day limit do nothing: every punch next to a creature is allowed", () => {
+  const ctx = ctxOf();
+  assert.equal(rule.strikeCreature!(ctx, { ref: "m" } as any, 4), null);
+  assert.equal(rule.strikeCreature!(ctx, { ref: "m" } as any, 4), null);
+  assert.equal((rule as any).giveHeart, undefined);
 });
 test("618.1: not by a dead player or a Ghost, and not by someone who isn't a player", () => {
   assert.equal(strike({ players: [{ ...me, state: "dead", hearts: 0, deadDay: 1 }] }).status, 403);
