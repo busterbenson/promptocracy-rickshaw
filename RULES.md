@@ -424,6 +424,8 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **611.4** A neutral creature already on the board isn't picked again while it's there, so Pancake and Charlie stay one of a kind. If every neutral creature is already on the board, none appears. [interpreted: P47]
 
+**611.5** Each night, after the creatures have appeared (611.1), each neutral creature on the board except Pancake (606.1) takes 1 step in a random direction, diagonals included, onto an unoccupied charted tile; a creature with no such tile stays where it is. Creatures move one at a time, in the order they appeared.
+
 ### 612 The Mole [m]
 **612.1** Once in each Era the Mole appears on a random unoccupied charted tile and digs two Mole Holes on random unoccupied charted tiles.
 
