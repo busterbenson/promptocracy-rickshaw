@@ -457,6 +457,11 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **618.2** A strike never takes a creature's last heart unless two living players flank it as rule 605.1 says; otherwise the creature stays at 1 heart. [interpreted: P54]
 
+### 620 Diagonal Darning [m]
+**620.1** Diagonal Darning: at night, for each set of three living players standing on one diagonal line, each next to the one beside them (602.2), the diagonal is a seam and there is a 1 in 10 chance, rolled once for the set, that it mends them back together: each of the three gets 1 heart back, up to the most they can have (601.1). Players in a row or column are not stitched and do not count.
+
+**620.2** The seam is mended after the creatures have bitten (602.6), and the three stand on the same level. [interpreted: P69] On a longer diagonal line, every three players in a row along it are a set of their own, each rolled on its own, so a player in two mended sets gets a heart back from each. [interpreted: P69]
+
 ## 700. Making things
 
 ### 701 The catalog [m]
