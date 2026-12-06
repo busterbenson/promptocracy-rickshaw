@@ -492,6 +492,7 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 ### 706 Flowers [m]
 **706.1** Once a day, a living player can give a Flower to another player, and it shows on that player's card.
+**706.2** A living player who is given a Flower (W4) by another player gets 1 heart back, up to the most they can have (601.1). A player at full hearts gets no heart. The heart comes back that night, once for each Flower given to them that day, if they are still living then. [interpreted: P59]
 
 ## 800. The workshop
 

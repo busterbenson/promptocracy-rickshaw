@@ -1,6 +1,8 @@
 // Rule 706, Flowers: once a day a living player can give a Flower (the item W4 made) to another player. The site moves it (the giver loses one, the receiver holds one more,
 // and it shows on their card); this rule says who may, and when. Who starts with one, and how more are picked, are other rules' to say.
-import { defineRule, entryMadeBy, refuse } from "promptocracy/engine";
+// 706.2 (P59): a living player given a Flower by another player gets 1 heart back. Read at night from ctx.today.gives (the day that just ended): one heal per Flower
+// given to a player still living then; the engine caps it at the most hearts a player can have (601.1), so a player at full hearts gets none.
+import { defineRule, effects, entryMadeBy, refuse } from "promptocracy/engine";
 
 export default defineRule({
   rule: 706,
@@ -14,5 +16,18 @@ export default defineRule({
     if (them.ref === me.ref) return refuse("Give it to another player (706.1).", 409);
     if (ctx.turn.given.some((g) => g.entry === flower.id)) return refuse("You already gave a Flower today (706.1).", 409);
     return null;
+  },
+  /** @rule 706.2 */
+  night(ctx) {
+    const flower = entryMadeBy(ctx.catalog, "W4", "item");
+    if (!flower) return [];
+    const out: any[] = [];
+    for (const g of (ctx.today?.gives ?? []) as any[]) {
+      if (g.entry !== flower.id || !g.to || typeof g.to.player !== "string" || g.to.player === g.giver) continue;
+      const them = ctx.players.find((p) => p.ref === g.to.player);
+      if (!them || them.state !== "living") continue;
+      out.push(effects.heal(them.ref, 1));
+    }
+    return out;
   },
 });
