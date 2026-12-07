@@ -96,3 +96,32 @@ test("602.5: in a 4x4 House (608 refuge) a player on any tile of it is not bitte
   const e = old(night({ catalog: catalogS, modules: [rule608], creatures: [c], structures: house, players: [at("b", 9, -4)] }));
   assert.deepEqual(e.filter((x) => x.type === "bite").map((x) => x.target.player), ["b"]);
 });
+
+// 526.1 with 602.4: a hostile creature chooses its step among the tiles a rule doesn't refuse (ctx.mayStep), because its bite is planned from the tile it takes.
+import rule526 from "./526.ts";
+const hillEntry = { id: "T4", kind: "tile", name: "Grassy Hill", madeBy: "W23", attrs: {} };
+const hillCatalog = [...catalog, hillEntry];
+const steepTiles = (rows: number[][]) => rows.map(([x, y, hills]) => ({ x, y, z: 0, entry: hills > 0 ? "T4" : "T1", hills }));
+const monster = { id: 1, entry: "C1", x: 0, y: 0, z: 0, hearts: null, resting: false };
+
+test("526.1, 602.4: a hostile creature does not choose a tile too steep for it: it takes another tile as close to the player", () => {
+  // The creature on flat ground (0,0); the player at (3,0); (1,0) has 3 hills (3 up), (1,1) and (1,-1) are flat: all three are 1 step closer.
+  const tiles = steepTiles([[0, 0, 0], [1, 0, 3], [1, 1, 0], [1, -1, 0], [3, 0, 0]]);
+  const run = (modules: any[], seed: string) => old(night({ catalog: hillCatalog, tiles, players: [at("a", 3, 0)], creatures: [monster], modules, seed }));
+  let steppedOnto: string[] = [];
+  for (const seed of ["a", "b", "c", "d", "e", "f", "g", "h"]) {
+    const e = run([rule526], seed);
+    const step = e.find((x) => x.type === "step");
+    assert.ok(step, `a step on seed ${seed}`);
+    steppedOnto.push(`${step.to.x},${step.to.y}`);
+  }
+  assert.ok(steppedOnto.every((t) => t === "1,1" || t === "1,-1"), steppedOnto.join(" "));
+  const without = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"].map((seed) => old(night({ catalog: hillCatalog, tiles, players: [at("a", 3, 0)], creatures: [monster], modules: [], seed })).find((x) => x.type === "step")).map((s: any) => `${s.to.x},${s.to.y}`);
+  assert.ok(without.includes("1,0"), "with no rule refusing, the same board does step onto the hill: it is the refusal that moves the creature");
+});
+
+test("526.1, 602.4: a creature whose every closer tile is too steep stays where it is and bites nobody it is not next to", () => {
+  const tiles = steepTiles([[0, 0, 0], [1, 0, 3], [1, 1, 3], [1, -1, 3], [2, 0, 0]]);
+  const e = old(night({ catalog: hillCatalog, tiles, players: [at("a", 2, 0)], creatures: [monster], modules: [rule526] }));
+  assert.deepEqual(e, []);
+});

@@ -18,7 +18,7 @@ export default defineRule({
   placement(ctx, entry) {
     return entry.kind === "creature" && attr(entry, "temper") === "hostile" ? null : undefined;
   },
-  /** @rule 602.3, 602.4, 602.5 */
+  /** @rule 602.3, 602.4, 602.5, 526.3 */
   night(ctx) {
     const out: any[] = [];
     /** @rule 602.1 */
@@ -41,14 +41,14 @@ export default defineRule({
     }
     /** @rule 602.4 */
     const mobile = () => creatures.filter((c) => hostile(c.entry) && !c.resting); // already in the order they appeared
-    // 602.4: one step closer to the nearest living player, onto an unoccupied charted tile; none if already next to one or boxed in
+    // 602.4: one step closer to the nearest living player, onto an unoccupied charted tile a rule doesn't refuse it (526.1; asked first because the bite below is planned from the tile it takes); none if already next to one or boxed in
     for (const c of mobile()) {
       if (!living.length || living.some((p) => p.z === c.z && dist(p, c) <= 1)) continue;
       const here = Math.min(...living.filter((p) => p.z === c.z).map((p) => dist(p, c)));
       if (!Number.isFinite(here)) continue;
       const options = chartedAround(c.x, c.y, 1)
         .map(([tx, ty]) => ({ x: tx, y: ty, z: c.z }))
-        .filter((t) => (t.x !== c.x || t.y !== c.y) && ctx.tiles.has(t.x, t.y, t.z) && !occupied(t) && Math.min(...living.filter((p) => p.z === t.z).map((p) => dist(p, t))) < here);
+        .filter((t) => (t.x !== c.x || t.y !== c.y) && ctx.tiles.has(t.x, t.y, t.z) && !occupied(t) && ctx.mayStep(c, t) && Math.min(...living.filter((p) => p.z === t.z).map((p) => dist(p, t))) < here);
       if (!options.length) continue;
       const best = Math.min(...options.map((t) => Math.min(...living.filter((p) => p.z === t.z).map((p) => dist(p, t)))));
       const ties = options.filter((t) => Math.min(...living.filter((p) => p.z === t.z).map((p) => dist(p, t))) === best);
