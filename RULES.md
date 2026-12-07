@@ -382,6 +382,11 @@ that a move onto it would chart (rule 504.1) is already charted.
 ### 527 Where hills grow [m]
 **527.1** Only grass-based tiles, Grass (T1), Stinky Square (T2) and Grassy Hill tiles, can ever get hills, and no hill is ever placed on any other tile.
 
+### 528 The Meditation Hut [m]
+**528.1** A living player who stands on a tile of the Meditation Hut at night and did not move that day gets 5 points.
+
+**528.2** The Meditation Hut is the structure W25 makes, and the points are given at night, when this rule acts, to each player living then whose piece stands on any tile of a Meditation Hut. [interpreted: W25] A player did not move that day when their piece left no tile by their own move that day, so a piece moved only by a rule still counts as not having moved. [interpreted: W25]
+
 ## 600. Hearts and creatures
 
 ### 601 Hearts [m]

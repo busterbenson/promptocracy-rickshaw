@@ -886,5 +886,31 @@
     },
     "madeBy": "W23",
     "day": 13
+  },
+  {
+    "id": "S7",
+    "name": "Meditation Hut",
+    "kind": "structure",
+    "attrs": {
+      "size": {
+        "w": 2,
+        "h": 2
+      },
+      "refuge": true
+    },
+    "flavor": {
+      "mood": "serene"
+    },
+    "art": {
+      "saved": [
+        {
+          "key": "318801052289f550e4958a2503f43b511bd54cc9c58be286ae80e3b3e146c4bd",
+          "prompt": "A small round thatched meditation hut with an open door."
+        }
+      ],
+      "default": "318801052289f550e4958a2503f43b511bd54cc9c58be286ae80e3b3e146c4bd"
+    },
+    "madeBy": "W25",
+    "day": 13
   }
 ]
