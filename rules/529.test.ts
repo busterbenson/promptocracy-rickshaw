@@ -66,3 +66,32 @@ test("703.4: with no Era Dice in the catalog the rule does nothing", () => {
 test("529: the same seed gives the same spot", () => {
   for (const seed of seeds.slice(0, 10)) assert.deepEqual(night({ seed }), night({ seed }));
 });
+
+test("529.1: the dice is placed in one of the entry's saved drawings, picked at random (the place effect's variant)", () => {
+  const seen = new Set<number>();
+  for (const seed of seeds) {
+    const out = night({ seed, catalog: [blob, shed, { ...dice, drawings: 4 }] });
+    assert.equal(out.length, 1);
+    assert.equal(validateEffect(out[0]), null);
+    assert.ok(Number.isInteger(out[0].variant) && out[0].variant >= 0 && out[0].variant < 4, `${seed}: ${out[0].variant}`);
+    seen.add(out[0].variant);
+  }
+  assert.deepEqual([...seen].sort(), [0, 1, 2, 3], "every drawing comes up");
+});
+
+test("529.1: an entry with one saved drawing is placed in variant 0; none, or a count the game does not give, places it as it is; at most 20 are picked from", () => {
+  const one = night({ catalog: [blob, shed, { ...dice, drawings: 1 }] });
+  assert.equal(one[0].variant, 0);
+  assert.equal(validateEffect(one[0]), null);
+  for (const drawings of [0, undefined, null, -1, 2.5]) {
+    const out = night({ catalog: [blob, shed, { ...dice, drawings }] });
+    assert.equal(out.length, 1);
+    assert.equal(validateEffect(out[0]), null);
+    assert.ok(!("variant" in out[0]), String(drawings));
+  }
+  for (const seed of seeds) assert.ok(night({ seed, catalog: [blob, shed, { ...dice, drawings: 99 }] })[0].variant < 20);
+});
+
+test("529.1: the variant is picked after the spot, so the spot a seed gives does not change", () => {
+  for (const seed of seeds.slice(0, 10)) assert.deepEqual(night({ seed, catalog: [blob, shed, { ...dice, drawings: 3 }] })[0].tile, night({ seed })[0].tile);
+});

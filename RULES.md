@@ -410,10 +410,12 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **529.3** Its hidden nature is picked at random once, when it appears, and stays the same until it leaves the board. [interpreted: W26]
 
+**529.4** Its random colors and symbols are one of the drawings saved for the Era Dice, picked at random when it appears, and it looks the same every Era until more than one drawing is saved. [interpreted: W26]
+
 ### 530 Rolling the Era Dice [m]
 **530.1** A living player next to the Era Dice (602.2) can roll it and gets an outcome picked at random from the dice's hidden nature, bad, mixed or good, and after the first roll by anyone the dice leaves the board.
 
-**530.2** A living player rolls the Era Dice by their own move onto a tile next to one of its tiles, on its level, and the roll happens at once. [interpreted: W26]
+**530.2** A living player rolls the Era Dice by choosing to roll it from a tile next to one of its tiles, on its level, an action of its own that costs no move, or by their own move onto such a tile, and the roll happens at once. [interpreted: W26]
 
 **530.3** An all bad dice gives a bad outcome, an all good dice gives a good one, and a mixed dice gives a bad or a good one, half the time each; a good outcome is 5 points, and a bad one takes 5 points away, never below 0 (401.1). [interpreted: W26]
 
