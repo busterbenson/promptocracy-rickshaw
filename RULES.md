@@ -357,6 +357,9 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **522.2** A tile's neighbouring tiles are the 8 tiles next to it on its level that were charted before the move and are a tile entry of the catalog, and a new tile with no such neighbour is picked at random as rule 504.3 says. [interpreted: W17] This counts for every tile a move charts, the ones the Flashlight adds (520.2) included. [interpreted: W17]
 
+### 525 Flowers on avatars [m]
+**525.1** A living player who gives a Flower (W4) to a creature next to them (609.1) is drawn with that flower on their avatar until the next day.
+
 ## 600. Hearts and creatures
 
 ### 601 Hearts [m]
