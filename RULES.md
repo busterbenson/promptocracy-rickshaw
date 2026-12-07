@@ -297,6 +297,8 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **512.3** A player who was already in the game gets their 3 Pinecones the first night this rule is in effect, and nobody gets them more than once. [interpreted: W11]
 
+**512.4** A player who joins after day 1 also gets 1 Flower (W4) in their inventory when they join; a player who joined after day 1 and is already in the game gets it the first night this clause is in effect, and nobody gets it more than once.
+
 ### 513 Douglas Fir Trees [m]
 **513.1** A player can spend a Pinecone to place a Douglas Fir Tree on a tile within 1 step of them; the tree stays on that tile.
 
