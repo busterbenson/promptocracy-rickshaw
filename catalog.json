@@ -952,5 +952,31 @@
     },
     "madeBy": "W22",
     "day": 13
+  },
+  {
+    "id": "S8",
+    "name": "Era Dice",
+    "kind": "structure",
+    "attrs": {
+      "size": {
+        "w": 2,
+        "h": 2
+      }
+    },
+    "flavor": {
+      "colors": "different each Era",
+      "symbols": "different each Era"
+    },
+    "art": {
+      "saved": [
+        {
+          "key": "8f5968b086d7250126ceb113d5d9c72ff769a9471891a1c70cb3b8b566173ccb",
+          "prompt": "A large cube-shaped dice with mismatched glowing colored faces and strange mysterious symbols, sitting on grassy ground."
+        }
+      ],
+      "default": "8f5968b086d7250126ceb113d5d9c72ff769a9471891a1c70cb3b8b566173ccb"
+    },
+    "madeBy": "W26",
+    "day": 13
   }
 ]
