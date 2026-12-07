@@ -866,5 +866,25 @@
     },
     "madeBy": "W21",
     "day": 12
+  },
+  {
+    "id": "T4",
+    "name": "Grassy Hill",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {
+      "look": "grassy rounded hill"
+    },
+    "art": {
+      "saved": [
+        {
+          "key": "c0d4de8302df79a8bb2b82b10d59192be4c14f40641201748351d63b8914d6f7",
+          "prompt": "A round grassy hill with short green turf and a few small stones, seen from above at an angle, lit evenly with no glow."
+        }
+      ],
+      "default": "c0d4de8302df79a8bb2b82b10d59192be4c14f40641201748351d63b8914d6f7"
+    },
+    "madeBy": "W23",
+    "day": 13
   }
 ]

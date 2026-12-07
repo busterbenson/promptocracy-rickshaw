@@ -357,8 +357,30 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **522.2** A tile's neighbouring tiles are the 8 tiles next to it on its level that were charted before the move and are a tile entry of the catalog, and a new tile with no such neighbour is picked at random as rule 504.3 says. [interpreted: W17] This counts for every tile a move charts, the ones the Flashlight adds (520.2) included. [interpreted: W17]
 
+### 523 Grassy Hills [m]
+**523.1** A Grassy Hill must stand on a Grass (T1), Stinky Square (T2) or Grassy Hill tile, hills on neighboring tiles merge into one hill, and a hill can be stacked only 1 level higher than its highest neighboring hill.
+
+**523.2** A Grassy Hill tile is the tile entry W23 makes: a grass-based tile with hills on it, so a tile charted as a Grassy Hill straight away (504.3, 522.1) is Grass with 1 hill on it. [interpreted: W23]
+
+**523.3** The game keeps no count of how many hills a tile has, so every Grassy Hill tile counts as 1 hill high and every other tile as 0, and hills stack higher only once the game records that count. [interpreted: W23]
+
+### 524 Hills on new grass [m]
+**524.1** When a move charts a Grass tile (504.3), it has a 50% chance to come with hills stacked 1 higher than its highest charted hilly neighbor and a 50% chance to come with the same number of hills as that neighbor.
+
+**524.2** A hilly neighbor is one of the 8 tiles next to the new tile on its level that was a Grassy Hill tile before the move, and since every hill counts as 1 high (523.3), either way the new Grass tile is charted as a Grassy Hill tile. [interpreted: W23]
+
+**524.3** This rule can't see the tile 504.3 and 522 picked, so it picks each new tile that has a hilly neighbor again the same way (522.1's 25% chance, otherwise at random from the tile entries), the tiles the Flashlight adds (520.2) included, and a Grass pick then comes with hills. [interpreted: W23]
+
 ### 525 Flowers on avatars [m]
 **525.1** A living player who gives a Flower (W4) to a creature next to them (609.1) is drawn with that flower on their avatar until the next day.
+
+### 526 Climbing hills [m]
+**526.1** A player or creature can move onto a hilly tile only if its height is at most 1 above or below the height of the tile it moves from.
+
+**526.2** A tile's height is its number of hills (523.3), and the tile a piece moves from is the one it stands on before the move. [interpreted: W23]
+
+### 527 Where hills grow [m]
+**527.1** Only grass-based tiles, Grass (T1), Stinky Square (T2) and Grassy Hill tiles, can ever get hills, and no hill is ever placed on any other tile.
 
 ## 600. Hearts and creatures
 
