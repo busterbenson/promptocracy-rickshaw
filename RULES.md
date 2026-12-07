@@ -242,6 +242,13 @@ precedence over every other rule about winning. (Suber's rule 213.)
 
 **404.4** Everyone dead: when a night's deaths leave no living player, the game ends and nobody wins.
 
+### 405 The Day Info Card [m]
+**405.1** A logged-in player sees the Day Info Card floating at the top left of the board, showing an emoji for the day's moon phase (205.1), the Era number (402.1), the day number (203.1), and which rules are active because of the moon phase.
+
+**405.2** The card is there while the Day Info Card (W22) is in the catalog (703.4), and its moon emoji is 🌕 for a full moon, 🌑 for a new moon and 🌓 for neither. [interpreted: W22]
+
+**405.3** A rule is active because of the moon phase when it makes the day's moon (205.1) a condition and that condition holds today. [interpreted: W22]
+
 ## 500. The board
 
 ### 501 The grid [m]

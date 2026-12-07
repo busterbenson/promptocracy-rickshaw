@@ -932,5 +932,25 @@
     },
     "madeBy": "W20",
     "day": 13
+  },
+  {
+    "id": "F4",
+    "name": "Day Info Card",
+    "kind": "feature",
+    "attrs": {},
+    "flavor": {
+      "position": "top left of the board, floating"
+    },
+    "art": {
+      "saved": [
+        {
+          "key": "5fd352b70a041d384709a1d73f23e8d8d0d67dca71233ff68a32eb8a267b1d22",
+          "prompt": "A small floating card with a crescent moon emoji, an Era number and a day number packed tightly, hovering above a game board."
+        }
+      ],
+      "default": "5fd352b70a041d384709a1d73f23e8d8d0d67dca71233ff68a32eb8a267b1d22"
+    },
+    "madeBy": "W22",
+    "day": 13
   }
 ]
