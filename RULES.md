@@ -200,6 +200,13 @@ midnight in the old zone.
 
 **208.4** A day whose newsletter Gremlin can't write has none, and the day is not held for it. [interpreted: W19]
 
+### 209 The Inventory Bar [m]
+**209.1** A logged-in player sees the Inventory Bar below the board, showing the items they hold (512.2) in a sideways scrolling row they can reorder by dragging; clicking a usable item lets them pick an action, then a target, and only targets the item can be used on can be picked.
+
+**209.2** The bar is there while the Inventory Bar (W20) is in the catalog (703.4). [interpreted: W20]
+
+**209.3** An item is usable when a rule lets its holder give it to a player or a creature or use it up, and a target can be picked only when those rules allow that action on it. [interpreted: W20]
+
 ## 300. Proposals and rulings
 
 ### 301 Overruling the moderator [m]
