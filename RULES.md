@@ -415,6 +415,15 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **530.3** An all bad dice gives a bad outcome, an all good dice gives a good one, and a mixed dice gives a bad or a good one, half the time each; a good outcome is 5 points, and a bad one takes 5 points away, never below 0 (401.1). [interpreted: W26]
 
+### 531 Structures each Era [m]
+**531.1** At the start of each Era (402.1), a random structure from the catalog appears on each of 5 random unoccupied charted tiles where every tile the structure needs is charted and unoccupied (701.5); a structure that does not fit is not placed.
+
+**531.2** An Era is decided as its night closes, after the rules have acted that night (402.3), and the next night's rules are the first to be told, so the structures appear at night, when this rule acts, on that first night of the new Era. [interpreted: P75]
+
+**531.3** Each of the 5 is its own pick: a random structure, then a random tile where all the tiles that structure needs, its width by its height (704.1), are charted, on one level, and have no piece, creature or structure on them, counting the structures this rule has already placed that night; a pick with no such tile places nothing, so fewer than 5 can appear, and a structure with no size is never picked. [interpreted: P75]
+
+**531.4** The structures picked from are the ones in the catalog that no older rule places itself: the Treasure Chest (510.2), the Flower (511.2), the Rainbow (515.2) and the Golden Flower (516.3) are never placed otherwise, and the Mole Hole (612.2) and the Era Dice (529.2) each have their own rule for where they go, and where two rules can't both be followed the older one prevails (108.1). [interpreted: P75]
+
 ## 600. Hearts and creatures
 
 ### 601 Hearts [m]
