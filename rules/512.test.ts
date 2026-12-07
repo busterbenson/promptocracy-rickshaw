@@ -57,10 +57,25 @@ test("512.3: at night every player already in the game gets 3 Pinecones, under t
   assert.deepEqual(e, [...grantsOf("a", "I5"), ...grantsOf("d", "I5")]);
 });
 
-test("512.4 (dormant): the night gives no Flower, since the game does not record when a player joined", () => {
-  const e = rule.night!(ctxOf({ day: 13, players: [player("a"), player("b")] }), { applied: [] }) as any[];
-  assert.ok(e.every((x: any) => x.entry !== "I1"));
-  assert.deepEqual(rule.night!(ctxOf({ day: 13, catalog: [flower], players: [player("a")] }), { applied: [] }), []);
+test("512.4: at night a player already in the game who joined after day 1 gets 1 Flower, under the join's own once key", () => {
+  const joined = (ref: string, joinedDay: number | null, state = "living") => ({ ...player(ref, state), joinedDay });
+  const e = rule.night!(ctxOf({ day: 13, catalog: [flower, pinecone], players: [joined("a", 0), joined("b", 1), joined("c", 2), joined("d", 9, "dead"), joined("e", null)] }), { applied: [] }) as any[];
+  assert.deepEqual(e.filter((x: any) => x.entry === "I1"), [flowerOf("c"), flowerOf("d")], "joined after day 1: day 2 and day 9; not 0, 1 or unknown");
+  for (const x of e) assert.equal(validateEffect(x), null);
+  assert.equal(e.filter((x: any) => x.entry === "I5").length, 15, "the Pinecones are untouched: 3 for each of 5 players");
+});
+
+test("512.4: the night's Flower and the join's Flower are the same once-grant, so nobody gets it more than once", () => {
+  const joinFx = rule.onJoin!(ctxOf({ day: 3, catalog: [flower] }), player("c") as any) as any[];
+  const nightFx = rule.night!(ctxOf({ day: 4, catalog: [flower], players: [{ ...player("c"), joinedDay: 3 }] }), { applied: [] }) as any[];
+  assert.deepEqual(nightFx, joinFx, "the same effect, whose once key the platform skips for a player who already has it");
+  assert.equal(nightFx[0].once, FLOWER_ONCE);
+});
+
+test("512.4: with the Flower (W4) in the catalog but no Pinecone, a late joiner still gets the night's Flower; without the Flower there is none", () => {
+  const e = rule.night!(ctxOf({ day: 13, catalog: [flower], players: [{ ...player("a"), joinedDay: 5 }] }), { applied: [] }) as any[];
+  assert.deepEqual(e, [flowerOf("a")]);
+  assert.deepEqual(rule.night!(ctxOf({ day: 13, catalog: [pinecone], players: [{ ...player("a"), joinedDay: 5 }] }), { applied: [] }).filter((x: any) => x.entry !== "I5"), []);
 });
 
 test("512: while the Pinecone (W11) and the Flower (W4) are not in the catalog the rule does nothing (703.4)", () => {

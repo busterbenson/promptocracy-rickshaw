@@ -2,7 +2,7 @@
 // (512.1, 512.2). A player who joins gets them when they join; a player already in the game gets them the first night this rule is in
 // effect (512.3). Each of the 3 is a grant with its own once key, so it reaches each player at most once ever. While the Pinecone is
 // not in the catalog the rule does nothing (703.4). A player who joins after day 1 also gets 1 Flower (W4) when they join, once ever
-// (512.4); the night catch-up for players who joined after day 1 waits for the game to record join days (dormant).
+// (512.4); at night a player already in the game who joined after day 1 gets the Flower too, under the same once key (ctx.players[i].joinedDay).
 import { defineRule, effects, entryMadeBy } from "promptocracy/engine";
 
 /** The Pinecone, the item W11 made. @rule 512.1 */
@@ -38,11 +38,15 @@ export default defineRule({
     const pinecone = pineconeOf(ctx);
     return [...(pinecone ? startGrants(joiner.ref, pinecone.id) : []), ...lateFlower(ctx, joiner.ref)];
   },
-  /** A player already in the game gets their 3 Pinecones the first night, and never again. The Flower catch-up of 512.4 for players
-   * who joined after day 1 is dormant: the game does not record the day a player joined, so the night gives no Flower. @rule 512.3, 512.4 */
+  /** A player already in the game gets their 3 Pinecones the first night, and never again. A player already in the game who joined after day 1
+   * (joinedDay above 1) gets the 1 Flower of 512.4 the first night, under the join's own once key, so nobody gets it twice. @rule 512.3, 512.4 */
   night(ctx: any) {
     const pinecone = pineconeOf(ctx);
-    if (!pinecone || !onceKept(pinecone.id)) return [];
-    return ctx.players.flatMap((p: any) => startGrants(p.ref, pinecone.id));
+    const pineconeGrants = !pinecone || !onceKept(pinecone.id) ? [] : ctx.players.flatMap((p: any) => startGrants(p.ref, pinecone.id));
+    const flower = flowerOf(ctx);
+    const flowerGrants = !flower ? [] : ctx.players
+      .filter((p: any) => Number.isInteger(p.joinedDay) && p.joinedDay > 1)
+      .map((p: any) => effects.grant(p.ref, flower.id, 1, { once: FLOWER_ONCE }));
+    return [...pineconeGrants, ...flowerGrants];
   },
 });
