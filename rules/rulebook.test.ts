@@ -20,7 +20,7 @@ test("the modules assemble: exactly one spawn rule and one order rule", () => {
   assert.deepEqual(rules.implementers("championChange"), [402]);
   assert.deepEqual(rules.implementers("actionAllowed"), [202, 504, 507, 526, 604]);
   assert.deepEqual(rules.implementers("stepAllowed"), [526]);
-  assert.deepEqual(rules.implementers("sitePanels"), [405]);
+  assert.deepEqual(rules.implementers("sitePanels"), [209, 405]);
   assert.deepEqual(rules.implementers("avatarMarks"), [525]);
   assert.deepEqual(rules.implementers("structureVerbs"), [530]);
   assert.deepEqual(rules.implementers("structureAction"), [530]);

@@ -203,7 +203,7 @@ midnight in the old zone.
 ### 209 The Inventory Bar [m]
 **209.1** A logged-in player sees the Inventory Bar below the board, showing the items they hold (512.2) in a sideways scrolling row they can reorder by dragging; clicking a usable item lets them pick an action, then a target, and only targets the item can be used on can be picked.
 
-**209.2** The bar is there while the Inventory Bar (W20) is in the catalog (703.4). [interpreted: W20]
+**209.2** The bar is there while the Inventory Bar (W20) is in the catalog (703.4). [interpreted: W20] The order a player drags it into is kept for them, the same on every device they use. [interpreted: W20]
 
 **209.3** An item is usable when a rule lets its holder give it to a player or a creature or use it up, and a target can be picked only when those rules allow that action on it. [interpreted: W20]
 

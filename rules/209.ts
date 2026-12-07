@@ -1,9 +1,9 @@
 // Rule 209, The Inventory Bar (commission W20). The bar is part of the site, not the board (702.1): the feature Inventory Bar (W20).
-// Drawing it below the board, scrolling it sideways, keeping each player's drag order and offering the action and target picker
-// are the site's work, and the engine has no hook a rule can answer to turn such a bar on (107.10: that part is in the rules and
-// waits for the power). What a rule's code can say today is here: whether the feature is in the catalog (209.2, 703.4) and which
-// items a player holds (512.2), the row the bar shows. The actions and targets an item allows are already answered by the rules
-// that let it be given or used (giveItem, giveCreature, useItem), which 209.3 points the picker to; this module adds no hook.
+// The site draws it below the board for a logged-in player when this rule's sitePanels hook asks for it (209.1, 209.2): the panel needs no data,
+// because the bar is the items the player holds (512.2), which the site reads itself. The site also scrolls the row sideways, keeps each player's
+// drag order, and offers the action and target picker; the picker asks the rules that let an item be given or used (giveItem, giveCreature,
+// useItem) before it offers a target (209.3), so this module adds no hook for those. While the Inventory Bar (W20) is not in the catalog the
+// rule does nothing (703.4).
 import { defineRule, entryMadeBy } from "promptocracy/engine";
 
 /** The Inventory Bar feature (W20), or null while it is not in the catalog (703.4). @rule 209.2 */
@@ -22,4 +22,12 @@ export function barItems(ctx: { catalog: any[]; players?: any[] }, ref: string):
     .map(([entry, count]) => ({ entry, count }));
 }
 
-export default defineRule({ rule: 209 });
+export default defineRule({
+  rule: 209,
+  /** A logged-in player sees the Inventory Bar below the board, while the feature is in the catalog (209.1, 209.2). @rule 209.1, 209.2 */
+  sitePanels(ctx: any) {
+    const feature = inventoryBarFeature(ctx);
+    if (!feature) return undefined;
+    return [{ panel: "inventory-bar" as const, entry: feature.id }];
+  },
+});

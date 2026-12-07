@@ -44,9 +44,20 @@ test("209.1: without the feature, there is no bar and no row (703.4)", () => {
   const ctx = makeCtx({ day: 13, catalog: [flower, pinecone], players: [{ ref: "a", x: 0, y: 0, items: { I1: 2 }, acquired: { I1: [11, 12] } }] });
   assert.deepEqual(barItems(ctx, "a"), []);
 });
-test("209: the bar is part of the site, not the board: the module has no hook and changes nothing in play (dormant until the site can show it)", () => {
+test("209.2: a logged-in player's bar is the Inventory Bar panel, with no data, while the feature is in the catalog", () => {
+  const ctx = makeCtx({ day: 13, catalog: [flower, feature], players: [{ ref: "a", x: 0, y: 0 }] });
+  assert.deepEqual(rule.sitePanels!(ctx as any, { ref: "a" } as any, { moonRules: [] }), [{ panel: "inventory-bar", entry: "F3" }]);
+});
+test("209.2: with the Inventory Bar (W20) absent from the catalog the rule shows nothing (703.4)", () => {
+  const ctx = makeCtx({ day: 13, catalog: [flower], players: [{ ref: "a", x: 0, y: 0 }] });
+  assert.equal(rule.sitePanels!(ctx as any, { ref: "a" } as any, { moonRules: [] }), undefined);
+});
+test("209.2: the kept order is worded as interpreted by W20", () => {
+  assert.ok(flat.includes("The order a player drags it into is kept for them, the same on every device they use. [interpreted: W20]"));
+});
+test("209: the module is rule 209, answers only sitePanels, and the game's rules assemble", () => {
   assert.equal(rule.rule, 209);
-  assert.deepEqual(Object.keys(rule).filter((k) => k !== "rule"), []);
+  assert.deepEqual(Object.keys(rule).filter((k) => k !== "rule"), ["sitePanels"]);
   assert.ok(modules.some((m: any) => m.rule === 209));
   assert.doesNotThrow(() => assembleRules(modules));
 });
