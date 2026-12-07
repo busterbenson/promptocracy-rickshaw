@@ -247,7 +247,7 @@ precedence over every other rule about winning. (Suber's rule 213.)
 
 **405.2** The card is there while the Day Info Card (W22) is in the catalog (703.4), and its moon emoji is 🌕 for a full moon, 🌑 for a new moon and 🌓 for neither. [interpreted: W22]
 
-**405.3** A rule is active because of the moon phase when it makes the day's moon (205.1) a condition and that condition holds today. [interpreted: W22]
+**405.3** A rule is active because of the moon phase when it makes the day's moon (205.1) a condition and that condition holds today. [interpreted: W22] The card lists those rules by number, and the list is empty while no rule makes the moon a condition. [interpreted: W22]
 
 ## 500. The board
 

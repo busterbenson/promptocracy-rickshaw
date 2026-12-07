@@ -1,9 +1,8 @@
 // Rule 405, The Day Info Card (commission W22). The card is part of the site, not the board (702.1): the feature Day Info Card (W22).
-// Drawing it at the top left of the board is the site's work, and the engine has no hook a rule can answer to show such a card
-// (107.10: that part is in the rules and waits for the power). The Era number has no record rule code can read outside the night
-// an Era ends, and rule code can't read other rules' text to list which ones the moon turns on; those parts wait too.
-// What a rule's code can say today is here: whether the feature is in the catalog (405.2, 703.4), the day's moon and its emoji
-// (205.1, 405.2) and the day number (203.1). The module adds no hook and changes nothing in play.
+// The site draws it at the top left of the board for a logged-in player when this rule's sitePanels hook asks for it (405.1): the hook gives the
+// card's content, the day's moon emoji (205.1, 405.2), the Era number (ctx.era, 402.1), the day number (203.1) and the rules active because of the
+// moon (405.3), which the engine lists from every rule's moonCondition hook (info.moonRules). No rule makes the moon a condition yet, so that list
+// is empty until one does; this rule adds none itself. While the Day Info Card (W22) is not in the catalog the rule does nothing (703.4).
 import { defineRule, entryMadeBy } from "promptocracy/engine";
 
 /** The mean lunar cycle in days and a known new moon (2000-01-06 18:14 UTC), as rule 205.1 counts them. @rule 205.1 */
@@ -59,7 +58,7 @@ export function moonEmoji(moon: "full" | "new" | "neither"): string {
   return moon === "full" ? "🌕" : moon === "new" ? "🌑" : "🌓";
 }
 
-/** What the card shows that rule code can work out today, or null while the feature is not in the catalog (703.4). @rule 405.1 */
+/** What the card shows of the day, or null while the feature is not in the catalog (703.4). @rule 405.1 */
 export function dayInfoCard(ctx: { catalog: any[]; day: number; now: Date | string | number; settings: Record<string, any> }):
   { moon: string; emoji: string; day: number } | null {
   if (!dayInfoCardFeature(ctx)) return null;
@@ -67,4 +66,21 @@ export function dayInfoCard(ctx: { catalog: any[]; day: number; now: Date | stri
   return { moon, emoji: moonEmoji(moon), day: ctx.day };
 }
 
-export default defineRule({ rule: 405 });
+export default defineRule({
+  rule: 405,
+  /** A logged-in player sees the Day Info Card: the day's moon emoji, the Era number, the day number and the numbers of the rules the moon turns on today. @rule 405.1, 405.2, 405.3 */
+  sitePanels(ctx: any, _viewer: any, info: any) {
+    const card = dayInfoCard(ctx);
+    const feature = dayInfoCardFeature(ctx);
+    if (!card || !feature) return undefined;
+    const rules = (info?.moonRules ?? []).filter((r: any) => r.active).map((r: any) => r.rule).slice(0, 20);
+    return [{
+      panel: "day-info-card" as const,
+      entry: feature.id,
+      emoji: card.emoji,
+      era: Number.isInteger(ctx.era?.era) ? ctx.era.era : null,
+      day: Number.isInteger(card.day) ? card.day : null,
+      rules,
+    }];
+  },
+});
