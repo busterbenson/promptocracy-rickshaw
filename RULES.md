@@ -441,6 +441,8 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **601.4** A living player who picks up a Flower (W4) from a tile gets 1 heart back, up to the most they can have (601.1).
 
+**601.5** On the night that ends a day with a full moon (205.1), after the creatures have bitten (602.5), every living player gets 1 heart back, up to the most they can have (601.1). The night tells which day it ends from the time 12 hours before the night runs. [interpreted: P82]
+
 ### 602 Hostile creatures [m]
 **602.1** A creature's temper is hostile or neutral. A creature with no temper in the catalog is neutral. Only hostile creatures hunt and bite.
 
