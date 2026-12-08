@@ -48,7 +48,9 @@ export default defineRule({
     const out: any[] = [];
     const ownId = action.kind === "strike" || action.kind === "give_creature"
       ? (action.creature && typeof action.creature === "object" ? action.creature.id : action.creature) : null;
+    /** Whether the creature is hostile (602.1), so its death scores. @rule 605.2 */
     const hostileDies = (c: any) => attr(ctx.catalog.find((e: any) => e.id === c.entry), "temper") === "hostile";
+    /** 3 points to each living player next to the creature when it dies. @rule 605.2 */
     const score = (c: any, living: any[]) => living.filter((p: any) => nextTo(p, c)).map((p: any) => effects.points(p.ref, 3, "next to a hostile creature when it died (605.2)"));
     const own = ownId === null ? undefined : ctx.creatures.find((x: any) => x.id === ownId);
     if (own && hostileDies(own) && killedBy(ctx, action, own)) out.push(...score(own, ctx.players.filter((p: any) => p.state === "living")));
