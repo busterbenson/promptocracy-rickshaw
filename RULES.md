@@ -200,6 +200,8 @@ midnight in the old zone.
 
 **208.4** A day whose newsletter Gremlin can't write has none, and the day is not held for it. [interpreted: W19]
 
+**208.5** The newsletter names every proposal, rule, item, creature and other entry it mentions by its name and a few words on what it does, never by its number or id alone, and it tells a story of how the night's changes affect the game and who is doing well, adding invented drama for fun.
+
 ### 209 The Inventory Bar [m]
 **209.1** A logged-in player sees the Inventory Bar below the board, showing the items they hold (512.2) in a sideways scrolling row they can reorder by dragging; clicking a usable item lets them pick an action, then a target, and only targets the item can be used on can be picked.
 
