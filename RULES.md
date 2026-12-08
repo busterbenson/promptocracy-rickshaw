@@ -432,6 +432,21 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **531.4** The structures picked from are the ones in the catalog that no older rule places itself: the Treasure Chest (510.2), the Flower (511.2), the Rainbow (515.2) and the Golden Flower (516.3) are never placed otherwise, and the Mole Hole (612.2) and the Era Dice (529.2) each have their own rule for where they go, and where two rules can't both be followed the older one prevails (108.1). [interpreted: P75]
 
+### 532 Colored Grass [m]
+**532.1** A colored Grass tile is a Grass tile (T1) in every way: every rule that names or acts on Grass applies to it too, with the same properties.
+
+**532.2** A colored Grass tile is a tile entry W28 makes, and the colored Grass of a player's color is the one whose name is that color followed by "Grass", such as Red Grass (T5) for a red player. [interpreted: W28]
+
+### 533 Grass takes your color [m]
+**533.1** At night, for each player who moved today and left a Grass tile (T1) or a colored Grass tile, the tile they left becomes the colored Grass of that player's color.
+
+**533.2** The tiles a player left are the ones their piece moved off by its own move that day; when two players left the same tile, the last one to leave it colors it, and a player whose color has no colored Grass in the catalog colors nothing. [interpreted: W28]
+
+### 534 Tiles score [m]
+**534.1** Each player has a tiles score, the number of charted tiles in that player's color, shown on their card as a plain number and changing nothing else.
+
+**534.2** A charted tile is in a player's color when it is the colored Grass of that player's color (532.2), on any level. [interpreted: W28]
+
 ## 600. Hearts and creatures
 
 ### 601 Hearts [m]

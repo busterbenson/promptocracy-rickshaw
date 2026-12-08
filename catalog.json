@@ -978,5 +978,25 @@
     },
     "madeBy": "W26",
     "day": 13
+  },
+  {
+    "id": "T5",
+    "name": "Red Grass",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {
+      "color": "red"
+    },
+    "art": {
+      "saved": [
+        {
+          "key": "c7a4ca5870a45f36ef18e2955c139a1feab6e6d1b61ef3285e5c475ea5e86ee6",
+          "prompt": "A top-down square of short grass blades, the entire tile tinted one solid primary red from edge to edge, same blade pattern as plain grass."
+        }
+      ],
+      "default": "c7a4ca5870a45f36ef18e2955c139a1feab6e6d1b61ef3285e5c475ea5e86ee6"
+    },
+    "madeBy": "W28",
+    "day": 14
   }
 ]
