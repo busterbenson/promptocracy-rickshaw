@@ -549,7 +549,7 @@ that a move onto it would chart (rule 504.1) is already charted.
 ### 618 Striking [m]
 **618.1** You can punch a creature or another living player next to you (602.2), so it loses 1 heart (601.2), unless a rule protects it from punches. You can punch once a day. A punch at a creature is a strike, and only a living player can punch. [interpreted: P65]
 
-**618.3** Once a day means one punch a day in all, at a creature or at a player, so a punch at a creature uses the day's punch. A punch at a player takes 1 heart from them, even their last, and no rule protects a player from punches. A punch takes a creature's last heart too, so the creature dies (601.3). [interpreted: P65]
+**618.3** Once a day means one punch a day in all, at a creature or at a player, so a punch at a creature uses the day's punch. A punch at a player takes 1 heart from them, even their last, and no rule protects a player from punches. [interpreted: P65]
 
 ### 620 Diagonal Darning [m]
 **620.1** Diagonal Darning: at night, for each set of three living players standing on one diagonal line, each next to the one beside them (602.2), the diagonal is a seam and there is a 1 in 10 chance, rolled once for the set, that it mends them back together: each of the three gets 1 heart back, up to the most they can have (601.1). Players in a row or column are not stitched and do not count.

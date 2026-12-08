@@ -100,6 +100,9 @@ test("618.1 (ruling 12-08): flanked or not, a punch at the last heart is the sam
   assert.deepEqual(after({ creatures: [creature({ hearts: 1 })], players: dead }), [effects.hurt(4, 1)]);
   assert.deepEqual(after({ creatures: [creature({ hearts: 1 })], players: [me] }).map((e) => validateEffect(e)), [null]);
 });
+test("618.1 and 601.2: a creature whose instance hearts are null still takes the hurt when the catalog gives it hearts", () => {
+  assert.deepEqual(after({ creatures: [creature({ hearts: null })] }), [effects.hurt(4, 1)]);
+});
 test("618.1: no other action is this rule's", () => {
   assert.deepEqual(rule.afterAction!(ctxOf(), { ref: "m" } as any, { kind: "move", to: { x: 1, y: 1, z: 0 } } as any), []);
   assert.deepEqual(rule.afterAction!(ctxOf(), { ref: "m" } as any, { kind: "give_creature", creature: 4, entry: "I1" } as any), []);
