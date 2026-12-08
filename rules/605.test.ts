@@ -161,3 +161,8 @@ test("605.1: a move that leaves one flank and completes another kills only the s
   const players = [p("a", 1, 0), p("b", -1, 0), p("c", 9, 0)];
   assert.deepEqual(flankAfter(moveTo(11, 0), { players, creatures }), [hurt(5), pts("a"), pts("c")]);
 });
+test("605.1: a punch at a flanked 1-heart neutral creature leaves the hurt to 618 (not hurt twice, no points); a Flower with no W4 in the catalog takes no heart, so the flank does", () => {
+  const players = [p("a", 1, 0), partner];
+  assert.deepEqual(flankAfter(strike, { players, creatures: [cr({ entry: "C12" })] }), []);
+  assert.deepEqual(flankAfter(feed, { players, catalog: [hostile] }), [hurt(), pts("a"), pts("b")]);
+});
