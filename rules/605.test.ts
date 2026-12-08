@@ -60,8 +60,8 @@ test("605.2: nothing for a neutral creature, or one with no hearts in the catalo
   assert.deepEqual(after(strike, { creatures: [cr({ entry: "C21", hearts: null })] }), []);
 });
 test("605.2: a give of another item, or a Flower with no Flower in the catalog, kills nothing", () => {
-  assert.deepEqual(after({ ...feed, entry: "I2" }), []);
-  assert.deepEqual(after(feed, { catalog: [hostile] }), []);
+  assert.deepEqual(after({ ...feed, entry: "I2" }, { players: [p("a", 1, 0)] }), []);                  // no flank: nothing dies
+  assert.deepEqual(after(feed, { catalog: [hostile], players: [p("a", 1, 0)] }), []);
 });
 test("605.2: other actions, and a creature not on the board, are not this rule's", () => {
   assert.deepEqual(after({ kind: "move", to: { x: 1, y: 1, z: 0 } }), []);

@@ -4,7 +4,8 @@
 // diagonals included. A creature has no facing, so "in front" and "behind" are just the two ends of the line. Only a creature with 1 heart is hurt: a creature with 2 or more is untouched,
 // and a hostile or a neutral creature dies the same way. A player's action completes it (the engine runs afterAction after any action, and a hurt may name any creature on the board); a flank a
 // creature makes by its own night step kills nothing until a player next acts. afterAction reads the board as the action found it, so a move is read as already made: the mover stands at action.to.
-// The action's own creature is never hurt here: a punch (618) or a Flower (609) takes its own heart, so hurting it too would take two.
+// The creature an action takes a heart from itself (a punch, 618, or a Flower given to a hostile creature, 609) is not hurt here too, which would take two; an action that takes none from it
+// (another item, a Flower given to a neutral creature) leaves it to this rule.
 // 605.2 (P74): when a hostile creature (602.1) dies (601.3), each living player next to it at that moment gets 3 points. A creature dies when an action takes its last heart: a punch (618, a strike) or a Flower
 // (W4) given to a hostile creature (609), each taking 1 heart, or 605.1's flank. Those rules' hurts land with this action, so this rule reads the board as the action found it: the creature is struck or fed a
 // Flower with 1 heart left (and hearts in the catalog, 601.2), so this action kills it.
@@ -14,6 +15,14 @@ type Pos = { x: number; y: number; z: number };
 
 /** Next to means 1 step away, diagonals included, on the same level. @rule 602.2 */
 const nextTo = (a: Pos, b: Pos) => a.z === b.z && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) === 1;
+
+/** Whether this action itself takes a heart from the creature it names: a punch (618), or a Flower given to a hostile creature (609). @rule 605.1 */
+const takesItsHeart = (ctx: any, action: any, c: any): boolean => {
+  if (action.kind === "strike") return true;
+  const flower = entryMadeBy(ctx.catalog, "W4", "item");
+  return action.kind === "give_creature" && !!flower && action.entry === flower.id
+    && attr(ctx.catalog.find((e: any) => e.id === c.entry), "temper") === "hostile";
+};
 
 /** The 4 straight lines through a tile: each step d and its opposite -d cover 2 of the 8 tiles next to it (602.2). @rule 605.1 */
 const STEPS = [[1, 0], [0, 1], [1, 1], [1, -1]] as const;
@@ -58,7 +67,7 @@ export default defineRule({
     /** @rule 605.1 */
     const living = livingAfter(ctx, actor, action);
     for (const c of ctx.creatures) {
-      if (c.id === ownId) continue;                                                       // its own action takes its heart
+      if (c.id === ownId && takesItsHeart(ctx, action, c)) continue;                      // 618 / 609 take that heart themselves
       const entry = ctx.catalog.find((e: any) => e.id === c.entry);
       if (typeof attr(entry, "hearts") !== "number" || c.hearts !== 1) continue;          // 601.2 and a last heart only
       if (!flanked(living, c)) continue;
