@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { makeCtx } from "promptocracy/engine/testing";
+import { effects } from "promptocracy/engine";
+import { makeCtx, validateEffect } from "promptocracy/engine/testing";
 import rule, { tilesToColor } from "./533.ts";
 
 const grass = { id: "T1", kind: "tile", name: "Grass", madeBy: "W1", attrs: {} };
@@ -30,8 +31,14 @@ test("703.4: while W28's entry is not in the catalog, no tile is to be colored",
   assert.deepEqual(tilesToColor(ctx), []);
 });
 
-test("533.1 waits for the engine: no night hook, so the night changes no tile", () => {
-  assert.equal(rule.rule, 533);
-  assert.equal((rule as any).night, undefined);
-  assert.equal((rule as any).afterAction, undefined);
+test("533.1: the night retiles each tile a player left to that player's colored Grass, and leaves a tile that already is that Grass alone", () => {
+  const ctx = ctxOf({ leftToday: [{ x: 10, y: 10, z: 0, player: "a" }, { x: 11, y: 10, z: 0, player: "a" }, { x: 12, y: 10, z: 0, player: "a" }] });
+  const out = rule.night!(ctx, { applied: [] }) as any[];
+  assert.deepEqual(out, [effects.retile({ x: 10, y: 10, z: 0 }, "T5")]);   // (11,10) is Red Grass already; (12,10) is Water
+  for (const e of out) assert.equal(validateEffect(e), null);
+});
+
+test("533.1: with nobody leaving a tile, or only a player whose color has no colored Grass, the night retiles nothing", () => {
+  assert.deepEqual(rule.night!(ctxOf({ leftToday: [] }), { applied: [] }), []);
+  assert.deepEqual(rule.night!(ctxOf({ leftToday: [{ x: 10, y: 10, z: 0, player: "b" }] }), { applied: [] }), []);
 });

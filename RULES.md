@@ -438,7 +438,7 @@ that a move onto it would chart (rule 504.1) is already charted.
 **532.2** A colored Grass tile is a tile entry W28 makes, and the colored Grass of a player's color is the one whose name is that color followed by "Grass", such as Red Grass (T5) for a red player. [interpreted: W28]
 
 ### 533 Grass takes your color [m]
-**533.1** At night, for each player who moved today and left a Grass tile (T1) or a colored Grass tile, the tile they left becomes the colored Grass of that player's color.
+**533.1** At night, for each player who moved today and left a Grass tile (T1) or a colored Grass tile, the tile they left becomes the colored Grass of that player's color. A tile that already is that colored Grass stays as it is. [interpreted: W28]
 
 **533.2** The tiles a player left are the ones their piece moved off by its own move that day; when two players left the same tile, the last one to leave it colors it, and a player whose color has no colored Grass in the catalog colors nothing. [interpreted: W28]
 

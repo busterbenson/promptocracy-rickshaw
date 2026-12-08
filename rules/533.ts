@@ -1,10 +1,9 @@
 // Rule 533, Grass takes your color (commission W28). At night, a Grass tile (T1) or colored Grass tile a player's piece left that day
 // becomes the colored Grass of that player's color (533.1). This module works out which tiles that is (533.2, from ctx.leftToday,
-// which holds the day that just ended at night), but it changes no tile: the engine keeps a tile's entry only when the tile is
-// newly charted, and no effect changes the entry of a tile that is already charted. So the night does nothing here until the engine
-// can change a charted tile's entry (107.10). Imports only the engine (rules can't import each other), so the Grass test of 532 is
-// repeated here.
-import { defineRule, entryMadeBy } from "promptocracy/engine";
+// which holds the day that just ended at night) and the night hook gives each one its colored Grass with the engine's `retile` effect
+// (the tile keeps its hills and anything standing on it; a tile already of that color changes nothing). Imports only the engine
+// (rules can't import each other), so the Grass test of 532 is repeated here.
+import { defineRule, effects, entryMadeBy } from "promptocracy/engine";
 
 /** Whether a tile entry is Grass (T1) or the colored Grass W28 makes. @rule 533.1 */
 function grassOrColored(catalog: any[], entryId: unknown): boolean {
@@ -37,4 +36,12 @@ export function tilesToColor(ctx: any): { x: number; y: number; z: number; entry
   return [...out.values()];
 }
 
-export default defineRule({ rule: 533 });
+export default defineRule({
+  rule: 533,
+  /** At night each tile a player left that day becomes that player's colored Grass; a tile that already is that Grass is left alone. @rule 533.1 */
+  night(ctx) {
+    return tilesToColor(ctx)
+      .filter((t) => ctx.tiles.get(t.x, t.y, t.z)?.entry !== t.entry)
+      .map((t) => effects.retile({ x: t.x, y: t.y, z: t.z }, t.entry));
+  },
+});
