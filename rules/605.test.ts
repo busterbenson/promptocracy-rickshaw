@@ -145,3 +145,19 @@ test("605.1: a struck player who dies from the blow no longer flanks", () => {
   const players2 = [p("a", 1, 0), p("b", -1, 0, { hearts: 3 })];
   assert.deepEqual(flankAfter({ kind: "strike_player", target: "b" }, { players: players2 }), [hurt(), pts("a"), pts("b")]);
 });
+test("605.1: an action at the flanked creature that takes no heart does not shield it: another item, or a Flower given to a neutral creature", () => {
+  const players = [p("a", 1, 0), partner];
+  assert.deepEqual(flankAfter({ ...feed, entry: "I2" }, { players }), [hurt(), pts("a"), pts("b")]);                         // some other item, hostile creature
+  assert.deepEqual(flankAfter(feed, { players, creatures: [cr({ entry: "C12" })] }), [hurt()]);                              // a Flower, neutral creature: 609 takes nothing
+  assert.deepEqual(flankAfter({ ...feed, entry: "I2" }, { players, creatures: [cr({ entry: "C12" })] }), [hurt()]);
+});
+test("605.1: two flanked 1-heart creatures die together; each hostile one pays the players next to it", () => {
+  const creatures = [cr(), cr({ id: 5, x: 0, y: 2 })];
+  const players = [mover, partner, p("c", 0, 3), p("d", 0, 1)];
+  assert.deepEqual(flankAfter(moveTo(1, 0), { players, creatures }), [hurt(4), pts("a"), pts("b"), pts("d"), hurt(5), pts("c"), pts("d")]);
+});
+test("605.1: a move that leaves one flank and completes another kills only the second creature", () => {
+  const creatures = [cr(), cr({ id: 5, x: 10, y: 0 })];
+  const players = [p("a", 1, 0), p("b", -1, 0), p("c", 9, 0)];
+  assert.deepEqual(flankAfter(moveTo(11, 0), { players, creatures }), [hurt(5), pts("a"), pts("c")]);
+});
