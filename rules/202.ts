@@ -1,8 +1,9 @@
-// Rule 202, Your turn: one turn a day each (202.1), and "you move at most once a day" (202.2).
-// ctx.turn.moved is whether the acting player has moved in today's turn. (One prompt a day is kept by the database
-// today; this module owns the move half. Ending a turn and the midnight lock are the engine's own gates, 202.4 and 107.1.)
-// Resetting your move (202.2, P36) is dormant: the engine has no player action that puts a piece back by day and gives its move
-// back, so no reset ever happens here and a second move the same day is still refused.
+// Rule 202, Your turn: one turn a day each (202.1), and "up to 3 times, 1 space each time" (202.2, P78).
+// The distance of each move is turn.move_distance (1), checked in module 504. This module counts the acting player's own moves today
+// (ctx.today.moves and ctx.leftToday, each move off a tile; ctx.turn.moved when neither is there, as in the turn guard's light question)
+// and refuses a 4th. (Ending a turn and the midnight lock are the engine's own gates, 202.4 and 107.1.)
+// Undoing your moves (202.2, P78) is dormant: the engine has no player action that puts a piece back by day and gives a move
+// back, so no undo ever happens here and every move made counts toward the 3.
 import { defineRule, refuse } from "promptocracy/engine";
 
 export default defineRule({
@@ -13,7 +14,11 @@ export default defineRule({
     // is refused here; a Ghost's proposal is refused in module 604.
     const me = ctx.players.find((p) => p.ref === _actor.ref);
     if (me?.state === "dead") return refuse("You're dead (603.1).", 403);
-    if (action.kind === "move" && ctx.turn.moved) return refuse("You already moved today.", 409);
+    if (action.kind !== "move") return null;
+    const fromToday = ((ctx as any).today?.moves ?? []).filter((m: any) => m.player === _actor.ref).length;
+    const fromLeft = ((ctx as any).leftToday ?? []).filter((t: any) => t.player === _actor.ref).length;
+    const made = Math.max(fromToday, fromLeft, (ctx as any).turn?.moved ? 1 : 0);
+    if (made >= 3) return refuse("You already moved 3 times today.", 409);
     return null;
   },
 });
