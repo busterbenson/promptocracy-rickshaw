@@ -3,7 +3,7 @@
 // Any creature on the board may be punched, hostile or not, and any other living player: no rule protects either from punches, and a punch may take a player's last heart (601.3: a player at 0 hearts dies).
 // "Once a day" is one punch a day for a living player, whoever or whatever they punch: the day's strikes (ctx.today.strikes, of players and of creatures) are the record, so a strike of a creature uses the day's punch.
 // "Unless a rule protects it from punches": a strike needs one rule that allows it and none that refuses, so a rule that protects a creature or a player does so by refusing in its own strikeCreature or strikePlayer hook.
-// 618.2 (P65, interpreted; Buster's ruling 12-08, "a punch must be able to kill"): a punch takes a creature's last heart like any other, flanked or not; 605.1 excepts a punch. A creature with no hearts in the catalog can't lose any (601.2).
+// A punch takes a creature's last heart like any other, flanked or not (Buster 12-08): the creature dies (601.3). A creature with no hearts in the catalog can't lose any (601.2).
 import { attr, defineRule, effects, refuse } from "promptocracy/engine";
 
 type Pos = { x: number; y: number; z: number };
@@ -36,7 +36,7 @@ export default defineRule({
     if (punchedToday(ctx, striker.ref)) return refuse("You can punch once a day, and you already have (618.1).", 409);
     return null;
   },
-  /** A punch takes 1 heart (618.1): from a creature, its last one too, flanked or not (618.2, 605.1's exception); from a player, any heart. @rule 618.1, 618.2 */
+  /** A punch takes 1 heart (618.1): from a creature, its last one too, flanked or not (601.3); from a player, any heart. @rule 618.1 */
   afterAction(ctx, _actor, action: any) {
     if (action?.kind === "strike_player" && typeof action.target === "string") return [effects.hurtPlayer(action.target, 1)];
     if (!action || action.kind !== "strike") return [];
@@ -44,6 +44,6 @@ export default defineRule({
     if (!c) return [];
     const hearts = attr(ctx.catalog.find((e: any) => e.id === c.entry), "hearts");
     if (typeof hearts !== "number") return [];                                              // 601.2: a creature with no hearts can't lose any
-    return [effects.hurt(c.id, 1)];                                                         // 618.2: the last heart goes too, flanked or not
+    return [effects.hurt(c.id, 1)];                                                         // the last heart goes too (601.3)
   },
 });

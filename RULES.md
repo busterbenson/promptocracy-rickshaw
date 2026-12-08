@@ -488,8 +488,6 @@ that a move onto it would chart (rule 504.1) is already charted.
 **604.2** A Ghost's piece replaces the player's piece, and the player can't change it.
 
 ### 605 Defeating creatures [m]
-**605.1** A creature can be defeated only while two living players stand on opposite sides of it, one in front and one behind, in a straight line through the creature, each next to it (602.2). Exception: a punch (618.1) takes a creature's last heart whether or not anyone flanks it. [interpreted: P65]
-
 **605.2** When a hostile creature dies (601.3), each living player next to it (602.2) at that moment gets 3 points.
 
 ### 606 Pancake [m]
@@ -551,9 +549,7 @@ that a move onto it would chart (rule 504.1) is already charted.
 ### 618 Striking [m]
 **618.1** You can punch a creature or another living player next to you (602.2), so it loses 1 heart (601.2), unless a rule protects it from punches. You can punch once a day. A punch at a creature is a strike, and only a living player can punch. [interpreted: P65]
 
-**618.2** A punch takes a creature's last heart like any other, so a creature with 1 heart left dies from a punch (601.3) whether or not two living players flank it; rule 605.1 makes the exception. [interpreted: P65]
-
-**618.3** Once a day means one punch a day in all, at a creature or at a player, so a punch at a creature uses the day's punch. A punch at a player takes 1 heart from them, even their last, and no rule protects a player from punches, and a creature's last heart goes the same way (618.2). [interpreted: P65]
+**618.3** Once a day means one punch a day in all, at a creature or at a player, so a punch at a creature uses the day's punch. A punch at a player takes 1 heart from them, even their last, and no rule protects a player from punches. A punch takes a creature's last heart too, so the creature dies (601.3). [interpreted: P65]
 
 ### 620 Diagonal Darning [m]
 **620.1** Diagonal Darning: at night, for each set of three living players standing on one diagonal line, each next to the one beside them (602.2), the diagonal is a seam and there is a 1 in 10 chance, rolled once for the set, that it mends them back together: each of the three gets 1 heart back, up to the most they can have (601.1). Players in a row or column are not stitched and do not count.

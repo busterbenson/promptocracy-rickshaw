@@ -89,11 +89,11 @@ test("618.1 and 601.2: a strike takes 1 heart", () => {
 test("618.1 and 601.2: a hostile creature with no hearts in the catalog loses none", () => {
   assert.deepEqual(after({ creatures: [creature({ entry: "C21", hearts: null })] }), []);
 });
-test("618.1 and 605.1 (Buster's ruling 12-08): a punch takes a creature's last heart with no one flanking it", () => {
+test("618.1 and 601.3 (Buster's ruling 12-08): a punch takes a creature's last heart with no one flanking it", () => {
   assert.deepEqual(after({ creatures: [creature({ hearts: 1 })] }), [effects.hurt(4, 1)]);   // a lone puncher
   assert.deepEqual(after({ creatures: [creature({ hearts: 1 })], players: [me, { ref: "n", x: 1, y: 1, z: 0 }] }), [effects.hurt(4, 1)]);   // two players on the same side don't flank, and it makes no difference
 });
-test("618.2 (P65, ruling 12-08): flanked or not, a punch at the last heart is the same: 1 heart goes", () => {
+test("618.1 (ruling 12-08): flanked or not, a punch at the last heart is the same: 1 heart goes", () => {
   const flankers = [me, { ref: "n", x: 2, y: 0, z: 0 }];
   assert.deepEqual(after({ creatures: [creature({ hearts: 1 })], players: flankers }), [effects.hurt(4, 1)]);
   const dead = [me, { ...flankers[1], state: "dead", hearts: 0, deadDay: 1 }];
