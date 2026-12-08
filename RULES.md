@@ -488,6 +488,8 @@ that a move onto it would chart (rule 504.1) is already charted.
 **604.2** A Ghost's piece replaces the player's piece, and the player can't change it.
 
 ### 605 Defeating creatures [m]
+**605.1** When two living players stand on opposite sides of a creature with 1 heart, one in front and one behind, in a straight line through it, each next to it (602.2), the creature loses its last heart and dies (601.3).
+
 **605.2** When a hostile creature dies (601.3), each living player next to it (602.2) at that moment gets 3 points.
 
 ### 606 Pancake [m]
