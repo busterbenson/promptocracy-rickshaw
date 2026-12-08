@@ -1005,10 +1005,21 @@
     "kind": "tile",
     "attrs": {},
     "flavor": {
-      "color": "jade"
+      "color": "jade",
+      "look": "glossy jade green grass"
     },
     "madeBy": "W28",
-    "day": 14
+    "day": 14,
+    "art": {
+      "saved": [
+        {
+          "key": "58225777979ee493d14f77e5e9341833a5325f50ef70730732c6fe0f75bbc8bc",
+          "prompt": "A square tile covered edge to edge with a dense lawn of jade green grass blades (00A86B), every blade the same jade color, with no bare ground, no single tuft or plant, and no stones, pebbles, flowers or sprinkles, reading as one even jade green surface."
+        }
+      ],
+      "default": "58225777979ee493d14f77e5e9341833a5325f50ef70730732c6fe0f75bbc8bc",
+      "scale": "tiny"
+    }
   },
   {
     "id": "T7",
@@ -1016,10 +1027,21 @@
     "kind": "tile",
     "attrs": {},
     "flavor": {
-      "color": "teal"
+      "color": "teal",
+      "look": "teal green grass blades"
     },
     "madeBy": "W28",
-    "day": 14
+    "day": 14,
+    "art": {
+      "saved": [
+        {
+          "key": "0ac2631f1509599adcc3f3c061c6c6f39dc147ee8ff150519058d2517a920713",
+          "prompt": "A dense lawn of teal blue-green grass blades (008080) covering the entire square edge to edge, with no bare ground, no single tuft, and no stones, pebbles, flowers or other objects visible."
+        }
+      ],
+      "default": "0ac2631f1509599adcc3f3c061c6c6f39dc147ee8ff150519058d2517a920713",
+      "scale": "tiny"
+    }
   },
   {
     "id": "T8",
@@ -1027,10 +1049,21 @@
     "kind": "tile",
     "attrs": {},
     "flavor": {
-      "color": "lagoon"
+      "color": "lagoon",
+      "look": "lush lagoon-blue-green grass"
     },
     "madeBy": "W28",
-    "day": 14
+    "day": 14,
+    "art": {
+      "saved": [
+        {
+          "key": "914cfc430061b4b8c144b4191002e7ea84fe33fcfecb4cd0f5f0bed21dec892b",
+          "prompt": "A single square patch of lush green grass blades, the tile's color a vivid lagoon-blue-green, shown alone with no ground beneath it."
+        }
+      ],
+      "default": "914cfc430061b4b8c144b4191002e7ea84fe33fcfecb4cd0f5f0bed21dec892b",
+      "scale": "tiny"
+    }
   },
   {
     "id": "T9",
@@ -1038,10 +1071,21 @@
     "kind": "tile",
     "attrs": {},
     "flavor": {
-      "color": "sky"
+      "color": "sky",
+      "look": "green grass with blue tips"
     },
     "madeBy": "W28",
-    "day": 14
+    "day": 14,
+    "art": {
+      "saved": [
+        {
+          "key": "191f3e6b07ec6f1496d82e6a7627ed59bed34ad8f7cf4172b27195750facf576",
+          "prompt": "A dense lawn of pale sky-blue grass blades (87CEEB) fills the whole square edge to edge, with every blade sky blue and no bare ground, single tuft, pebbles, stones, flowers or other objects showing."
+        }
+      ],
+      "default": "191f3e6b07ec6f1496d82e6a7627ed59bed34ad8f7cf4172b27195750facf576",
+      "scale": "tiny"
+    }
   },
   {
     "id": "T10",
@@ -1049,10 +1093,21 @@
     "kind": "tile",
     "attrs": {},
     "flavor": {
-      "color": "cobalt"
+      "color": "cobalt",
+      "look": "deep cobalt blue grass"
     },
     "madeBy": "W28",
-    "day": 14
+    "day": 14,
+    "art": {
+      "saved": [
+        {
+          "key": "caf9d7cf8feda2cecf8b468a2d5f3084e821b5b50c1152ab8bf2136088be6539",
+          "prompt": "A single square patch of short, dense grass with blades in a deep cobalt blue colour, shown alone as one tile-sized clump of grass."
+        }
+      ],
+      "default": "caf9d7cf8feda2cecf8b468a2d5f3084e821b5b50c1152ab8bf2136088be6539",
+      "scale": "tiny"
+    }
   },
   {
     "id": "T11",
@@ -1060,10 +1115,21 @@
     "kind": "tile",
     "attrs": {},
     "flavor": {
-      "color": "indigo"
+      "color": "indigo",
+      "look": "deep indigo short grass"
     },
     "madeBy": "W28",
-    "day": 14
+    "day": 14,
+    "art": {
+      "saved": [
+        {
+          "key": "532792b470402f6c716b1044719d61b368d41c1c0eb31b75d88f65df65f40c50",
+          "prompt": "A single square patch of short indigo-blue grass blades, deep blue-violet in color, filling a flat-topped square tile of grass with nothing beneath it."
+        }
+      ],
+      "default": "532792b470402f6c716b1044719d61b368d41c1c0eb31b75d88f65df65f40c50",
+      "scale": "tiny"
+    }
   },
   {
     "id": "T12",
@@ -1071,10 +1137,21 @@
     "kind": "tile",
     "attrs": {},
     "flavor": {
-      "color": "orchid"
+      "color": "orchid",
+      "look": "vivid orchid purple grass"
     },
     "madeBy": "W28",
-    "day": 14
+    "day": 14,
+    "art": {
+      "saved": [
+        {
+          "key": "25fc3f091d14b647f7094d7d2d889f31dc2aded7c2040ec12cca78c13894ee99",
+          "prompt": "A dense lawn of orchid purple grass blades (DA70D6) covers the entire square edge to edge, with no bare ground, no single tuft, and no pebbles, stones, flowers or sprinkles, every blade orchid purple with no green or grey."
+        }
+      ],
+      "default": "25fc3f091d14b647f7094d7d2d889f31dc2aded7c2040ec12cca78c13894ee99",
+      "scale": "tiny"
+    }
   },
   {
     "id": "T13",
@@ -1082,10 +1159,21 @@
     "kind": "tile",
     "attrs": {},
     "flavor": {
-      "color": "vermilion"
+      "color": "vermilion",
+      "look": "vivid vermilion red grass"
     },
     "madeBy": "W28",
-    "day": 14
+    "day": 14,
+    "art": {
+      "saved": [
+        {
+          "key": "25accfebaa54dd032a52258e9695a2d9afc3ca6de83deafa521fbffd661b82da",
+          "prompt": "A dense lawn of vermilion red grass blades (E34234) filling the entire square edge to edge, with every blade the same vermilion red and no bare ground, stones, flowers or other objects visible."
+        }
+      ],
+      "default": "25accfebaa54dd032a52258e9695a2d9afc3ca6de83deafa521fbffd661b82da",
+      "scale": "tiny"
+    }
   },
   {
     "id": "T14",
@@ -1093,10 +1181,21 @@
     "kind": "tile",
     "attrs": {},
     "flavor": {
-      "color": "apricot"
+      "color": "apricot",
+      "look": "soft apricot orange grass"
     },
     "madeBy": "W28",
-    "day": 14
+    "day": 14,
+    "art": {
+      "saved": [
+        {
+          "key": "b2b7c5a1b0625d157d9f6e9716060c79eda923b2ac4a9c7f0b6d10a901b6c697",
+          "prompt": "A dense lawn of long apricot-orange grass blades (F5A97F) lying at random angles, side by side like a mown lawn, covering the whole square edge to edge, with every blade the same apricot orange and no green, no centre, swirl or radiating pattern, bare ground, single tuft, pebbles, stones, flowers"
+        }
+      ],
+      "default": "b2b7c5a1b0625d157d9f6e9716060c79eda923b2ac4a9c7f0b6d10a901b6c697",
+      "scale": "tiny"
+    }
   },
   {
     "id": "T15",
@@ -1104,10 +1203,21 @@
     "kind": "tile",
     "attrs": {},
     "flavor": {
-      "color": "marigold"
+      "color": "marigold",
+      "look": "bright marigold orange grass"
     },
     "madeBy": "W28",
-    "day": 14
+    "day": 14,
+    "art": {
+      "saved": [
+        {
+          "key": "1fda4ef34d19d6bb235b29b91d9f96b8ecfcd11771801d3ad3b67c230774d3a4",
+          "prompt": "A dense lawn of marigold orange-gold grass blades (EAA221) covers the whole square edge to edge, with thick upright blades and no bare ground showing."
+        }
+      ],
+      "default": "1fda4ef34d19d6bb235b29b91d9f96b8ecfcd11771801d3ad3b67c230774d3a4",
+      "scale": "tiny"
+    }
   },
   {
     "id": "T16",
@@ -1115,10 +1225,21 @@
     "kind": "tile",
     "attrs": {},
     "flavor": {
-      "color": "mustard"
+      "color": "mustard",
+      "look": "bright mustard yellow grass"
     },
     "madeBy": "W28",
-    "day": 14
+    "day": 14,
+    "art": {
+      "saved": [
+        {
+          "key": "13822c8e2cb337f669fba12388b7a87b9fe2e84b47b114f56b43abe488d27e6b",
+          "prompt": "A single square patch of grass blades in a bright mustard-yellow colour, a tile-sized clump of tall thin blades standing upright, with nothing beneath or behind it."
+        }
+      ],
+      "default": "13822c8e2cb337f669fba12388b7a87b9fe2e84b47b114f56b43abe488d27e6b",
+      "scale": "tiny"
+    }
   },
   {
     "id": "T17",
@@ -1126,10 +1247,21 @@
     "kind": "tile",
     "attrs": {},
     "flavor": {
-      "color": "citron"
+      "color": "citron",
+      "look": "bright citron yellow grass"
     },
     "madeBy": "W28",
-    "day": 14
+    "day": 14,
+    "art": {
+      "saved": [
+        {
+          "key": "1986289f7f72c47b291a10362eca1593ad3ce109958c417aeca7f91e5973bb03",
+          "prompt": "A single square patch of tall grass blades in a bright citron yellow-green, with a few blades bending slightly, shown alone with nothing beneath or behind it."
+        }
+      ],
+      "default": "1986289f7f72c47b291a10362eca1593ad3ce109958c417aeca7f91e5973bb03",
+      "scale": "tiny"
+    }
   },
   {
     "id": "T18",
@@ -1137,10 +1269,21 @@
     "kind": "tile",
     "attrs": {},
     "flavor": {
-      "color": "onyx"
+      "color": "onyx",
+      "look": "glossy black onyx grass"
     },
     "madeBy": "W28",
-    "day": 14
+    "day": 14,
+    "art": {
+      "saved": [
+        {
+          "key": "4facf6d47f9516f4b85f9083d6425038f3cce177e8c8bf862f1fe83711722e1b",
+          "prompt": "A dense lawn of near-black onyx grass blades (353839) covering the whole square edge to edge, every blade the same near-black onyx, lying at random angles side by side like a mown lawn, with no centre, swirl or radiating pattern, no bare ground, no single tuft, and no green, pebbles, stones"
+        }
+      ],
+      "default": "4facf6d47f9516f4b85f9083d6425038f3cce177e8c8bf862f1fe83711722e1b",
+      "scale": "tiny"
+    }
   },
   {
     "id": "T19",
@@ -1148,10 +1291,21 @@
     "kind": "tile",
     "attrs": {},
     "flavor": {
-      "color": "chalk"
+      "color": "chalk",
+      "look": "chalky pastel coloured grass"
     },
     "madeBy": "W28",
-    "day": 14
+    "day": 14,
+    "art": {
+      "saved": [
+        {
+          "key": "e89cbc4817952518f67d6b57fdcd1cb5921c7e122c5339308d5dc59de1aa0a88",
+          "prompt": "A square tile densely covered edge to edge with chalk white grass blades in pale EFEDE4, with faint grey shading between the blades and a flat rectangular tile shape."
+        }
+      ],
+      "default": "e89cbc4817952518f67d6b57fdcd1cb5921c7e122c5339308d5dc59de1aa0a88",
+      "scale": "tiny"
+    }
   },
   {
     "id": "T20",
@@ -1159,10 +1313,21 @@
     "kind": "tile",
     "attrs": {},
     "flavor": {
-      "color": "umber"
+      "color": "umber",
+      "look": "warm umber brown grass"
     },
     "madeBy": "W28",
-    "day": 14
+    "day": 14,
+    "art": {
+      "saved": [
+        {
+          "key": "445cf11c2bc25baf3f43abd9e4f2737eca5a3e36e9d62cbdfb7cce0174ee2846",
+          "prompt": "A dense lawn of umber-brown grass blades (635147) covering the entire square edge to edge, with every blade dark umber brown and no bare ground, single tuft, pebbles, stones, flowers, or green anywhere."
+        }
+      ],
+      "default": "445cf11c2bc25baf3f43abd9e4f2737eca5a3e36e9d62cbdfb7cce0174ee2846",
+      "scale": "tiny"
+    }
   },
   {
     "id": "T21",
@@ -1170,9 +1335,20 @@
     "kind": "tile",
     "attrs": {},
     "flavor": {
-      "color": "buff"
+      "color": "buff",
+      "look": "bright golden-yellow tinted grass"
     },
     "madeBy": "W28",
-    "day": 14
+    "day": 14,
+    "art": {
+      "saved": [
+        {
+          "key": "8004d12feeb07e22d1d506bc18a833b40df23dad6f06fc6b5628d9b0f16d94d4",
+          "prompt": "A dense lawn of buff tan grass blades, every blade pale buff tan (DAA06D) like dry straw, standing upright and covering the whole square edge to edge with no bare ground."
+        }
+      ],
+      "default": "8004d12feeb07e22d1d506bc18a833b40df23dad6f06fc6b5628d9b0f16d94d4",
+      "scale": "tiny"
+    }
   }
 ]
