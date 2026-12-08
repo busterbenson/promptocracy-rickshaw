@@ -19,6 +19,14 @@ test("534.1, 534.2: a red player's tiles score counts the Red Grass tiles on eve
   assert.equal(tilesScore(ctx, ctx.players[0]), 3);
 });
 
+test("534.1, 534.2: with a colored Grass for several colors, each player counts only the tiles of their own color", () => {
+  const teal = { id: "T6", kind: "tile", name: "Teal Grass", madeBy: "W28", attrs: {} };
+  const cobalt = { id: "T7", kind: "tile", name: "Cobalt Grass", madeBy: "W28", attrs: {} };
+  const board = [...tiles, { x: 14, y: 10, z: 0, entry: "T6" }, { x: 15, y: 10, z: 0, entry: "T6" }, { x: 16, y: 10, z: 2, entry: "T7" }];
+  const ctx = makeCtx({ day: 14, catalog: [grass, red, teal, cobalt], tiles: board, players: [player("a", "red"), player("t", "teal"), player("c", "Cobalt"), player("m", "mauve")] });
+  assert.deepEqual(ctx.players.map((p: any) => tilesScore(ctx, p)), [3, 2, 1, 0]);
+});
+
 test("534.2: a player whose color has no colored Grass scores 0", () => {
   const ctx = makeCtx({ day: 14, catalog: [grass, red], tiles, players: [player("b", "blue")] });
   assert.equal(tilesScore(ctx, ctx.players[0]), 0);

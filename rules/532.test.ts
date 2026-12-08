@@ -23,6 +23,19 @@ test("532.2: the colored Grass of a red player is Red Grass, and of a blue playe
   assert.equal(coloredGrassFor(catalog, undefined), null);
 });
 
+const teal = { id: "T6", kind: "tile", name: "Teal Grass", madeBy: "W28", attrs: {} };
+const cobalt = { id: "T7", kind: "tile", name: "Cobalt Grass", madeBy: "W28", attrs: {} };
+
+test("532.2: with a colored Grass for several colors, a player's color finds its own, and every one is Grass", () => {
+  const catalog = [grass, water, red, teal, cobalt];
+  assert.equal(coloredGrassFor(catalog, "teal"), "T6");
+  assert.equal(coloredGrassFor(catalog, "Cobalt"), "T7");
+  assert.equal(coloredGrassFor(catalog, "red"), "T5");
+  assert.equal(coloredGrassFor(catalog, "indigo"), null);
+  for (const id of ["T1", "T5", "T6", "T7"]) assert.equal(isGrass(catalog, id), true, id);
+  assert.equal(isGrass(catalog, "T3"), false);
+});
+
 test("703.4: while W28's entry is not in the catalog, nothing is colored Grass", () => {
   const catalog = [grass, water];
   assert.equal(isGrass(catalog, "T5"), false);

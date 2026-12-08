@@ -3,20 +3,23 @@
 // which holds the day that just ended at night) and the night hook gives each one its colored Grass with the engine's `retile` effect
 // (the tile keeps its hills and anything standing on it; a tile already of that color changes nothing). Imports only the engine
 // (rules can't import each other), so the Grass test of 532 is repeated here.
-import { defineRule, effects, entryMadeBy } from "promptocracy/engine";
+import { defineRule, effects } from "promptocracy/engine";
 
-/** Whether a tile entry is Grass (T1) or the colored Grass W28 makes. @rule 533.1 */
-function grassOrColored(catalog: any[], entryId: unknown): boolean {
-  if (entryId === "T1") return true;
-  const colored = entryMadeBy(catalog ?? [], "W28", "tile");
-  return !!colored && colored.id === entryId;
+/** The colored Grass entries W28 makes, one per color (532.2): a tile entry W28 makes whose name is a color followed by "Grass". @rule 532.2 */
+function coloredEntries(catalog: any[]): any[] {
+  return (catalog ?? []).filter((e: any) => e && e.madeBy === "W28" && e.kind === "tile" && /\S\s+grass$/i.test(String(e.name ?? "").trim()));
 }
 
-/** The colored Grass of a color, by name ("Red Grass" for red), or null. @rule 533.2 */
+/** Whether a tile entry is Grass (T1) or any colored Grass. @rule 533.1 */
+function grassOrColored(catalog: any[], entryId: unknown): boolean {
+  return entryId === "T1" || coloredEntries(catalog).some((e) => e.id === entryId);
+}
+
+/** The colored Grass of a color, found among all the colored Grass entries by its name ("Teal Grass" for teal), or null. @rule 533.2 */
 function coloredFor(catalog: any[], color: unknown): string | null {
-  const colored = entryMadeBy(catalog ?? [], "W28", "tile");
-  if (!colored || typeof color !== "string") return null;
-  return String(colored.name ?? "").trim().toLowerCase() === `${color.trim().toLowerCase()} grass` ? colored.id : null;
+  if (typeof color !== "string") return null;
+  const name = `${color.trim().toLowerCase()} grass`;
+  return coloredEntries(catalog).find((e) => String(e.name ?? "").trim().toLowerCase() === name)?.id ?? null;
 }
 
 /**

@@ -42,3 +42,27 @@ test("533.1: with nobody leaving a tile, or only a player whose color has no col
   assert.deepEqual(rule.night!(ctxOf({ leftToday: [] }), { applied: [] }), []);
   assert.deepEqual(rule.night!(ctxOf({ leftToday: [{ x: 10, y: 10, z: 0, player: "b" }] }), { applied: [] }), []);
 });
+
+const teal = { id: "T6", kind: "tile", name: "Teal Grass", madeBy: "W28", attrs: {} };
+const cobalt = { id: "T7", kind: "tile", name: "Cobalt Grass", madeBy: "W28", attrs: {} };
+const palette = [grass, water, red, teal, cobalt];
+
+test("533.1, 533.2: with a colored Grass for several colors, a teal player's left Grass becomes Teal Grass and a cobalt player's Cobalt Grass", () => {
+  const ctx = ctxOf({ catalog: palette, players: [player("a", "teal"), player("b", "cobalt")],
+    leftToday: [{ x: 10, y: 10, z: 0, player: "a" }, { x: 11, y: 10, z: 0, player: "b" }, { x: 12, y: 10, z: 0, player: "a" }] });
+  assert.deepEqual(tilesToColor(ctx), [{ x: 10, y: 10, z: 0, entry: "T6" }, { x: 11, y: 10, z: 0, entry: "T7" }]);   // Water (12,10) stays
+  const out = rule.night!(ctx, { applied: [] }) as any[];
+  assert.deepEqual(out, [effects.retile({ x: 10, y: 10, z: 0 }, "T6"), effects.retile({ x: 11, y: 10, z: 0 }, "T7")]);
+  for (const e of out) assert.equal(validateEffect(e), null);
+});
+
+test("533.1: a tile that already is the player's colored Grass is left alone when other colors exist too; a color with no entry colors nothing", () => {
+  const ctx = ctxOf({ catalog: palette, tiles: [{ x: 10, y: 10, z: 0, entry: "T6" }, { x: 11, y: 10, z: 0, entry: "T1" }], players: [player("a", "teal"), player("b", "mauve")],
+    leftToday: [{ x: 10, y: 10, z: 0, player: "a" }, { x: 11, y: 10, z: 0, player: "b" }] });
+  assert.deepEqual(rule.night!(ctx, { applied: [] }), []);
+});
+
+test("533.1: a tile in another color's Grass is Grass, so the next player to leave it recolors it", () => {
+  const ctx = ctxOf({ catalog: palette, tiles: [{ x: 10, y: 10, z: 0, entry: "T6" }], players: [player("b", "cobalt")], leftToday: [{ x: 10, y: 10, z: 0, player: "b" }] });
+  assert.deepEqual(rule.night!(ctx, { applied: [] }), [effects.retile({ x: 10, y: 10, z: 0 }, "T7")]);
+});

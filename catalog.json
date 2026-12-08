@@ -998,5 +998,181 @@
     },
     "madeBy": "W28",
     "day": 14
+  },
+  {
+    "id": "T6",
+    "name": "Jade Grass",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {
+      "color": "jade"
+    },
+    "madeBy": "W28",
+    "day": 14
+  },
+  {
+    "id": "T7",
+    "name": "Teal Grass",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {
+      "color": "teal"
+    },
+    "madeBy": "W28",
+    "day": 14
+  },
+  {
+    "id": "T8",
+    "name": "Lagoon Grass",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {
+      "color": "lagoon"
+    },
+    "madeBy": "W28",
+    "day": 14
+  },
+  {
+    "id": "T9",
+    "name": "Sky Grass",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {
+      "color": "sky"
+    },
+    "madeBy": "W28",
+    "day": 14
+  },
+  {
+    "id": "T10",
+    "name": "Cobalt Grass",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {
+      "color": "cobalt"
+    },
+    "madeBy": "W28",
+    "day": 14
+  },
+  {
+    "id": "T11",
+    "name": "Indigo Grass",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {
+      "color": "indigo"
+    },
+    "madeBy": "W28",
+    "day": 14
+  },
+  {
+    "id": "T12",
+    "name": "Orchid Grass",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {
+      "color": "orchid"
+    },
+    "madeBy": "W28",
+    "day": 14
+  },
+  {
+    "id": "T13",
+    "name": "Vermilion Grass",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {
+      "color": "vermilion"
+    },
+    "madeBy": "W28",
+    "day": 14
+  },
+  {
+    "id": "T14",
+    "name": "Apricot Grass",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {
+      "color": "apricot"
+    },
+    "madeBy": "W28",
+    "day": 14
+  },
+  {
+    "id": "T15",
+    "name": "Marigold Grass",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {
+      "color": "marigold"
+    },
+    "madeBy": "W28",
+    "day": 14
+  },
+  {
+    "id": "T16",
+    "name": "Mustard Grass",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {
+      "color": "mustard"
+    },
+    "madeBy": "W28",
+    "day": 14
+  },
+  {
+    "id": "T17",
+    "name": "Citron Grass",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {
+      "color": "citron"
+    },
+    "madeBy": "W28",
+    "day": 14
+  },
+  {
+    "id": "T18",
+    "name": "Onyx Grass",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {
+      "color": "onyx"
+    },
+    "madeBy": "W28",
+    "day": 14
+  },
+  {
+    "id": "T19",
+    "name": "Chalk Grass",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {
+      "color": "chalk"
+    },
+    "madeBy": "W28",
+    "day": 14
+  },
+  {
+    "id": "T20",
+    "name": "Umber Grass",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {
+      "color": "umber"
+    },
+    "madeBy": "W28",
+    "day": 14
+  },
+  {
+    "id": "T21",
+    "name": "Buff Grass",
+    "kind": "tile",
+    "attrs": {},
+    "flavor": {
+      "color": "buff"
+    },
+    "madeBy": "W28",
+    "day": 14
   }
 ]
