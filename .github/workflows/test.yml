@@ -53,12 +53,13 @@ jobs:
           node-version: 24
       - run: npm ci --no-audit --no-fund
         working-directory: platform
+      # started: true because this game is past day 1 (the production build passes it for a day-N tag), so a repealed clause may leave its number empty (rule 109.1).
       - name: the platform build's checkTree on this game
         working-directory: platform
         run: |
           T="$(mktemp -d)"
           git -C ../game archive HEAD | tar -x -C "$T"
-          node -e 'import("./scripts/bundle-games.mjs").then((m) => { m.checkTree(process.argv[1], "this game"); console.log("checkTree: ok"); })' "$T"
+          node -e 'import("./scripts/bundle-games.mjs").then((m) => { m.checkTree(process.argv[1], "this game", { started: true }); console.log("checkTree: ok"); })' "$T"
       # Every rule's History (rules-history.json) is generated from RULES.md's git log; the production build refuses a game whose file is out of date.
       # After a change to RULES.md run `node scripts/rule-history.mjs <this repo> --write` in the platform repo and commit the file as its own commit; the night
       # does it for its own changes. This step only asks that the file was made for this RULES.md (a squash-merged change carries its branch's commit shas, which the
