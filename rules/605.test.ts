@@ -52,7 +52,7 @@ test("605.2: nothing while the creature doesn't die: more than 1 heart left", ()
   assert.deepEqual(after(strike, { creatures: [cr({ hearts: 2 })] }), []);
   assert.deepEqual(after(strike, { creatures: [cr({ hearts: 2 })], players: [p("a", 1, 0)] }), []);
 });
-test("605.2: flanking takes no heart by itself: with no action there are no points", () => {
+test("605.2: a move that completes no flank takes no heart and gives no points", () => {
   assert.deepEqual(after({ kind: "move", to: { x: 1, y: 1, z: 0 } }), []);
 });
 test("605.2: nothing for a neutral creature, or one with no hearts in the catalog (601.2)", () => {
@@ -65,8 +65,8 @@ test("605.2: a give of another item, or a Flower with no Flower in the catalog, 
 });
 test("605.2: other actions, and a creature not on the board, are not this rule's", () => {
   assert.deepEqual(after({ kind: "move", to: { x: 1, y: 1, z: 0 } }), []);
-  assert.deepEqual(after({ kind: "strike_player", target: "b" }), []);
-  assert.deepEqual(after({ kind: "strike", creature: 99 }), []);
+  assert.deepEqual(after({ kind: "strike_player", target: "b" }, { players: [p("a", 1, 0), p("b", 0, 1)] }), []);   // no flank, nothing here
+  assert.deepEqual(after({ kind: "strike", creature: 99 }, { players: [p("a", 1, 0)] }), []);
 });
 
 // 605.1: two living players on opposite sides of a creature with 1 heart (a straight line through it, each next to it, 602.2) kill it. The engine's board in afterAction is the board
