@@ -465,7 +465,7 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **602.2** A creature on the board is a piece (504.2). A step is 1 tile in any direction, diagonals included. Next to means 1 step away.
 
-**602.3** At the end of every day, one hostile creature from the catalog, picked at random, appears on a random unoccupied charted tile at least 3 steps from every living player. [setting: creatures.appear_steps] If no tile qualifies, none appears.
+**602.3** At the end of every day, one hostile creature from the catalog, picked at random, appears on a random unoccupied charted tile at least 4 steps from every living player. [setting: creatures.appear_steps] If no tile qualifies, none appears.
 
 **602.4** Each night, after 602.3, each hostile creature that isn't resting takes 1 step toward the nearest living player, onto an unoccupied charted tile that brings it closer. Creatures move one at a time, in the order they appeared. A creature already next to a living player, or with no such tile, stays where it is. Ties are broken at random.
 

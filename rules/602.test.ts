@@ -20,12 +20,12 @@ test("602.3: a hostile creature appears every night, whether or not a proposal w
     assert.equal(e[0].entry, "C1"); // never the neutral entry
   }
 });
-test("602: it appears on a charted unoccupied tile at least 3 steps from every living player (the dead don't count, their tile is taken)", () => {
+test("602.3: it appears on a charted unoccupied tile at least 4 steps from every living player (P81; the dead don't count, their tile is taken)", () => {
   const players = [at("a", 0, 0), at("b", 3, 3), at("d", -4, -4, "dead")];
-  for (const seed of ["s1", "s2", "s3", "s4", "s5", "s6"]) {
-    const e = night({ players, seed }).find((x) => x.type === "appear");
+  for (const seed of ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11", "s12"]) {
+    const e = night({ players, seed, settings: { "creatures.appear_steps": 4 } }).find((x) => x.type === "appear");
     assert.ok(e, seed);
-    assert.ok(players.filter((p) => p.state === "living").every((p) => dist(p, e.tile) >= 3), seed);
+    assert.ok(players.filter((p) => p.state === "living").every((p) => dist(p, e.tile) >= 4), seed);
     assert.ok(!(e.tile.x === -4 && e.tile.y === -4), "the dead piece's tile is occupied");
   }
 });
