@@ -26,6 +26,7 @@ const livingAfter = (ctx: any, actor: any, action: any): any[] =>
 
 /** Whether two living players stand on opposite sides of the creature, in a straight line through it, each next to it (602.2). @rule 605.1 */
 const flanked = (living: any[], c: Pos): boolean => {
+  /** Whether a living player stands there. @rule 605.1 */
   const at = (x: number, y: number) => living.some((p) => p.z === c.z && p.x === x && p.y === y);
   return STEPS.some(([dx, dy]) => at(c.x + dx, c.y + dy) && at(c.x - dx, c.y - dy));
 };
