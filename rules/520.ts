@@ -15,6 +15,25 @@ const REACH = 3;
 /** The Flashlight, the item W16 made. @rule 520.2 */
 const flashlightOf = (ctx: any) => entryMadeBy(ctx.catalog, "W16", "item");
 
+/** Whether a tile entry is a colored Grass: a tile entry W28 makes, named "<color> Grass" (rule 532.2, repeated here: rules can't import each other). @rule 520.2 */
+const isColoredGrass = (e: any): boolean => !!e && e.madeBy === "W28" && e.kind === "tile" && /\S\s+grass$/i.test(String(e.name ?? "").trim());
+
+/** One tile entry id for a roll in [0, 1): every tile entry has one slot of the pick, except that all the colored Grass entries together have ONE slot (so the odds are as they were
+ *  before there were many), and when that slot comes up one of them is picked, equally. One roll does both: the part of it inside the slot picks the colored Grass. @rule 520.2 */
+function pickTile(kinds: any[], roll: number): string {
+  const slots: any[] = [];
+  let colored: any[] | null = null;
+  for (const e of kinds) {
+    if (!isColoredGrass(e)) slots.push(e);
+    else if (colored) colored.push(e);
+    else { colored = [e]; slots.push(colored); }
+  }
+  const at = roll * slots.length;
+  const i = Math.min(slots.length - 1, Math.floor(at));
+  const slot = slots[i];
+  return Array.isArray(slot) ? slot[Math.min(slot.length - 1, Math.floor((at - i) * slot.length))].id : slot.id;
+}
+
 export default defineRule({
   rule: 520,
   /** A holder's move charts the 7x7 square without its corners. @rule 520.1, 520.2 */
@@ -34,7 +53,7 @@ export default defineRule({
         const tx = x + dx, ty = y + dy;
         if (base.has(`${tx},${ty}`) || ctx.tiles.has(tx, ty, z)) continue;   // rule 504 charts these, or they are charted (520.2)
         const t: any = { x: tx, y: ty, z };
-        if (kinds.length) t.entry = kinds[Math.floor(ctx.rng() * kinds.length)].id;
+        if (kinds.length) t.entry = pickTile(kinds, ctx.rng());
         tiles.push(t);
       }
     }

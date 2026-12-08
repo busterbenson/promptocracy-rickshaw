@@ -5,6 +5,25 @@
 //                  tile is a random tile entry of the catalog, or blank when the catalog has none (504.3).
 import { SHARED_TILES, chartedAround, defineRule, effects, refuse, withinSteps } from "promptocracy/engine";
 
+/** Whether a tile entry is a colored Grass: a tile entry W28 makes, named "<color> Grass" (rule 532.2, repeated here: rules can't import each other). @rule 504.3 */
+const isColoredGrass = (e: any): boolean => !!e && e.madeBy === "W28" && e.kind === "tile" && /\S\s+grass$/i.test(String(e.name ?? "").trim());
+
+/** One tile entry id for a roll in [0, 1): every tile entry has one slot of the pick, except that all the colored Grass entries together have ONE slot (so the odds are as they were
+ *  before there were many), and when that slot comes up one of them is picked, equally. One roll does both: the part of it inside the slot picks the colored Grass. @rule 504.3 */
+function pickTile(kinds: any[], roll: number): string {
+  const slots: any[] = [];
+  let colored: any[] | null = null;
+  for (const e of kinds) {
+    if (!isColoredGrass(e)) slots.push(e);
+    else if (colored) colored.push(e);
+    else { colored = [e]; slots.push(colored); }
+  }
+  const at = roll * slots.length;
+  const i = Math.min(slots.length - 1, Math.floor(at));
+  const slot = slots[i];
+  return Array.isArray(slot) ? slot[Math.min(slot.length - 1, Math.floor((at - i) * slot.length))].id : slot.id;
+}
+
 export default defineRule({
   rule: 504,
   /** @rule 504.2, 602.2, 202.2, 518.2 */
@@ -33,7 +52,7 @@ export default defineRule({
     const kinds = ctx.catalog.filter((e) => e.kind === "tile");
     const tiles = chartedAround(x, y, ctx.settings["board.chart_radius"]).map(([tx, ty]) => {
       const t: any = { x: tx, y: ty, z };
-      if (kinds.length && !ctx.tiles.has(tx, ty, z)) t.entry = kinds[Math.floor(ctx.rng() * kinds.length)].id;
+      if (kinds.length && !ctx.tiles.has(tx, ty, z)) t.entry = pickTile(kinds, ctx.rng());
       return t;
     });
     return [effects.chart(tiles)];

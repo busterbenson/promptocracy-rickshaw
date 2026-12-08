@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { makeCtx, validateEffect } from "promptocracy/engine/testing";
+import { chartedAround } from "promptocracy/engine";
 import rule from "./524.ts";
 
 const grass = { id: "T1", kind: "tile", name: "Grass", madeBy: "W1", attrs: {} };
@@ -105,4 +106,73 @@ test("524: with the Grassy Hill (W23) absent from the catalog, the rule does not
 
 test("524: nothing for other actions", () => {
   assert.deepEqual(rule.afterAction!(ctxOf({ tiles: hillNext }, [0]) as any, { ref: "a" } as any, { kind: "propose" } as any), []);
+});
+
+/** The entry of one new tile next to a hill, 12000 times with different dice, over the given tile entries: the dice are 0.9 (not the 25% neighbour roll), the pool's, and 0.9 (the hills roll, if Grass comes up).
+ *  Grass comes with hills (the tile is charted a Grassy Hill with a hills count), so a Grass pick is told apart by its count. A Grassy Hill pick has none. */
+const draw = (tiles: any[]): string[] => {
+  const out: string[] = [];
+  const roll = seededRoll(7);
+  const target = "22,20";
+  for (let i = 0; i < 12000; i++) {
+    const base = makeCtx({ day: 13, catalog: [blob, ...tiles], players: [player()] });
+    const charted = chartedAround(20, 20, base.settings["board.chart_radius"]).filter(([x, y]: number[]) => `${x},${y}` !== target).map(([x, y]: number[]) => ({ x, y, z: 0, entry: "T1" }));
+    const dice = [0.9, roll(), 0.9];
+    let n = 0;
+    const ctx = { ...makeCtx({ day: 13, catalog: [blob, ...tiles], players: [player()], tiles: [...charted, ...hillNext] }), rng: () => dice[n++ % dice.length] };
+    const t = (rule.afterAction!(ctx as any, { ref: "a" } as any, move()) as any[])[0].tiles[0];
+    out.push(t.hills !== undefined ? "T1" : t.entry);
+  }
+  return out;
+};
+
+// ---- the random tile pool: all colored Grass (W28) is ONE slot, as before day 14.4 (504.3) ----
+const seededRoll = (seed: number) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const COLORS = ["Red", "Jade", "Teal", "Lagoon", "Sky", "Cobalt", "Indigo", "Orchid", "Vermilion", "Apricot", "Marigold", "Mustard", "Citron", "Onyx", "Chalk", "Umber", "Buff"];
+const baseTiles = [
+  { id: "T1", kind: "tile", name: "Grass", madeBy: "W1", attrs: {} },
+  { id: "T2", kind: "tile", name: "Stinky Square", madeBy: "W5", attrs: {} },
+  { id: "T3", kind: "tile", name: "Water", madeBy: "W17", attrs: {} },
+  { id: "T4", kind: "tile", name: "Grassy Hill", madeBy: "W23", attrs: {} },
+];
+const coloredTile = (color: string, i: number) => ({ id: `T${5 + i}`, kind: "tile", name: `${color} Grass`, madeBy: "W28", attrs: {} });
+/** The tile pool before day 14.4: Grass, Stinky Square, Water, Grassy Hill, Red Grass. */
+const POOL_BEFORE = [...baseTiles, coloredTile("Red", 0)];
+/** The tile pool now: the same four plus one colored Grass for each of the 17 colors (T5..T21). */
+const POOL_NOW = [...baseTiles, ...COLORS.map(coloredTile)];
+const COLORED_IDS = COLORS.map((_, i) => `T${5 + i}`);
+const isColored = (id: string) => COLORED_IDS.includes(id);
+const shares = (ids: string[]) => { const m: Record<string, number> = {}; for (const id of ids) m[id] = (m[id] ?? 0) + 1; return (id: string) => (m[id] ?? 0) / ids.length; };
+const tolerance = 0.025;
+const DRAW_PAIR = () => ({ before: draw(POOL_BEFORE), now: draw(POOL_NOW) });
+
+test("524 pool: colored Grass counts as ONE slot: Grass, Stinky Square, Water, Grassy Hill and colored Grass are 20% each, the same as before day 14.4", () => {
+  const now = shares(draw(POOL_NOW)), before = shares(draw(POOL_BEFORE));
+  for (const id of ["T1", "T2", "T3", "T4"]) {
+    assert.ok(Math.abs(now(id) - 0.2) < tolerance, `${id} is ${now(id).toFixed(3)}, should be 0.2`);
+    assert.ok(Math.abs(now(id) - before(id)) < tolerance, `${id} is ${now(id).toFixed(3)} now and was ${before(id).toFixed(3)} before`);
+  }
+  const colored = COLORED_IDS.reduce((sum, id) => sum + now(id), 0);
+  assert.ok(Math.abs(colored - 0.2) < tolerance, `all colored Grass together is ${colored.toFixed(3)}, should be 0.2`);
+});
+
+test("524 pool: when the colored slot comes up, each of the 17 colored Grass entries is equally likely", () => {
+  const ids = draw(POOL_NOW).filter(isColored);
+  assert.ok(ids.length > 1500, `${ids.length} colored draws`);
+  const of = shares(ids);
+  for (const id of COLORED_IDS) assert.ok(Math.abs(of(id) - 1 / 17) < 0.02, `${id} is ${of(id).toFixed(3)} of the colored draws, should be ${(1 / 17).toFixed(3)}`);
+});
+
+test("524 pool: the same dice give the same tiles as before day 14.4, except that the Red Grass slot may be any colored Grass", () => {
+  const { before, now } = DRAW_PAIR();
+  assert.equal(before.length, now.length);
+  before.forEach((id, i) => {
+    if (id === "T5") assert.ok(isColored(now[i]), `draw ${i}: was Red Grass, is ${now[i]}`);
+    else assert.equal(now[i], id, `draw ${i}`);
+  });
+});
+
+test("524 pool: a catalog with no colored Grass is unchanged: every tile entry has its own slot", () => {
+  const of = shares(draw(baseTiles));
+  for (const id of ["T1", "T2", "T3", "T4"]) assert.ok(Math.abs(of(id) - 0.25) < tolerance, `${id} is ${of(id).toFixed(3)}`);
 });

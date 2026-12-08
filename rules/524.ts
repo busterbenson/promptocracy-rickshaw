@@ -22,6 +22,25 @@ const MAX_HILLS = 20;
 /** How many hills a tile has: the recorded count, else 1 for a Grassy Hill tile and 0 for any other. @rule 523.3, 526.2 */
 const heightOf = (tile: any, hillId: string): number => (Number.isInteger(tile?.hills) ? tile.hills : tile?.entry === hillId ? 1 : 0);
 
+/** Whether a tile entry is a colored Grass: a tile entry W28 makes, named "<color> Grass" (rule 532.2, repeated here: rules can't import each other). @rule 524.3 */
+const isColoredGrass = (e: any): boolean => !!e && e.madeBy === "W28" && e.kind === "tile" && /\S\s+grass$/i.test(String(e.name ?? "").trim());
+
+/** One tile entry id for a roll in [0, 1): every tile entry has one slot of the pick, except that all the colored Grass entries together have ONE slot (so the odds are as they were
+ *  before there were many), and when that slot comes up one of them is picked, equally. One roll does both: the part of it inside the slot picks the colored Grass. @rule 524.3 */
+function pickTile(kinds: any[], roll: number): string {
+  const slots: any[] = [];
+  let colored: any[] | null = null;
+  for (const e of kinds) {
+    if (!isColoredGrass(e)) slots.push(e);
+    else if (colored) colored.push(e);
+    else { colored = [e]; slots.push(colored); }
+  }
+  const at = roll * slots.length;
+  const i = Math.min(slots.length - 1, Math.floor(at));
+  const slot = slots[i];
+  return Array.isArray(slot) ? slot[Math.min(slot.length - 1, Math.floor((at - i) * slot.length))].id : slot.id;
+}
+
 export default defineRule({
   rule: 524,
   /** Each new tile of a move with a charted hilly neighbour: picked again, and a Grass pick comes with hills. @rule 524.1, 524.2, 524.3, 523.1, 523.3, 527.1 */
@@ -64,7 +83,7 @@ export default defineRule({
       // The pick again, the way 522.1 and 504.3 make it.
       const pick = ctx.rng() < CHANCE
         ? types[Math.floor(ctx.rng() * types.length)]
-        : kinds[Math.floor(ctx.rng() * kinds.length)].id;
+        : pickTile(kinds, ctx.rng());
       // Grass comes with hills (524.1): 1 higher than the highest hilly neighbour or the same as it, half the time each; every other tile stays what it is (527.1).
       if (grass && pick === grass.id) tiles.push({ x: tx, y: ty, z, entry: hill.id, hills: Math.min(MAX_HILLS, highest + (ctx.rng() < 0.5 ? 1 : 0)) });
       else tiles.push({ x: tx, y: ty, z, entry: pick });
