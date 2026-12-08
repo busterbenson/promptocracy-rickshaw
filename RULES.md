@@ -469,7 +469,7 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **602.4** Each night, after 602.3, each hostile creature that isn't resting takes 1 step toward the nearest living player, onto an unoccupied charted tile that brings it closer. Creatures move one at a time, in the order they appeared. A creature already next to a living player, or with no such tile, stays where it is. Ties are broken at random.
 
-**602.5** Then each hostile creature that isn't resting bites every living player next to it that no rule protects from its bite, taking 1 heart from each. [setting: creatures.bite] Creatures bite in the order they appeared. A creature that bites rests the next night: it doesn't move or bite.
+**602.5** Then each hostile creature that isn't resting bites every living player next to it that no rule protects from its bite, taking 1 heart from each. [setting: creatures.bite] Creatures bite in the order they appeared. A creature that bites rests the next night: it doesn't move or bite. Exception to the order of night rules (602.6): on the night that ends a day with a full moon (205.1), once the last creature has bitten, every living player gets 1 heart back, up to the most they can have (601.1), as 601.5 says; this rule does it, so that the heal comes after the bites. [interpreted: P82]
 
 **602.6** At night the rules that move or bite act one at a time, lowest rule number first, and each starts from the board the one before it left: where creatures stand, who was bitten, who died. So a creature can step onto a tile another has just left, and two creatures never end the night on one tile (504.2).
 

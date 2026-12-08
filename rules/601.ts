@@ -2,8 +2,9 @@
 // Reaching 0 is dying (601.3, applied by the engine's night board with rule 603). This module defines the attribute.
 // 601.4 (P34): a living player who picks up a Flower (W4) from a tile (511.3) gets 1 heart back, up to the most they can have (601.1).
 // It happens on the same move rule 511 hands out the Flower on (511.3): the heal effect gives the heart back after the move, never above hearts.start and never to a player who is not living.
-// 601.5 (P82): on the night that ends a full-moon day (205.1), every living player gets 1 heart back. The night reads that day as the one 12 hours
-// before it runs. Its "after the creatures have bitten (602.5)" is dormant: night rules act lowest number first (602.6), so 601 heals before 602 bites.
+// 601.5 (P82): on the night that ends a full-moon day (205.1), every living player gets 1 heart back, after the creatures have bitten (602.5). The heal is
+// given by rule 602, at the end of its own night turn, which is 602.5's exception for it (Buster on P82): night rules act lowest number first (602.6), so a heal
+// here would come before 602's bites. This rule keeps the moon as its condition for the Day Info Card (405.3).
 import { defineRule, effects, entryMadeBy, structureAt } from "promptocracy/engine";
 
 /** The attribute this rule defines (703.1): a creature's hearts. A creature with none can't lose any (601.2). */
@@ -31,16 +32,6 @@ export default defineRule({
     const pickedToday = (ctx.today?.pickups ?? []).some((k: any) => k.player === me.ref && k.entry === flower.id);
     if (golden && s.entry === golden.id && !pickedToday) return [effects.heal(me.ref, 1)];
     return [];
-  },
-  /**
-   * On the night that ends a full-moon day (205.1), every living player gets 1 heart back; the engine stops it at the most they can have (601.1).
-   * The day the night ends is the day of the time 12 hours before the night runs. Night rules act lowest number first (602.6), so this heal comes
-   * before rule 602's bites: acting after them waits for a power the engine does not have yet (dormant). @rule 601.5
-   */
-  night(ctx) {
-    const when = new Date(ctx.now as any).getTime() - 12 * 3_600_000;
-    if (moonOf(when, ctx.settings["game.timezone"] ?? "UTC") !== "full") return [];
-    return ctx.players.filter((p) => p.state === "living").map((p) => effects.heal(p.ref, 1));
   },
   /** Rule 601.5 makes the full moon a condition: true on a full-moon day (its night heals), false otherwise (405.3). @rule 601.5 */
   moonCondition(ctx: any) {

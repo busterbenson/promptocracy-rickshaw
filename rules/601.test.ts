@@ -48,31 +48,8 @@ test("601.4 and 703.4: while the Flower on the board or the Flower item is not i
 });
 
 const LA = "America/Los_Angeles";
-const nightAt = (now: string) => rule.night!(makeCtx({
-  now, settings: { "game.timezone": LA }, catalog: [],
-  players: [
-    { ref: "a", state: "living", hearts: 1, x: 0, y: 0, z: 0 },
-    { ref: "b", state: "living", hearts: 3, x: 1, y: 1, z: 0 },
-    { ref: "c", state: "dead", hearts: 0, deadDay: 3, x: 2, y: 2, z: 0 },
-    { ref: "d", state: "ghost", hearts: 0, deadDay: 1, x: 3, y: 3, z: 0 },
-  ],
-}) as any) as any[];
-
-test("601.5: the night that ends a full-moon day (2024-04-23 in Los Angeles) gives every living player 1 heart back, and no one who is not living", () => {
-  const out = nightAt("2024-04-24T08:00:00Z");   // 1:00 am on the 24th: the night that ends the 23rd
-  assert.equal(out.length, 2);
-  assert.deepEqual(out.map((e) => e.type), ["heal", "heal"]);
-  assert.deepEqual(out, [effects.heal("a", 1), effects.heal("b", 1)]);
-  for (const e of out) assert.equal(validateEffect(e), null);
-  assert.ok(!JSON.stringify(out).includes('"c"') && !JSON.stringify(out).includes('"d"'));
-});
-test("601.5: a night that ends a day without a full moon heals nobody", () => {
-  assert.deepEqual(nightAt("2024-04-23T08:00:00Z"), []);   // ends the 22nd
-  assert.deepEqual(nightAt("2024-04-25T08:00:00Z"), []);   // ends the 24th
-});
-test("601.5 dormant part: the heal comes at rule 601's turn in the night, and rule 601 bites no one and acts on no creature", () => {
-  const out = nightAt("2024-04-24T08:00:00Z");
-  assert.ok(out.every((e) => validateEffect(e) === null && JSON.stringify(e).includes("heal")));
+test("601.5: the night's heal is rule 602's (602.5's exception, so it comes after the bites): rule 601 has no night hook and heals nobody on its own turn", () => {
+  assert.equal((rule as any).night, undefined);
 });
 test("601.5: the rule lists itself for the Day Info Card on a full-moon day only (405.3)", () => {
   assert.equal(rule.moonCondition!(makeCtx({ now: "2024-04-23T19:00:00Z", settings: { "game.timezone": LA } }) as any), true);

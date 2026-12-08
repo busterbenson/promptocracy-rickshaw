@@ -1,6 +1,9 @@
 // Rule 602, Hostile creatures. `night` runs every night: a hostile creature may appear (602.3), then each
 // hostile creature that isn't resting steps toward the nearest living player (602.4), then bites every living player next to it and rests (602.5).
 // It works on a copy of the board, so a later step sees what an earlier one did.
+// 602.5's exception (Buster on P82): on the night that ends a full-moon day (205.1), the heal of 601.5 comes here, after the last bite. Night rules act
+// lowest number first (602.6), so a heal in rule 601 came BEFORE these bites and healed nobody who was not already hurt; the heal moved into this
+// rule's turn so it really comes "after the creatures have bitten". Rule 601 keeps the moon as its Day Info Card condition (405.3).
 import { attr, chartedAround, defineRule, effects } from "promptocracy/engine";
 
 /** The attribute this rule defines (703.1): a creature's temper. A creature with none is neutral (602.1). */
@@ -18,7 +21,7 @@ export default defineRule({
   placement(ctx, entry) {
     return entry.kind === "creature" && attr(entry, "temper") === "hostile" ? null : undefined;
   },
-  /** @rule 602.3, 602.4, 602.5, 526.3 */
+  /** @rule 602.3, 602.4, 602.5, 601.5, 526.3 */
   night(ctx) {
     const out: any[] = [];
     /** @rule 602.1 */
@@ -68,6 +71,56 @@ export default defineRule({
       }
       out.push(effects.rest(c.id));
     }
+    // 602.5's exception, 601.5: on the night that ends a full-moon day, after the last bite, every living player (one a bite just killed is no longer living) gets
+    // 1 heart back; the engine stops it at the most they can have (601.1). The day the night ends is the day of the time 12 hours before the night runs.
+    if (moonOf(new Date(ctx.now as any).getTime() - 12 * 3_600_000, ctx.settings["game.timezone"] ?? "UTC") === "full") {
+      for (const p of living) out.push(effects.heal(p.ref, 1));
+    }
     return out;
   },
 });
+
+// The moon, as rule 205.1 counts it (a copy of rule 205's and 601's, as rules import only the engine; rules/602.test.ts holds this one to 601's).
+
+/** The mean lunar cycle in ms and a known new moon (2000-01-06 18:14 UTC), as rule 205.1 counts them. @rule 205.1 */
+const CYCLE_MS = 29.530588853 * 86_400_000;
+/** @rule 205.1 */
+const NEW_MOON_EPOCH = Date.UTC(2000, 0, 6, 18, 14);
+
+/** The local date and clock of an instant in a time zone (203.1). @rule 205.1 */
+function localParts(t: number, timeZone: string) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit",
+  }).formatToParts(new Date(t));
+  /** @rule 205.1 */
+  const get = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0);
+  return { y: get("year"), m: get("month"), d: get("day"), h: get("hour") % 24, mi: get("minute"), s: get("second") };
+}
+
+/** The instant a local date's midnight falls in the time zone (203.1). @rule 205.1 */
+function localMidnight(y: number, m: number, d: number, timeZone: string): number {
+  /** @rule 205.1 */
+  const offset = (t: number) => {
+    const p = localParts(t, timeZone);
+    return Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi, p.s) - Math.floor(t / 1000) * 1000;
+  };
+  const guess = Date.UTC(y, m - 1, d);
+  return guess - offset(guess - offset(guess));
+}
+
+/** Whether a new moon (phase 0) or full moon (phase 0.5) falls in [start, end). @rule 205.1 */
+function eventIn(start: number, end: number, phase: number): boolean {
+  const base = NEW_MOON_EPOCH + phase * CYCLE_MS;
+  return base + Math.ceil((start - base) / CYCLE_MS) * CYCLE_MS < end;
+}
+
+/** The moon of the day that contains `now` in the time zone: full, new or neither (205.1). @rule 205.1 */
+export function moonOf(now: Date | string | number, timeZone: string): "full" | "new" | "neither" {
+  const p = localParts(new Date(now).getTime(), timeZone);
+  const start = localMidnight(p.y, p.m, p.d, timeZone);
+  const next = new Date(Date.UTC(p.y, p.m - 1, p.d + 1));
+  const end = localMidnight(next.getUTCFullYear(), next.getUTCMonth() + 1, next.getUTCDate(), timeZone);
+  if (eventIn(start, end, 0.5)) return "full";
+  if (eventIn(start, end, 0)) return "new";
+  return "neither";
+}

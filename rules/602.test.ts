@@ -1,7 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { makeCtx, island } from "promptocracy/engine/testing";
-import rule from "./602.ts";
+import { effects } from "promptocracy/engine";
+import { validateEffect } from "promptocracy/engine/testing";
+import rule, { moonOf } from "./602.ts";
+import rule601 from "./601.ts";
 import rule608 from "./608.ts";
 
 const catalog = [{ id: "C1", kind: "creature", attrs: { temper: "hostile", hearts: 3 } }, { id: "C2", kind: "creature", attrs: { temper: "neutral", hearts: 3 } }];
@@ -124,4 +127,36 @@ test("526.1, 602.4: a creature whose every closer tile is too steep stays where 
   const tiles = steepTiles([[0, 0, 0], [1, 0, 3], [1, 1, 3], [1, -1, 3], [2, 0, 0]]);
   const e = old(night({ catalog: hillCatalog, tiles, players: [at("a", 2, 0)], creatures: [monster], modules: [rule526] }));
   assert.deepEqual(e, []);
+});
+
+// 602.5's exception (Buster on P82): the heal of 601.5 comes after the bites.
+const LA = "America/Los_Angeles";
+const FULL = "2024-04-24T08:00:00Z";   // 1:00 am on the 24th: the night that ends the 23rd, a full-moon day in Los Angeles
+const NOT_FULL = "2024-04-25T08:00:00Z";
+const players = [{ ...at("a", 0, 0), hearts: 3, z: 0 }, { ...at("b", 9, 9), hearts: 3, z: 0 }, { ...at("c", -9, -9, "dead"), hearts: 0, z: 0 }, { ...at("d", 7, -7, "ghost"), hearts: 0, z: 0 }];
+const biter = { id: 1, entry: "C1", x: 1, y: 0, z: 0, hearts: 3, resting: false };
+const nightOn = (now: string, o: any = {}) => rule.night!(makeCtx({ day: 3, catalog, nextCreatureId: NEW, now, settings: { "game.timezone": LA }, players, ...o }), { applied: [] }) as any[];
+
+test("602.5 exception, 601.5: on the night that ends a full-moon day every living player is healed AFTER the last bite, and no one who is not living", () => {
+  const e = old(nightOn(FULL, { creatures: [biter] }));
+  const types = e.map((x) => x.type);
+  assert.deepEqual(types, ["bite", "rest", "heal", "heal"]);
+  assert.deepEqual(e.slice(2), [effects.heal("a", 1), effects.heal("b", 1)]);
+  for (const x of e) assert.equal(validateEffect(x), null);
+  assert.ok(!JSON.stringify(e.slice(2)).includes('"c"') && !JSON.stringify(e.slice(2)).includes('"d"'));
+});
+test("602.5 exception: on a full-moon night with no biting creature the living are still healed; on any other night nobody is", () => {
+  assert.deepEqual(old(nightOn(FULL)).map((x) => x.type), ["heal", "heal"]);
+  for (const now of [NOT_FULL, "2024-04-23T08:00:00Z"]) assert.deepEqual(old(nightOn(now, { creatures: [biter] })).map((x) => x.type), ["bite", "rest"]);
+});
+test("602.5 exception: a player a bite killed is not living when the heal comes (the engine's board skips it); a player who is not bitten is healed", () => {
+  const e = old(nightOn(FULL, { creatures: [biter], players: [{ ...players[0], hearts: 1 }, players[1]], settings: { "game.timezone": LA, "creatures.bite": 1 } }));
+  assert.deepEqual(e.map((x) => `${x.type}:${x.target?.player ?? x.player ?? ""}`), ["bite:a", "rest:", "heal:a", "heal:b"]);
+});
+test("601.5 and 602.5: rule 601 no longer heals on its own turn, and 602's moon is rule 601's moon on 400 days", () => {
+  assert.equal((rule601 as any).night, undefined);
+  for (let i = 0; i < 400; i++) {
+    const t = Date.UTC(2026, 11, 1) + i * 86_400_000 + 37 * 60_000;
+    assert.equal(moonOf(t, LA) === "full", (rule601 as any).moonCondition({ now: t, settings: { "game.timezone": LA } }), String(new Date(t)));
+  }
 });
