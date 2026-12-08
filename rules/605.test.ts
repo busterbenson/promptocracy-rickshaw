@@ -67,9 +67,19 @@ test("605.2: every living player next to it scores, not only the two flankers; a
   const players = [...flankers, p("c", 1, 1), p("d", 2, 0), p("e", 0, 1, { state: "dead", deadDay: 1 }), p("f", 0, -1, { state: "ghost", deadDay: 1 }), p("g", 0, 1, { z: 1 })];
   assert.deepEqual(after(strike, { players }), [pts("a"), pts("b"), pts("c")]);
 });
-test("605.2: nothing while the creature doesn't die: more than 1 heart left, or not flanked (605.1)", () => {
+test("605.1 excepts a punch (618.1, ruling 12-08): a lone punch at a 1-heart hostile creature kills it, and the players next to it score", () => {
+  assert.deepEqual(after(strike, { players: [p("a", 1, 0)] }), [pts("a")]);                         // one player, nobody flanks
+  assert.deepEqual(after(strike, { players: [p("a", 1, 0), p("b", 0, 1)] }), [pts("a"), pts("b")]);   // two on adjacent sides: not a flank, still dies
+  assert.deepEqual(after(strike, { players: [p("a", 1, 0), p("b", 0, 1), p("c", 1, 1)] }), [pts("a"), pts("b"), pts("c")]);
+});
+test("605.2: nothing while the creature doesn't die: more than 1 heart left", () => {
   assert.deepEqual(after(strike, { creatures: [cr({ hearts: 2 })] }), []);
-  assert.deepEqual(after(strike, { players: [p("a", 1, 0), p("b", 0, 1)] }), []);
+  assert.deepEqual(after(strike, { creatures: [cr({ hearts: 2 })], players: [p("a", 1, 0)] }), []);
+});
+test("605.1 still holds for a Flower (609.1): unflanked, a Flower at 1 heart kills nothing and scores nothing", () => {
+  assert.deepEqual(after(feed, { players: [p("a", 1, 0)] }), []);
+  assert.deepEqual(after(feed, { players: [p("a", 1, 0), p("b", 0, 1)] }), []);
+  assert.deepEqual(after(feed, { players: [p("a", 1, 0), p("b", -1, 0)] }), [pts("a"), pts("b")]);   // flanked, it does
 });
 test("605.2: nothing for a neutral creature, or one with no hearts in the catalog (601.2)", () => {
   assert.deepEqual(after(strike, { creatures: [cr({ entry: "C12" })] }), []);

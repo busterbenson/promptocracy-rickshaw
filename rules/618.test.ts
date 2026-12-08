@@ -70,10 +70,10 @@ test("618.1 (P65): a punch at a player takes 1 heart from that player, even thei
   assert.deepEqual(out, [effects.hurtPlayer("o", 1)]);
   assert.equal(validateEffect(out[0]), null);
   const last = rule.afterAction!(withToday([], { players: [me, { ...other, hearts: 1 }] }), { ref: "m" } as any, { kind: "strike_player", target: "o" } as any) as any[];
-  assert.deepEqual(last, [effects.hurtPlayer("o", 1)]);   // 618.2 protects a creature's last heart, not a player's
+  assert.deepEqual(last, [effects.hurtPlayer("o", 1)]);   // a player's last heart is taken like any other
   assert.deepEqual(rule.afterAction!(withToday([]), { ref: "m" } as any, { kind: "strike_player" } as any), []);
 });
-test("618.1 (P65): 618.2's flanking does not apply to a player: a lone puncher takes a player's last heart", () => {
+test("618.1 (P65): a lone puncher takes a player's last heart", () => {
   assert.deepEqual(rule.afterAction!(withToday([], { players: [me, { ...other, hearts: 1 }] }), { ref: "m" } as any, { kind: "strike_player", target: "o" } as any), [effects.hurtPlayer("o", 1)]);
 });
 test("618.1: not by a dead player or a Ghost, and not by someone who isn't a player", () => {
@@ -89,20 +89,16 @@ test("618.1 and 601.2: a strike takes 1 heart", () => {
 test("618.1 and 601.2: a hostile creature with no hearts in the catalog loses none", () => {
   assert.deepEqual(after({ creatures: [creature({ entry: "C21", hearts: null })] }), []);
 });
-const flankers = [me, { ref: "n", x: 2, y: 0, z: 0 }];
-test("618.2 (P54): unflanked, a strike never takes a creature's last heart: it stays at 1", () => {
-  assert.deepEqual(after({ creatures: [creature({ hearts: 1 })] }), []);
-  assert.deepEqual(after({ creatures: [creature({ hearts: 1 })], players: [me, { ref: "n", x: 1, y: 1, z: 0 }] }), []);   // two players on the same side don't flank
+test("618.1 and 605.1 (Buster's ruling 12-08): a punch takes a creature's last heart with no one flanking it", () => {
+  assert.deepEqual(after({ creatures: [creature({ hearts: 1 })] }), [effects.hurt(4, 1)]);   // a lone puncher
+  assert.deepEqual(after({ creatures: [creature({ hearts: 1 })], players: [me, { ref: "n", x: 1, y: 1, z: 0 }] }), [effects.hurt(4, 1)]);   // two players on the same side don't flank, and it makes no difference
 });
-test("618.2 (P54): flanked by two living players on opposite sides, a strike can take the last heart", () => {
+test("618.2 (P65, ruling 12-08): flanked or not, a punch at the last heart is the same: 1 heart goes", () => {
+  const flankers = [me, { ref: "n", x: 2, y: 0, z: 0 }];
   assert.deepEqual(after({ creatures: [creature({ hearts: 1 })], players: flankers }), [effects.hurt(4, 1)]);
-  assert.deepEqual(after({ creatures: [creature({ hearts: 1, x: 1, y: 1 })], players: [me, { ref: "n", x: 2, y: 2, z: 0 }] }), [effects.hurt(4, 1)]);   // a diagonal line through it
-});
-test("618.2 (P54): a flanker who is not living, or on another level, does not flank", () => {
   const dead = [me, { ...flankers[1], state: "dead", hearts: 0, deadDay: 1 }];
-  const above = [me, { ...flankers[1], z: 1 }];
-  assert.deepEqual(after({ creatures: [creature({ hearts: 1 })], players: dead }), []);
-  assert.deepEqual(after({ creatures: [creature({ hearts: 1 })], players: above }), []);
+  assert.deepEqual(after({ creatures: [creature({ hearts: 1 })], players: dead }), [effects.hurt(4, 1)]);
+  assert.deepEqual(after({ creatures: [creature({ hearts: 1 })], players: [me] }).map((e) => validateEffect(e)), [null]);
 });
 test("618.1: no other action is this rule's", () => {
   assert.deepEqual(rule.afterAction!(ctxOf(), { ref: "m" } as any, { kind: "move", to: { x: 1, y: 1, z: 0 } } as any), []);

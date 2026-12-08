@@ -3,25 +3,13 @@
 // Any creature on the board may be punched, hostile or not, and any other living player: no rule protects either from punches, and a punch may take a player's last heart (601.3: a player at 0 hearts dies).
 // "Once a day" is one punch a day for a living player, whoever or whatever they punch: the day's strikes (ctx.today.strikes, of players and of creatures) are the record, so a strike of a creature uses the day's punch.
 // "Unless a rule protects it from punches": a strike needs one rule that allows it and none that refuses, so a rule that protects a creature or a player does so by refusing in its own strikeCreature or strikePlayer hook.
-// 618.2 (P54, interpreted): a strike never takes a creature's last heart unless two living players flank it as 605.1 says; otherwise the creature stays at 1 heart. A strike still happens (History says who
-// struck what) but the hurt is left out. A creature with no hearts in the catalog can't lose any (601.2). 618.2 is about creatures; a player's last heart is taken like any other.
+// 618.2 (P65, interpreted; Buster's ruling 12-08, "a punch must be able to kill"): a punch takes a creature's last heart like any other, flanked or not; 605.1 excepts a punch. A creature with no hearts in the catalog can't lose any (601.2).
 import { attr, defineRule, effects, refuse } from "promptocracy/engine";
 
 type Pos = { x: number; y: number; z: number };
 
 /** Next to means 1 step away, diagonals included, on the same level. @rule 602.2 */
 const nextTo = (a: Pos, b: Pos) => a.z === b.z && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) === 1;
-
-/**
- * Whether two living players flank the creature (605.1): on opposite sides in a straight line through it, each next to it, on its level. The same check as 605's canBeDefeated,
- * written out here because a rule module may import only the engine. @rule 605.1
- */
-const flanked = (ctx: any, c: Pos): boolean => {
-  const living = ctx.players.filter((p: any) => p.state === "living" && p.z === c.z);
-  /** Is a living player on this tile? @rule 605.1 */
-  const at = (x: number, y: number) => living.some((p: any) => p.x === x && p.y === y);
-  return [[1, 0], [0, 1], [1, 1], [1, -1]].some(([dx, dy]) => at(c.x + dx, c.y + dy) && at(c.x - dx, c.y - dy));
-};
 
 /** Whether this player has already punched today: any strike of theirs today, of a creature or of a player, is the day's punch (618.1). @rule 618.1 */
 const punchedToday = (ctx: any, ref: string): boolean => (ctx.today?.strikes ?? []).some((s: any) => s.striker === ref);
@@ -48,7 +36,7 @@ export default defineRule({
     if (punchedToday(ctx, striker.ref)) return refuse("You can punch once a day, and you already have (618.1).", 409);
     return null;
   },
-  /** A punch takes 1 heart (618.1): from a creature, never its last one unless two living players flank it (618.2, 605.1); from a player, any heart. @rule 618.1, 618.2 */
+  /** A punch takes 1 heart (618.1): from a creature, its last one too, flanked or not (618.2, 605.1's exception); from a player, any heart. @rule 618.1, 618.2 */
   afterAction(ctx, _actor, action: any) {
     if (action?.kind === "strike_player" && typeof action.target === "string") return [effects.hurtPlayer(action.target, 1)];
     if (!action || action.kind !== "strike") return [];
@@ -56,7 +44,6 @@ export default defineRule({
     if (!c) return [];
     const hearts = attr(ctx.catalog.find((e: any) => e.id === c.entry), "hearts");
     if (typeof hearts !== "number") return [];                                              // 601.2: a creature with no hearts can't lose any
-    const lastHeart = typeof c.hearts === "number" && c.hearts <= 1;
-    return !lastHeart || flanked(ctx, c) ? [effects.hurt(c.id, 1)] : [];                    // 618.2: unflanked, a punch stops at 1 heart
+    return [effects.hurt(c.id, 1)];                                                         // 618.2: the last heart goes too, flanked or not
   },
 });
