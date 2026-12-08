@@ -48,7 +48,7 @@ export default defineRule({
     if (!c || !isHostile(ctx, c)) return [];                       // a neutral creature keeps it
     const out: any[] = [effects.eat(c.id, flower.id)];
     const hearts = attr(ctx.catalog.find((e: any) => e.id === c.entry), "hearts");
-    if (typeof hearts === "number" && true) out.push(effects.hurt(c.id, 1)); // 601.2: a creature with no hearts can't lose any
+    if (typeof hearts === "number") out.push(effects.hurt(c.id, 1)); // 601.2: a creature with no hearts can't lose any
     out.push(...firstFlowerPoints(ctx, actor, flower.id));         // 609.2
     return out;
   },
