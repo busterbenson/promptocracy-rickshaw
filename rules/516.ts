@@ -3,7 +3,7 @@
 // tile at once (516.1, 516.3), and a living player standing there gets an Umbrella (516.1, 516.3). The Golden Flower and the Umbrella are the
 // catalog entries P43 made; the Golden Flower is never placed at random when it is built (701.5), and while either is missing the rule does
 // nothing (703.4). The flower grows at once even when a piece stands on the tile: it is placed under it ({under: true}) and the board draws the piece in front.
-import { defineRule, effects, entryMadeBy, structureAt } from "promptocracy/engine";
+import { attr, defineRule, effects, entryMadeBy, refuse, structureAt } from "promptocracy/engine";
 
 type Pos = { x: number; y: number; z: number };
 
@@ -37,6 +37,15 @@ export default defineRule({
     if (!s || s.entry !== golden.id) return [];
     if (ctx.today.pickups.some((k: any) => k.player === me.ref && k.entry === flower.id)) return [];
     return [effects.grant(me.ref, flower.id)];
+  },
+  /** A living player standing on the Golden Flower's tile can't be bitten by a hostile creature (602.5). @rule 516.5 */
+  biteAllowed(ctx: any, creature: any, player: any) {
+    if (player.state !== "living") return null;
+    if (attr(ctx.catalog.find((e: any) => e.id === creature.entry), "temper") !== "hostile") return null;
+    const golden = flowerOf(ctx);
+    if (!golden) return null;
+    const s = structureAt(ctx, player.x, player.y, player.z);
+    return s && s.entry === golden.id ? refuse("A living player on the Golden Flower's tile can't be bitten by a hostile creature (516.5).") : null;
   },
   /** Roll for the day that follows; on a raincloud day the raincloud appears, the flower grows and the player there gets an umbrella. @rule 516.1, 516.2, 516.3 */
   night(ctx) {

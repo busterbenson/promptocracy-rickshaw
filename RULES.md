@@ -337,6 +337,8 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **516.4** A living player who moves onto the Golden Flower's tile picks a Flower (W4) from it, at most once a day; the Golden Flower stays. [interpreted: P43]
 
+**516.5** A living player standing on the Golden Flower's tile cannot be bitten by hostile creatures (602.5).
+
 ### 517 The DIY Spellbook [m]
 **517.1** The DIY Spellbook goes to a random player; its first finder names it and is not affected by a spell.
 

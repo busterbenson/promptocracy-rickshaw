@@ -128,3 +128,31 @@ test("516.4: nothing on another tile, another structure, for a dead player or Gh
   assert.deepEqual(pick({ catalog }), []);
   assert.deepEqual(rule.afterAction!(ctxOf({ catalog: [...catalog, flowerItem], players: [player("a", 1, 0)] }), { ref: "a" } as any, { kind: "give_item" } as any), []);
 });
+
+const hostile = { id: "C2", kind: "creature", name: "Grump", madeBy: null, attrs: { hearts: 3, temper: "hostile" } };
+const neutral = { id: "C3", kind: "creature", name: "Cat", madeBy: null, attrs: { hearts: 3, temper: "neutral" } };
+const biter = (entry: string) => ({ id: 1, entry, x: 2, y: 0, z: 0, hearts: 3, resting: false, items: {} });
+const goldenOn = [{ id: 3, entry: "S5", x: 1, y: 0, z: 0, w: 1, h: 1 }];
+const askBite = (o: any, entry: string, ref: string) => {
+  const ctx = ctxOf({ catalog: o.catalog ?? [...catalog, hostile, neutral], players: o.players ?? [player("a", 1, 0), player("out", 3, 0), player("d", 1, 0, "dead"), player("g", 1, 0, "ghost")], structures: o.structures ?? goldenOn, modules: o.modules });
+  return { ctx, r: rule.biteAllowed!(ctx, biter(entry) as any, ctx.players.find((p: any) => p.ref === ref)!) as any };
+};
+
+test("516.5: a living player on the Golden Flower's tile can't be bitten by a hostile creature; the refusal names this rule", () => {
+  assert.match(askBite({}, "C2", "a").r.error, /516\.5/);
+});
+test("516.5: off the tile, on another structure, for a neutral creature, or for a dead player or Ghost, it says nothing", () => {
+  assert.equal(askBite({}, "C2", "out").r, null);
+  assert.equal(askBite({}, "C3", "a").r, null);
+  assert.equal(askBite({}, "C2", "d").r, null);
+  assert.equal(askBite({}, "C2", "g").r, null);
+  assert.equal(askBite({ structures: [{ id: 4, entry: "S9", x: 1, y: 0, z: 0, w: 1, h: 1 }] }, "C2", "a").r, null);
+});
+test("516.5: while the Golden Flower (P43) is not in the catalog it says nothing (703.4)", () => {
+  assert.equal(askBite({ catalog: [blob, shed, umbrella, hostile] }, "C2", "a").r, null);
+});
+test("516.5: ctx.mayBite runs this rule's answer", () => {
+  const { ctx } = askBite({ modules: [rule] }, "C2", "a");
+  assert.equal(ctx.mayBite(biter("C2"), "a"), false);
+  assert.equal(ctx.mayBite(biter("C2"), "out"), true);
+});
