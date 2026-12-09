@@ -516,6 +516,8 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **610.2** The heart is given at night, after the creatures have bitten (602.6), to each player living then. [interpreted: P45] A player is next to the House when the nearest tile of any House on the board is 1 step away, so a player standing in it is not; a player next to two Houses still gets 1 heart. [interpreted: P45]
 
+**610.3** A living player standing on a tile of the Meditation Hut (W25) at night gets 1 heart back, up to the most they can have (601.1), after the creatures have bitten (602.6).
+
 ### 611 Neutral creatures appear [m]
 **611.1** At the end of every day, one neutral creature from the catalog, picked at random, appears on a random unoccupied charted tile. If no tile qualifies, none appears.
 
