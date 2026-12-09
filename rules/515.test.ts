@@ -15,7 +15,7 @@ const night = (o: any) => rule.night!(ctxOf(o), { applied: [] } as any) as any[]
 const seeds = Array.from({ length: 140 }, (_, i) => `s${i}`);
 const onBoard = (id: number, x: number, y: number, entry = "S4", z = 0) => ({ id, entry, x, y, z, w: 1, h: 1 });
 
-test("515.1, 515.2: about 1 night in 7 a Rainbow appears, on a charted tile no piece is on; otherwise none", () => {
+test("515.1, 515.2: about 1 night in 4 a Rainbow appears, on a charted tile no piece is on; otherwise none", () => {
   const players = [player("a", 0, 0), player("b", 1, 1)];
   let rainbows = 0;
   for (const seed of seeds) {
@@ -30,8 +30,8 @@ test("515.1, 515.2: about 1 night in 7 a Rainbow appears, on a charted tile no p
     assert.ok(ctx.tiles.has(t.x, t.y, t.z), `charted (${seed})`);
     assert.ok(!players.some((p) => p.x === t.x && p.y === t.y && p.z === t.z), `unoccupied (${seed})`);
   }
-  // 1 in 7 of 140 nights is 20; the seeded rolls land near it, never every night or none
-  assert.ok(rainbows >= 6 && rainbows <= 40, `rainbows: ${rainbows}`);
+  // 1 in 4 of 140 nights is 35; the seeded rolls land near it, never every night or none
+  assert.ok(rainbows >= 18 && rainbows <= 55, `rainbows: ${rainbows}`);
 });
 
 test("515.2: a tile with a piece, a creature or a structure on it does not qualify; none appears when no tile qualifies", () => {

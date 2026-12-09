@@ -1,13 +1,13 @@
 // Rule 515, Rainbow days (P42). Each night this rule first ends the rainbow day that is ending: each living player standing on a Rainbow
-// gets 5 points, and the Rainbow leaves the board (515.1, 515.3). Then it rolls a 1 in 7 chance for the day that follows; on a rainbow day the
+// gets 5 points, and the Rainbow leaves the board (515.1, 515.3). Then it rolls a 1 in 4 chance for the day that follows; on a rainbow day the
 // Rainbow appears on a random charted tile no piece, creature or structure is on (515.1, 515.2). The Rainbow is the 1x1 structure entry P42 made,
 // never placed at random when it is built (701.5); while it is not in the catalog the rule does nothing (703.4).
 import { defineRule, effects, entryMadeBy, structureAt } from "promptocracy/engine";
 
 type Pos = { x: number; y: number; z: number };
 
-/** A day is a rainbow day 1 time in 7. @rule 515.1 */
-const CHANCE = 1 / 7;
+/** A day is a rainbow day 1 time in 4. @rule 515.1 */
+const CHANCE = 1 / 4;
 /** Points for standing on the rainbow at the end of the day. @rule 515.1 */
 const POINTS = 5;
 

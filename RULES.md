@@ -322,7 +322,7 @@ that a move onto it would chart (rule 504.1) is already charted.
 **514.1** A player within 1 step of a Douglas Fir Tree can chop it down: the tree is destroyed and the player gets 3 Wood.
 
 ### 515 Rainbow days [m]
-**515.1** Each day has a 1 in 7 chance to be a rainbow day. On a rainbow day, a rainbow appears on a random charted tile, and at the end of that day each living player standing on that tile gets 5 points.
+**515.1** Each day has a 1 in 4 chance to be a rainbow day. On a rainbow day, a rainbow appears on a random charted tile, and at the end of that day each living player standing on that tile gets 5 points.
 
 **515.2** The chance is rolled at night, when this rule acts, for the day that follows, and the rainbow appears then as the Rainbow (a 1x1 structure entry of the catalog), on a tile picked at random from the charted tiles that no piece, creature or structure is on; none appears when no tile qualifies, and it is never placed otherwise (701.5). [interpreted: P42]
 
