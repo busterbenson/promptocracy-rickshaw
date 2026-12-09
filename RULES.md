@@ -447,6 +447,11 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **534.2** A charted tile is in a player's color when it is the colored Grass of that player's color (532.2), on any level. [interpreted: W28]
 
+### 535 Charting new tiles [m]
+**535.1** Once a day, a living player whose own move charts at least one tile that was uncharted before the move (504.1) gets 2 points.
+
+**535.2** The points are given right after that move, and a tile counts when it is in the shape the move charts (504.1), or in the wider square of a Flashlight its holder carries (520.1). [interpreted: P84] The game keeps no record of points given during the day, so the day's points come only with the player's first own move of the day, when that move charts a new tile. [interpreted: P84]
+
 ## 600. Hearts and creatures
 
 ### 601 Hearts [m]
