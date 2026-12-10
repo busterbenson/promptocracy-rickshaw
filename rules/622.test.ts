@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { effects } from "promptocracy/engine";
 import { makeCtx, validateEffect } from "promptocracy/engine/testing";
-import rule, { DAYS, GOLD } from "./622.ts";
+import rule, { DAYS, GOLD, HOLD_POINTS } from "./622.ts";
 
 const fur = { id: "I11", kind: "item", name: "Charlie's Snowy Fur", madeBy: "W21", attrs: {} };
 const gold = { id: "I3", kind: "item", name: "Gold Coins", madeBy: "P28", attrs: {} };
@@ -19,7 +19,7 @@ const board = (acquired: number[], o: any = {}) => makeCtx({
 const use = (acquired: number[], o: any = {}, entry = "I11") => rule.useItem!(board(acquired, o), { ref: "a" }, entry) as any;
 const night = (players: Array<[string, number[]]>, day: number) => {
   const ctx = makeCtx({ catalog, day, players: players.map(([ref, d]) => ({ ref, x: 0, y: 0, items: d.length ? { I11: d.length } : {}, acquired: d.length ? { I11: d } : {} })) });
-  return rule.night!(ctx, { applied: [] }) as any[];
+  return (rule.night!(ctx, { applied: [] }) as any[]).filter((e) => e.type !== "points");   // 622.1's furs that disappear; 622.3's points are tested below
 };
 
 test("622.1: the rule's numbers are the voted ones: 1 to 5 Gold Coins, from the day after it is given, gone by the 5th day", () => {
@@ -97,5 +97,32 @@ test("622.1: only the furs that are old enough go, counted per player, oldest fi
 });
 test("622.1: a player who holds no fur loses none, and a fur held counts only up to what is held", () => {
   const ctx = makeCtx({ catalog, day: 9, players: [{ ref: "a", x: 0, y: 0, items: { I11: 1 }, acquired: { I11: [1, 2] } }] });
-  assert.deepEqual(rule.night!(ctx, { applied: [] }), [effects.take("a", "I11", 1)]);
+  assert.deepEqual((rule.night!(ctx, { applied: [] }) as any[]).filter((e) => e.type !== "points"), [effects.take("a", "I11", 1)]);
+});
+
+/** A night board for 622.3: each player is [ref, state, furs held]. @rule 622.3 */
+const holdNight = (players: Array<[string, string, number]>, o: any = {}) => {
+  const ctx = makeCtx({
+    catalog: o.catalog ?? catalog, day: "day" in o ? o.day : 6,
+    players: players.map(([ref, state, n]) => ({ ref, x: 0, y: 0, state, items: n ? { I11: n } : {}, acquired: n ? { I11: Array(n).fill(5) } : {} })),
+  });
+  return rule.night!(ctx, { applied: [] }) as any[];
+};
+/** The point 622.3 gives a holder, as a literal effect. @rule 622.3 */
+const point = (player: string) => ({ type: "points", player, delta: 1, reason: "holding Charlie's Snowy Fur" });
+
+test("622.3: each night a living player who holds at least one fur gets 1 point, however many they hold", () => {
+  assert.equal(HOLD_POINTS, 1);
+  assert.deepEqual(holdNight([["a", "living", 1], ["b", "living", 3]]), [point("a"), point("b")]);
+  for (const e of holdNight([["a", "living", 1]])) assert.equal(validateEffect(e), null);
+});
+test("622.3: a player who holds no fur, or is not living, gets nothing", () => {
+  assert.deepEqual(holdNight([["a", "living", 0], ["b", "dead", 2], ["c", "ghost", 1]]), []);
+});
+test("622.3: a fur that disappears this night still counts: the point comes with the take", () => {
+  const ctx = makeCtx({ catalog, day: 8, players: [{ ref: "a", x: 0, y: 0, state: "living", items: { I11: 1 }, acquired: { I11: [3] } }] });
+  assert.deepEqual(rule.night!(ctx, { applied: [] }), [point("a"), { ...effects.take("a", "I11", 1) }]);
+});
+test("622.3: with no fur in the catalog, nobody gets a point", () => {
+  assert.deepEqual(holdNight([["a", "living", 1]], { catalog: [flower, gold] }), []);
 });

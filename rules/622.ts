@@ -3,6 +3,7 @@
 // Turning one in (the useItem hook, capability item-use): a living player who holds a fur can use it up once their oldest fur was acquired on an earlier day than today. The site takes that oldest unit and gives the
 // Gold Coins in the same batch: 1 to 5, the rule's own draw from ctx.rng. A fur is dated by the day it came to its holder (ctx.players[i].acquired, oldest first): the day a move gave it (621.2), or the day a give or a pass
 // brought it, so a fur given on to someone counts from the day they got it.
+// Holding (622.3, the night hook, the `points` effect): each night a living player holding at least one fur as the night begins gets 1 point.
 // Disappearing (the night hook, the `take` effect): a fur is still usable all through the 5th day after it was acquired, and at the end of that day, if it was not turned in, it is taken with no gold, oldest first.
 import { defineRule, effects, entryMadeBy, refuse } from "promptocracy/engine";
 
@@ -11,6 +12,9 @@ export const GOLD = { min: 1, max: 5 } as const;
 
 /** The day after it is given a fur can be turned in, and the day it disappears by, counted from the day it was given. @rule 622.1 */
 export const DAYS = { from: 1, by: 5 } as const;
+
+/** The points a living player who holds a fur gets each night. @rule 622.3 */
+export const HOLD_POINTS = 1;
 
 /** The catalog entry of the Gold Coins a fur turns into (I3, named in 622.1), when the catalog has it as an item. @rule 622.1 */
 const goldOf = (ctx: any) => (ctx.catalog ?? []).find((e: any) => e.id === "I3" && e.kind === "item");
@@ -44,13 +48,17 @@ export default defineRule({
     const n = GOLD.min + Math.floor(ctx.rng() * (GOLD.max - GOLD.min + 1));
     return [effects.grant(actor.ref, gold.id, Math.min(GOLD.max, Math.max(GOLD.min, n)))];
   },
-  /** At night, every fur whose 5th day after it was acquired has now ended, and which was not turned in, disappears with no gold, oldest first. @rule 622.1 */
+  /** At night, each living player who holds a fur as the night begins gets 1 point (622.3); then every fur whose 5th day after it was acquired has now ended, and which was not turned in, disappears with no gold, oldest first (622.1). @rule 622 */
   night(ctx: any) {
     const fur = furOf(ctx);
-    if (!fur || typeof ctx.day !== "number") return [];
-    return (ctx.players ?? []).flatMap((p: any) => {
+    if (!fur) return [];
+    const pts = (ctx.players ?? [])
+      .filter((p: any) => p.state === "living" && (p.items?.[fur.id] ?? 0) >= 1)
+      .map((p: any) => effects.points(p.ref, HOLD_POINTS, "holding Charlie's Snowy Fur"));
+    if (typeof ctx.day !== "number") return pts;
+    return [...pts, ...(ctx.players ?? []).flatMap((p: any) => {
       const gone = daysOf(p, fur.id).filter((d) => ctx.day - d >= DAYS.by).length;
       return gone > 0 ? [effects.take(p.ref, fur.id, Math.min(gone, 20))] : [];
-    });
+    })];
   },
 });
