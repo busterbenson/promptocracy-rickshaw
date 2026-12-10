@@ -306,6 +306,8 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **511.3** A living player moves onto that tile by their own move; they then hold one Flower (W4), and the Flower lying there leaves the board. [interpreted: P33]
 
+**511.4** A living player who picks up a Flower from a tile (511.3) also gets 1 point.
+
 ### 512 Pinecones [m]
 **512.1** Each player has an inventory and starts with 3 Pinecones.
 

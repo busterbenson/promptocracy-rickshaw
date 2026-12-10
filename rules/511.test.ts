@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { effects } from "promptocracy/engine";
-import { makeCtx } from "promptocracy/engine/testing";
+import { makeCtx, validateEffect } from "promptocracy/engine/testing";
 import rule from "./511.ts";
 
 const lying = { id: "S3", kind: "structure", name: "Flower", madeBy: "P33", attrs: { size: "1x1" } };
@@ -42,7 +42,26 @@ test("511.2: a tile with a piece, a creature or a structure on it does not quali
 test("511.1, 511.3: the first living player to move onto the Flower gets one Flower (W4), and it leaves the board", () => {
   const structures = [{ id: 7, entry: "S3", x: 1, y: 1, z: 0, w: 1, h: 1 }];
   const ctx = ctxOf({ players: [player("a", 0, 0)], structures });
-  assert.deepEqual(rule.afterAction!(ctx, { ref: "a" } as any, move({ x: 1, y: 1, z: 0 })), [effects.grant("a", "I1"), effects.remove({ structure: 7 })]);
+  const out = rule.afterAction!(ctx, { ref: "a" } as any, move({ x: 1, y: 1, z: 0 })) as any[];
+  assert.deepEqual(out.slice(0, 2), [effects.grant("a", "I1"), effects.remove({ structure: 7 })]);
+});
+
+test("511.4: a living player who picks up a Flower from a tile also gets 1 point", () => {
+  const structures = [{ id: 7, entry: "S3", x: 1, y: 1, z: 0, w: 1, h: 1 }];
+  const ctx = ctxOf({ players: [player("a", 0, 0)], structures });
+  const out = rule.afterAction!(ctx, { ref: "a" } as any, move({ x: 1, y: 1, z: 0 })) as any[];
+  assert.equal(out.length, 3);
+  assert.deepEqual(out[2], { type: "points", player: "a", delta: 1, reason: "picking up a Flower" });
+  for (const e of out) assert.equal(validateEffect(e), null);
+});
+
+test("511.4: no point without a pickup (a move elsewhere, a Ghost on the Flower)", () => {
+  const structures = [{ id: 7, entry: "S3", x: 1, y: 1, z: 0, w: 1, h: 1 }];
+  const ctx = ctxOf({ players: [player("a", 0, 0), player("g", 0, 1, "ghost")], structures });
+  for (const [ref, to] of [["a", { x: 1, y: 0, z: 0 }], ["g", { x: 1, y: 1, z: 0 }]] as const) {
+    const out = rule.afterAction!(ctx, { ref } as any, move(to)) as any[];
+    assert.ok(!out.some((e) => e.type === "points"));
+  }
 });
 
 test("511.3: a move elsewhere, a Ghost's move, another structure, or another action gives nothing", () => {
