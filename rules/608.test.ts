@@ -60,6 +60,35 @@ test("608: a 4x4 House is a refuge on all 16 of its tiles (x 4..7, y -3..0), inc
     assert.equal(ask({ catalog: catalog4, players: [{ ref: "a", x, y, z: 0 }], structures: [at4] }, blob, "a"), null, `${x},${y}`);
   }
 });
+// 608.2 (P87): next to Charlie (C14, made by W3), no hostile bite.
+const charlieEntry = { id: "C14", kind: "creature", name: "Charlie", madeBy: "W3", attrs: { hearts: 3, temper: "neutral" } };
+const catalogC = [...catalog, charlieEntry];
+const charlie = (x: number, y: number, z = 0) => ({ id: 7, entry: "C14", x, y, z, hearts: 3, resting: false, items: {} });
+test("608.2: a living player next to Charlie, diagonals included, can't be bitten by a hostile creature; the refusal names 608.2", () => {
+  for (const [x, y] of [[9, 10], [11, 11], [10, 9], [9, 9]]) {
+    const r = ask({ catalog: catalogC, structures: [], creatures: [charlie(10, 10)], players: [{ ref: "a", x, y, z: 0 }] }, blob, "a") as any;
+    assert.match(r?.error ?? "", /608\.2/, `${x},${y}`);
+  }
+});
+test("608.2: two steps from Charlie, or on another level, they can be bitten", () => {
+  assert.equal(ask({ catalog: catalogC, structures: [], creatures: [charlie(10, 10)], players: [{ ref: "a", x: 12, y: 10, z: 0 }] }, blob, "a"), null);
+  assert.equal(ask({ catalog: catalogC, structures: [], creatures: [charlie(10, 10, 1)], players: [{ ref: "a", x: 9, y: 10, z: 0 }] }, blob, "a"), null);
+});
+test("608.2: only hostile bites and only living players; a neutral creature or a dead player gets no answer", () => {
+  const o = { catalog: catalogC, structures: [], creatures: [charlie(10, 10)], players: [{ ref: "a", x: 9, y: 10, z: 0 }, { ref: "d", x: 11, y: 10, z: 0, state: "dead" }] };
+  assert.equal(ask(o, { ...blob, entry: "C2" }, "a"), null);
+  assert.equal(ask(o, blob, "d"), null);
+});
+test("608.2 (703.4): with Charlie not in the catalog, or not on the board, it protects nobody", () => {
+  assert.equal(ask({ structures: [], creatures: [charlie(10, 10)], players: [{ ref: "a", x: 9, y: 10, z: 0 }] }, blob, "a"), null);
+  assert.equal(ask({ catalog: catalogC, structures: [], creatures: [], players: [{ ref: "a", x: 9, y: 10, z: 0 }] }, blob, "a"), null);
+});
+test("608.2: ctx.mayBite runs it", () => {
+  const ctx = makeCtx({ day: 16, catalog: catalogC, modules: [rule], creatures: [charlie(10, 10)], players: [{ ref: "a", x: 9, y: 10 }, { ref: "out", x: 4, y: 4 }] });
+  assert.equal(ctx.mayBite(blob, "a"), false);
+  assert.equal(ctx.mayBite(blob, "out"), true);
+});
+
 test("608: the creature standing in the House is not the one protected: a hostile creature on a House tile still can't bite a player on another House tile, and one outside can't either", () => {
   for (const c of [{ ...blob, x: 6, y: -1 }, { ...blob, x: 3, y: -1 }]) {
     const r = ask({ catalog: catalog4, players: [{ ref: "a", x: 4, y: -1, z: 0 }], structures: [at4] }, c, "a") as any;
