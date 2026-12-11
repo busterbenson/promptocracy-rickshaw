@@ -89,6 +89,28 @@ test("608.2: ctx.mayBite runs it", () => {
   assert.equal(ctx.mayBite(blob, "out"), true);
 });
 
+// 608.2 (P91): on a Water tile (T3), no hostile bite.
+const water = { id: "T3", kind: "tile", name: "Water", madeBy: "W17", attrs: {} };
+const catalogW = [...catalog, water];
+test("608.2 (P91): a living player standing on a Water tile can't be bitten by a hostile creature; the refusal names 608.2", () => {
+  const r = ask({ catalog: catalogW, structures: [], tiles: [{ x: 9, y: 10, z: 0, entry: "T3" }], players: [{ ref: "a", x: 9, y: 10, z: 0 }] }, blob, "a") as any;
+  assert.match(r?.error ?? "", /608\.2/);
+});
+test("608.2 (P91): on a tile that is not Water, or next to Water, they can be bitten", () => {
+  assert.equal(ask({ catalog: catalogW, structures: [], tiles: [{ x: 9, y: 10, z: 0, entry: "T1" }, { x: 10, y: 10, z: 0, entry: "T3" }], players: [{ ref: "a", x: 9, y: 10, z: 0 }] }, blob, "a"), null);
+  assert.equal(ask({ catalog: catalogW, structures: [], tiles: [{ x: 9, y: 10, z: 0 }], players: [{ ref: "a", x: 9, y: 10, z: 0 }] }, blob, "a"), null);
+});
+test("608.2 (P91): on Water, a neutral creature or a dead player gets no answer", () => {
+  const o = { catalog: catalogW, structures: [], tiles: [{ x: 9, y: 10, z: 0, entry: "T3" }], players: [{ ref: "a", x: 9, y: 10, z: 0 }, { ref: "d", x: 9, y: 10, z: 0, state: "dead" }] };
+  assert.equal(ask(o, { ...blob, entry: "C2" }, "a"), null);
+  assert.equal(ask(o, blob, "d"), null);
+});
+test("608.2 (P91): ctx.mayBite runs it", () => {
+  const ctx = makeCtx({ day: 17, catalog: catalogW, modules: [rule], tiles: [{ x: 9, y: 10, z: 0, entry: "T3" }, { x: 4, y: 4, z: 0, entry: "T1" }], players: [{ ref: "a", x: 9, y: 10 }, { ref: "out", x: 4, y: 4 }] });
+  assert.equal(ctx.mayBite(blob, "a"), false);
+  assert.equal(ctx.mayBite(blob, "out"), true);
+});
+
 test("608: the creature standing in the House is not the one protected: a hostile creature on a House tile still can't bite a player on another House tile, and one outside can't either", () => {
   for (const c of [{ ...blob, x: 6, y: -1 }, { ...blob, x: 3, y: -1 }]) {
     const r = ask({ catalog: catalog4, players: [{ ref: "a", x: 4, y: -1, z: 0 }], structures: [at4] }, c, "a") as any;

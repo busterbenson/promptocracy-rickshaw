@@ -2,6 +2,7 @@
 // first (ctx.mayBite, 602.5); this rule is the answer. A structure's tiles stay open to walk on (it blocks nothing), so a player can stand in it.
 // 608.2 (P87): a living player next to Charlie (C14, the creature commission W3 made) (602.2) can't be bitten by a hostile creature either. While Charlie is
 // not in the catalog or not on the board, 608.2 protects nobody.
+// 608.2 (P91): a living player standing on a Water tile (T3) can't be bitten by a hostile creature either.
 import { attr, defineRule, entryMadeBy, refuse, structureAt } from "promptocracy/engine";
 
 /** The attribute this rule defines (703.1): whether a structure is a refuge. A structure without it is not. */
@@ -20,6 +21,7 @@ export default defineRule({
     if (player.state !== "living" || attr(ctx.catalog.find((e) => e.id === creature.entry), "temper") !== "hostile") return null;
     const s = structureAt(ctx, player.x, player.y, player.z);
     if (s && attr(ctx.catalog.find((e) => e.id === s.entry), "refuge") === true) return refuse("A living player in a refuge can't be bitten by a hostile creature (608.1).");
+    if (ctx.tiles?.get(player.x, player.y, player.z)?.entry === "T3") return refuse("A living player on a Water tile can't be bitten by a hostile creature (608.2).");
     const charlie = entryMadeBy(ctx.catalog, "W3", "creature");
     if (charlie && (ctx.creatures ?? []).some((c) => c.entry === charlie.id && nextTo(player, c))) {
       return refuse("A living player next to Charlie can't be bitten by a hostile creature (608.2).");
