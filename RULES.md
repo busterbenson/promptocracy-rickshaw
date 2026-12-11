@@ -158,7 +158,7 @@ gives way.
 **202.1** The game is played one day at a time (rule 203). Each day, every living player (603.1) and every Ghost (604.1) gets one turn. Everyone plays the
 same day at the same time; there is no order of play.
 
-**202.2** On your turn you can move your piece up to 3 times, 1 space each time in any direction, diagonals included [setting: turn.move_distance], and make proposals (103.2). You can do both, in either order. Until you end your turn (202.4) or the day ends, you can undo your moves, last one first, and move again, so long as you make no more than 3 moves standing at the end.
+**202.2** On your turn you can move your piece up to 10 times, 1 space each time in any direction, diagonals included [setting: turn.move_distance], and make proposals (103.2). You can do both, in either order. Until you end your turn (202.4) or the day ends, you can undo your moves, last one first, and move again, so long as you make no more than 10 moves standing at the end.
 
 **202.3** Every part of a turn is optional, and skipping one has no penalty.
 
