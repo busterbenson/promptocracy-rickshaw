@@ -14,7 +14,7 @@
   "gremlin.messages_per_day": 100,
   "workshop.price_ceiling": 25,
   "gremlin.thread_replies_per_day": 20,
-  "eras.points_to_win": 500,
+  "eras.points_to_win": 300,
   "hearts.start": 3,
   "creatures.appear_steps": 4,
   "creatures.bite": 1,

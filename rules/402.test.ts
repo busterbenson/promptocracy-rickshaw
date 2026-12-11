@@ -3,41 +3,41 @@ import assert from "node:assert/strict";
 import { makeCtx } from "promptocracy/engine/testing";
 import rule from "./402.ts";
 
-// The game's setting, eras.points_to_win, is 500 (402.2, P70).
-const WIN = { "eras.points_to_win": 500 };
+// The game's setting, eras.points_to_win, is 300 (402.2, P90).
+const WIN = { "eras.points_to_win": 300 };
 const end = (before: any, given: any[], settings: any = WIN) => rule.dayEnd!(makeCtx({ settings }), { before, given } as any);
 
-test("402.2: reaching 500 points wins the Era", () => {
-  assert.deepEqual(end({ a: 490 }, [{ player: "a", delta: 10 }]), [{ type: "champion", player: "a", reason: "reached 500 points" }]);
+test("402.2: reaching 300 points wins the Era", () => {
+  assert.deepEqual(end({ a: 290 }, [{ player: "a", delta: 10 }]), [{ type: "champion", player: "a", reason: "reached 300 points" }]);
 });
-test("402.2: 499 points does not win it", () => {
-  assert.deepEqual(end({ a: 489 }, [{ player: "a", delta: 10 }]), []);
+test("402.2: 299 points does not win it", () => {
+  assert.deepEqual(end({ a: 289 }, [{ player: "a", delta: 10 }]), []);
 });
-test("402.2: 50 points no longer wins the Era (P70)", () => {
-  assert.deepEqual(end({ a: 40 }, [{ player: "a", delta: 10 }]), []);
-  assert.deepEqual(end({ a: 90 }, [{ player: "a", delta: 10 }]), []);
+test("402.2: 300 points now wins where 500 was needed before (P90)", () => {
+  assert.equal(end({ a: 295 }, [{ player: "a", delta: 10 }])[0].player, "a");
+  assert.deepEqual(end({ a: 280 }, [{ player: "a", delta: 10 }]), []);
 });
-test("402.2: points from earlier nights count toward the 500", () => {
-  assert.equal(end({ a: 495 }, [{ player: "a", delta: 10 }])[0].player, "a");
+test("402.2: points from earlier nights count toward the 300", () => {
+  assert.equal(end({ a: 295 }, [{ player: "a", delta: 10 }])[0].player, "a");
 });
-test("402.2: two players pass 500 the same night: the first one given points wins", () => {
-  const out = end({ a: 495, b: 495 }, [{ player: "b", delta: 10 }, { player: "a", delta: 10 }]);
+test("402.2: two players pass 300 the same night: the first one given points wins", () => {
+  const out = end({ a: 295, b: 295 }, [{ player: "b", delta: 10 }, { player: "a", delta: 10 }]);
   assert.equal(out.length, 1);
   assert.equal(out[0].player, "b");
 });
-test("402.2: the first to cross 500 wins, even when another player ends the night with more points", () => {
-  const out = end({ a: 499, b: 200 }, [{ player: "a", delta: 2 }, { player: "b", delta: 600 }]);
+test("402.2: the first to cross 300 wins, even when another player ends the night with more points", () => {
+  const out = end({ a: 299, b: 100 }, [{ player: "a", delta: 2 }, { player: "b", delta: 600 }]);
   assert.deepEqual(out.map((e: any) => e.player), ["a"]);
 });
-test("402.2: the points a player is given after someone has crossed 500 do not change who won", () => {
-  const out = end({ a: 499, b: 499 }, [{ player: "a", delta: 1 }, { player: "b", delta: 10 }, { player: "a", delta: 10 }]);
+test("402.2: the points a player is given after someone has crossed 300 do not change who won", () => {
+  const out = end({ a: 299, b: 299 }, [{ player: "a", delta: 1 }, { player: "b", delta: 10 }, { player: "a", delta: 10 }]);
   assert.deepEqual(out.map((e: any) => e.player), ["a"]);
 });
-test("402.2: points are counted in the order they are given: crossing 500 first wins even if a payment follows", () => {
-  assert.deepEqual(end({ a: 495 }, [{ player: "a", delta: 10 }, { player: "a", delta: -20 }]).map((e: any) => e.player), ["a"]);
+test("402.2: points are counted in the order they are given: crossing 300 first wins even if a payment follows", () => {
+  assert.deepEqual(end({ a: 295 }, [{ player: "a", delta: 10 }, { player: "a", delta: -20 }]).map((e: any) => e.player), ["a"]);
 });
-test("402.2: a payment given before the points keeps a player under 500", () => {
-  assert.deepEqual(end({ a: 495 }, [{ player: "a", delta: -20 }, { player: "a", delta: 10 }]), []);
+test("402.2: a payment given before the points keeps a player under 300", () => {
+  assert.deepEqual(end({ a: 295 }, [{ player: "a", delta: -20 }, { player: "a", delta: 10 }]), []);
 });
 test("402.3, 402.4: the Champion may name the Era and make their one change (the site counts and limits them)", () => {
   assert.equal(rule.championChange!(makeCtx(), { ref: "a" } as any, "name"), null);
