@@ -30,6 +30,11 @@ test("601.4: a living player who moves onto the Flower lying on the board gets 1
   assert.equal(validateEffect(move(1, 0)[0]), null);
   assert.deepEqual(move(1, 0, { me: { hearts: 3 } }), [effects.heal("a", 1)]);   // at the max: the engine writes nothing, the rule need not know
 });
+test("601.1 (P95): with 5 hearts to start, a player at 3 or 4 hearts is below the most and still gets the Flower's heart", () => {
+  assert.deepEqual(move(1, 0, { me: { hearts: 4 } }), [effects.heal("a", 1)]);
+  assert.equal(validateEffect(move(1, 0, { me: { hearts: 4 } })[0]), null);
+  assert.deepEqual(move(1, 0, { me: { hearts: 5 } }), [effects.heal("a", 1)]);   // at the new max of 5: the engine caps it and writes nothing
+});
 test("601.4 with 516.4 (Codex P2 on #42): picking a Flower from the Golden Flower heals too, once a day like the pick itself", () => {
   assert.deepEqual(move(5, 5), [effects.heal("a", 1)]);
   assert.deepEqual(move(5, 5, { pickups: [{ player: "a", entry: "I1" }] }), []);   // already picked a Flower today: 516.4 gives none, so no heal

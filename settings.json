@@ -15,7 +15,7 @@
   "workshop.price_ceiling": 25,
   "gremlin.thread_replies_per_day": 20,
   "eras.points_to_win": 300,
-  "hearts.start": 3,
+  "hearts.start": 5,
   "creatures.appear_steps": 4,
   "creatures.bite": 1,
   "death.ghost_days": 3

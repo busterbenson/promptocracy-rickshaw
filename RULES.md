@@ -457,7 +457,7 @@ that a move onto it would chart (rule 504.1) is already charted.
 ## 600. Hearts and creatures
 
 ### 601 Hearts [m]
-**601.1** You start with 3 hearts. [setting: hearts.start] You can't have more hearts than you started with.
+**601.1** You start with 5 hearts. [setting: hearts.start] You can't have more hearts than you started with.
 
 **601.2** A creature has the hearts its catalog entry gives it. A creature with no hearts in the catalog can't lose any.
 

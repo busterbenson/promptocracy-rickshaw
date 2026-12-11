@@ -246,7 +246,7 @@ test("block 600 and rule 404: hearts, hostile creatures, death, Ghosts and the t
   assert.deepEqual(book.rules.filter((r) => Math.floor(r.number / 100) === 6).map((r) => r.number), [601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615, 616, 617, 618, 620, 621, 622]);
   assert.ok(book.rules.some((r) => r.number === 404));
   for (const c of ["601.1", "601.2", "601.3", "601.4", "602.1", "602.2", "602.3", "602.4", "602.5", "602.6", "603.1", "603.2", "603.3", "603.4", "604.1", "604.2", "202.5", "404.1", "404.2", "404.3", "404.4"]) assert.ok(flat.includes(`**${c}**`), c);
-  for (const [k, v] of [["hearts.start", 3], ["creatures.appear_steps", 4], ["creatures.bite", 1], ["death.ghost_days", 3]] as const) {
+  for (const [k, v] of [["hearts.start", 5], ["creatures.appear_steps", 4], ["creatures.bite", 1], ["death.ghost_days", 3]] as const) {
     assert.equal(settings[k], v);
     assert.ok(flat.includes(`[setting: ${k}]`), k);
   }
