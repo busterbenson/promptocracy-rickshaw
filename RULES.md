@@ -221,6 +221,8 @@ midnight in the old zone.
 
 **401.2** Once a day, a living player next to Charlie (C14) gets 5 points. Next to means 1 step away (602.2).
 
+**401.3** Each night, every living player gets 3 points for staying alive.
+
 ### 402 Eras [m]
 **402.1** The game is played in Eras. The first Era starts on day 1.
 
