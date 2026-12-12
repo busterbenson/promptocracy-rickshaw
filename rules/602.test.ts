@@ -69,10 +69,24 @@ test("602: neutral creatures never move or bite", () => {
 test("602: a new creature can't bite on its first night at the default setting", () => {
   for (const seed of ["a", "b", "c", "d", "e"]) assert.equal(night({ players: [at("a", 0, 0)], seed }).filter((x) => x.type === "bite").length, 0);
 });
-test("602: two creatures next to a one-heart player: the second bites nobody and doesn't rest", () => {
+test("602, 602.7: two creatures next to a two-heart player: the first bites them down to 1 heart, the second bites nobody and doesn't rest", () => {
   const cs = [{ id: 1, entry: "C1", x: 1, y: 1, z: 0, hearts: 3, resting: false }, { id: 2, entry: "C1", x: 1, y: 2, z: 0, hearts: 3, resting: false }];
-  const e = old(night({ players: [at("a", 0, 1)].map((p) => ({ ...p, hearts: 1 })), creatures: cs }));
+  const e = old(night({ players: [at("a", 0, 1)].map((p) => ({ ...p, hearts: 2 })), creatures: cs, settings: { "creatures.bite": 1 } }));
   assert.deepEqual(e.map((x) => x.type + (x.creature ?? "")), ["bite", "rest1"]);
+  for (const x of e) assert.equal(validateEffect(x), null);
+});
+test("602.7: a living player with only 1 heart left is not bitten, and the creature next to them does not rest", () => {
+  const c = { id: 1, entry: "C1", x: 1, y: 1, z: 0, hearts: 3, resting: false };
+  assert.deepEqual(old(night({ players: [{ ...at("a", 1, 2), hearts: 1 }], creatures: [c] })), []);
+  const e = old(night({ players: [{ ...at("a", 1, 2), hearts: 1 }, { ...at("b", 2, 1), hearts: 2 }], creatures: [c], settings: { "creatures.bite": 1 } }));
+  assert.deepEqual(e.map((x) => x.type), ["bite", "rest"]);
+  assert.deepEqual(e.filter((x) => x.type === "bite").map((x) => [x.target.player, x.hearts]), [["b", 1]]);
+  for (const x of e) assert.equal(validateEffect(x), null);
+});
+test("602.7: a player with 2 hearts is still bitten", () => {
+  const c = { id: 1, entry: "C1", x: 1, y: 1, z: 0, hearts: 3, resting: false };
+  const e = old(night({ players: [{ ...at("a", 1, 2), hearts: 2 }], creatures: [c], settings: { "creatures.bite": 1 } }));
+  assert.deepEqual(e.filter((x) => x.type === "bite").map((x) => [x.target.player, x.hearts]), [["a", 1]]);
 });
 test("602.5: a player a rule protects from its bite is not bitten, and a creature that bit nobody does not rest", () => {
   const catalogS = [...catalog, { id: "S1", kind: "structure", name: "House", attrs: { size: { w: 2, h: 2 }, refuge: true } }];
@@ -150,7 +164,7 @@ test("602.5 exception: on a full-moon night with no biting creature the living a
   for (const now of [NOT_FULL, "2024-04-23T08:00:00Z"]) assert.deepEqual(old(nightOn(now, { creatures: [biter] })).map((x) => x.type), ["bite", "rest"]);
 });
 test("602.5 exception: a player a bite killed is not living when the heal comes (the engine's board skips it); a player who is not bitten is healed", () => {
-  const e = old(nightOn(FULL, { creatures: [biter], players: [{ ...players[0], hearts: 1 }, players[1]], settings: { "game.timezone": LA, "creatures.bite": 1 } }));
+  const e = old(nightOn(FULL, { creatures: [biter], players: [{ ...players[0], hearts: 2 }, players[1]], settings: { "game.timezone": LA, "creatures.bite": 2 } }));
   assert.deepEqual(e.map((x) => `${x.type}:${x.target?.player ?? x.player ?? ""}`), ["bite:a", "rest:", "heal:a", "heal:b"]);
 });
 test("601.5 and 602.5: rule 601 no longer heals on its own turn, and 602's moon is rule 601's moon on 400 days", () => {

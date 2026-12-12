@@ -21,7 +21,7 @@ export default defineRule({
   placement(ctx, entry) {
     return entry.kind === "creature" && attr(entry, "temper") === "hostile" ? null : undefined;
   },
-  /** @rule 602.3, 602.4, 602.5, 601.5, 526.3 */
+  /** @rule 602.3, 602.4, 602.5, 602.7, 601.5, 526.3 */
   night(ctx) {
     const out: any[] = [];
     /** @rule 602.1 */
@@ -63,7 +63,8 @@ export default defineRule({
     // just killed is not bitten again, and a creature that bit nobody does not rest.
     const left = new Map(living.map((p) => [p.ref, p.hearts]));
     for (const c of mobile()) {
-      const next = living.filter((p) => (left.get(p.ref) ?? 0) > 0 && p.z === c.z && dist(p, c) <= 1 && ctx.mayBite(c, p));   // a player some rule protects from its bite is not bitten (602.5)
+      // 602.7 (P97): a living player with only 1 heart left (counted as the bites go) is not bitten: more than 1 heart is needed
+      const next = living.filter((p) => (left.get(p.ref) ?? 0) > 1 && p.z === c.z && dist(p, c) <= 1 && ctx.mayBite(c, p));   // a player some rule protects from its bite is not bitten (602.5)
       if (!next.length) continue;
       for (const p of next) {
         out.push(effects.bite({ player: p.ref }, ctx.settings["creatures.bite"]));

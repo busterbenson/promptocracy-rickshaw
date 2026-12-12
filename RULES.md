@@ -482,6 +482,8 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **602.6** At night the rules that move or bite act one at a time, lowest rule number first, and each starts from the board the one before it left: where creatures stand, who was bitten, who died. So a creature can step onto a tile another has just left, and two creatures never end the night on one tile (504.2).
 
+**602.7** A living player with only 1 heart left cannot be bitten by hostile creatures (602.5): the monsters take pity on them.
+
 ### 603 Death [m]
 **603.1** A player who dies is dead. They stay on the player list with their points, and their piece stays where they died. Every player who isn't dead is living.
 
