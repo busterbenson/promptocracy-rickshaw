@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { makeCtx } from "promptocracy/engine/testing";
+import { makeCtx, validateEffect } from "promptocracy/engine/testing";
 import rule, { attributes } from "./608.ts";
 
 const catalog = [
@@ -109,6 +109,27 @@ test("608.2 (P91): ctx.mayBite runs it", () => {
   const ctx = makeCtx({ day: 17, catalog: catalogW, modules: [rule], tiles: [{ x: 9, y: 10, z: 0, entry: "T3" }, { x: 4, y: 4, z: 0, entry: "T1" }], players: [{ ref: "a", x: 9, y: 10 }, { ref: "out", x: 4, y: 4 }] });
   assert.equal(ctx.mayBite(blob, "a"), false);
   assert.equal(ctx.mayBite(blob, "out"), true);
+});
+
+// 608.3 (P101): each night, a living player on a Water tile (T3) gets 2 points.
+const wet = (o: any) => rule.night!(makeCtx({ day: 19, catalog: catalogW, structures: [], creatures: [], ...o }), { applied: [] } as any) as any[];
+const waterPts = (player: string) => ({ type: "points", player, delta: 2, reason: "standing on a Water tile (608.3)" });
+test("608.3 (P101): each night a living player standing on a Water tile gets 2 points, a valid effect", () => {
+  const out = wet({ tiles: [{ x: 9, y: 10, z: 0, entry: "T3" }], players: [{ ref: "a", x: 9, y: 10, z: 0 }] });
+  assert.deepEqual(out, [waterPts("a")]);
+  assert.equal(validateEffect(out[0]), null);
+});
+test("608.3 (P101): every living player on Water gets 2 points; a player on another tile, next to Water or on a tile with no entry gets none", () => {
+  const tiles = [{ x: 0, y: 0, z: 0, entry: "T3" }, { x: 5, y: 5, z: 0, entry: "T3" }, { x: 1, y: 0, z: 0, entry: "T1" }, { x: 2, y: 2, z: 0 }];
+  const players = [{ ref: "a", x: 0, y: 0, z: 0 }, { ref: "b", x: 5, y: 5, z: 0 }, { ref: "c", x: 1, y: 0, z: 0 }, { ref: "e", x: 2, y: 2, z: 0 }];
+  assert.deepEqual(wet({ tiles, players }), [waterPts("a"), waterPts("b")]);
+});
+test("608.3 (P101): dead players and Ghosts on Water get nothing", () => {
+  const tiles = [{ x: 0, y: 0, z: 0, entry: "T3" }];
+  assert.deepEqual(wet({ tiles, players: [{ ref: "d", x: 0, y: 0, z: 0, state: "dead" }, { ref: "g", x: 0, y: 0, z: 0, state: "ghost" }] }), []);
+});
+test("608.3 (P101): with no Water on the board, nobody gets points", () => {
+  assert.deepEqual(wet({ tiles: [{ x: 0, y: 0, z: 0, entry: "T1" }], players: [{ ref: "a", x: 0, y: 0, z: 0 }] }), []);
 });
 
 test("608: the creature standing in the House is not the one protected: a hostile creature on a House tile still can't bite a player on another House tile, and one outside can't either", () => {
