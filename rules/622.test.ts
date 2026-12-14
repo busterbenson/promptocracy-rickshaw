@@ -108,11 +108,11 @@ const holdNight = (players: Array<[string, string, number]>, o: any = {}) => {
   });
   return rule.night!(ctx, { applied: [] }) as any[];
 };
-/** The point 622.3 gives a holder, as a literal effect. @rule 622.3 */
-const point = (player: string) => ({ type: "points", player, delta: 1, reason: "holding Charlie's Snowy Fur" });
+/** The 3 points 622.3 gives a holder, as a literal effect. @rule 622.3 */
+const point = (player: string) => ({ type: "points", player, delta: 3, reason: "holding Charlie's Snowy Fur" });
 
-test("622.3: each night a living player who holds at least one fur gets 1 point, however many they hold", () => {
-  assert.equal(HOLD_POINTS, 1);
+test("622.3: each night a living player who holds at least one fur gets 3 points, however many they hold", () => {
+  assert.equal(HOLD_POINTS, 3);
   assert.deepEqual(holdNight([["a", "living", 1], ["b", "living", 3]]), [point("a"), point("b")]);
   for (const e of holdNight([["a", "living", 1]])) assert.equal(validateEffect(e), null);
 });
