@@ -3,6 +3,7 @@
 // on that win: it resets everyone's points, keeps the final scores and crowns the winner Champion (402.3). The Champion's
 // own change (402.4) and the naming (402.3) are allowed here: the site lets the Champion use them only while some rule carries
 // them, so repealing this module's handler repeals both, whichever number the rule has by then. The count itself is the site's.
+// Each night, the Champion (ctx.era.champion), if living, gets 10 points (402.5, P102).
 import { defineRule, effects } from "promptocracy/engine";
 
 export default defineRule({
@@ -20,5 +21,16 @@ export default defineRule({
   /** @rule 402.3, 402.4 */
   championChange() {
     return null; // the Champion may name the Era (402.3) and make the one change (402.4); the site counts and limits them
+  },
+  /** @rule 402.5 */
+  night(ctx: any) {
+    const champion = ctx.era?.champion ?? null;
+    if (!champion) return [];
+    const p = ctx.players.find(
+      /** @rule 402.5 */
+      (x: any) => x.ref === champion,
+    );
+    if (!p || p.state !== "living") return [];
+    return [effects.points(p.ref, 10, "the Champion")];
   },
 });
