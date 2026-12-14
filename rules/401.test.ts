@@ -26,29 +26,30 @@ const at = (x: number, y: number, entry = "C14", id = 1, z = 0) => ({ id, entry,
 const night = (o: any) => rule.night!(makeCtx({ day: 7, catalog: [blob, charlie], ...o }), { applied: [] } as any) as any[];
 const charlieOnly = (o: any) => night(o).filter((e) => e.reason === "next to Charlie");
 
-test("401.2: a living player next to Charlie gets 10 points, diagonals included", () => {
+test("401.2 (P104): a living player next to Charlie gets 15 points, diagonals included", () => {
   const out = charlieOnly({ players: [player("a", 1, 0), player("b", 1, 1), player("c", 3, 0)], creatures: [at(0, 0)] });
   assert.deepEqual(out, [
-    { type: "points", player: "a", delta: 10, reason: "next to Charlie" },
-    { type: "points", player: "b", delta: 10, reason: "next to Charlie" },
+    { type: "points", player: "a", delta: 15, reason: "next to Charlie" },
+    { type: "points", player: "b", delta: 15, reason: "next to Charlie" },
   ]);
   for (const e of out) assert.equal(validateEffect(e), null);
 });
 
-test("401.2 (P98): no longer 5 points next to Charlie", () => {
+test("401.2 (P104): no longer 5 or 10 points next to Charlie", () => {
   const out = charlieOnly({ players: [player("a", 0, 1)], creatures: [at(0, 0)] });
   assert.equal(out.length, 1);
   assert.notEqual(out[0].delta, 5);
-  assert.equal(out[0].delta, 10);
+  assert.notEqual(out[0].delta, 10);
+  assert.equal(out[0].delta, 15);
 });
 
 test("401.2: dead players and Ghosts get nothing; another level or 2 steps away is not next to", () => {
   assert.deepEqual(charlieOnly({ players: [player("d", 1, 0, "dead"), player("g", 0, 1, "ghost"), player("u", 1, 1, "living", 1), player("f", 2, 2)], creatures: [at(0, 0)] }), []);
 });
 
-test("401.2: once a day: 10 points even when next to two Charlies", () => {
+test("401.2: once a day: 15 points even when next to two Charlies", () => {
   const out = charlieOnly({ players: [player("a", 1, 0)], creatures: [at(0, 0, "C14", 1), at(2, 0, "C14", 2)] });
-  assert.deepEqual(out, [{ type: "points", player: "a", delta: 10, reason: "next to Charlie" }]);
+  assert.deepEqual(out, [{ type: "points", player: "a", delta: 15, reason: "next to Charlie" }]);
 });
 
 test("401.2: other creatures give nothing, and nothing without Charlie in the catalog or on the board", () => {
@@ -73,10 +74,10 @@ test("401.3 (P103): no longer 3 points for staying alive", () => {
   assert.equal(out[0].delta, 6);
 });
 
-test("401.3: comes on top of 401.2's 10 points next to Charlie", () => {
+test("401.3: comes on top of 401.2's 15 points next to Charlie", () => {
   const out = night({ players: [player("a", 1, 0)], creatures: [at(0, 0)] });
   assert.deepEqual(out, [
-    { type: "points", player: "a", delta: 10, reason: "next to Charlie" },
+    { type: "points", player: "a", delta: 15, reason: "next to Charlie" },
     { type: "points", player: "a", delta: 6, reason: "staying alive" },
   ]);
   for (const e of out) assert.equal(validateEffect(e), null);
