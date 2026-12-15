@@ -1,4 +1,4 @@
-// Rule 401, Points: a player whose proposal passes and is applied gets 30 points when it is applied (401.1).
+// Rule 401, Points: a player whose proposal passes and is applied gets 40 points when it is applied (401.1, P106).
 // Once a day, each living player next to Charlie (C14, made by commission W3) gets 15 points (401.2, P104): the night does it once.
 // Each night, every living player gets 6 points for staying alive (401.3).
 import { defineRule, effects, entryMadeBy } from "promptocracy/engine";
@@ -46,7 +46,7 @@ export default defineRule({
   rule: 401,
   /** @rule 401.1 */
   onEnacted(_ctx, proposal: any) {
-    return [effects.points(proposal.player, 30,`P${proposal.number} was applied`)];
+    return [effects.points(proposal.player, 40, `P${proposal.number} was applied`)];
   },
   /** @rule 401.2 */
   night(ctx) {

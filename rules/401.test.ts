@@ -3,19 +3,20 @@ import assert from "node:assert/strict";
 import { makeCtx, validateEffect } from "promptocracy/engine/testing";
 import rule from "./401.ts";
 
-test("401.1 (P99): the proposer of an applied proposal gets 30 points", () => {
+test("401.1 (P106): the proposer of an applied proposal gets 40 points", () => {
   const out = rule.onEnacted!(makeCtx(), { number: 8, player: "p1" } as any) as any[];
-  assert.deepEqual(out, [{ type: "points", player: "p1", delta: 30, reason: "P8 was applied" }]);
+  assert.deepEqual(out, [{ type: "points", player: "p1", delta: 40,reason: "P8 was applied" }]);
   for (const e of out) assert.equal(validateEffect(e), null);
 });
 
-test("401.1 (P99): no longer 10, 15 or 20 points", () => {
+test("401.1 (P106): no longer 10, 15, 20 or 30 points", () => {
   const out = rule.onEnacted!(makeCtx(), { number: 92, player: "p2" } as any) as any[];
   assert.equal(out.length, 1);
   assert.notEqual(out[0].delta, 10);
   assert.notEqual(out[0].delta, 15);
   assert.notEqual(out[0].delta, 20);
-  assert.equal(out[0].delta, 30);
+  assert.notEqual(out[0].delta, 30);
+  assert.equal(out[0].delta, 40);
   assert.equal(out[0].player, "p2");
 });
 
