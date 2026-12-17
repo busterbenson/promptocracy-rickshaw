@@ -232,7 +232,7 @@ midnight in the old zone.
 
 **402.4** Once in each Era, the Champion can make one change of their own. It can change any rule a proposal can change, one with a unanimous mark included. It goes on the ballot like any proposal (104.3), except as 103.2 and 104.3 say. It takes effect unless every other player who may vote (104.2) votes against it. Not voting doesn't count as against. If there is no such player, it takes effect. A change that is withdrawn or not applied (107.7) doesn't count.
 
-**402.5** Each night, the Champion, if living, gets 10 points.
+**402.5** Each night, the Champion, if living, gets 20 points.
 
 ### 403 Paradox [m]
 **403.1** If the rules are changed so that further play is impossible,
