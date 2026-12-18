@@ -1,6 +1,6 @@
 // Rule 401, Points: a player whose proposal passes and is applied gets 85 points when it is applied (401.1, P116).
 // Once a day, each living player next to Charlie (C14, made by commission W3) gets 30 points (401.2, P117): the night does it once.
-// Each night, every living player gets 10 points for staying alive (401.3, P111).
+// Each night, every living player gets 15 points for staying alive (401.3, P118).
 import { defineRule, effects, entryMadeBy } from "promptocracy/engine";
 
 type Pos = { x: number; y: number; z: number };
@@ -30,7 +30,7 @@ const charliePoints = (ctx: any): any[] => {
     );
 };
 
-/** 10 points for every living player, each night. @rule 401.3 */
+/** 15 points for every living player, each night. @rule 401.3 */
 const alivePoints = (ctx: any): any[] =>
   ctx.players
     .filter(
@@ -39,7 +39,7 @@ const alivePoints = (ctx: any): any[] =>
     )
     .map(
       /** @rule 401.3 */
-      (p: any) => effects.points(p.ref, 10, "staying alive"),
+      (p: any) => effects.points(p.ref, 15, "staying alive"),
     );
 
 export default defineRule({
