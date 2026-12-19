@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { makeCtx, validateEffect } from "promptocracy/engine/testing";
+import { loadGame, makeCtx, validateEffect } from "promptocracy/engine/testing";
 import rule from "./402.ts";
 
 // The game's setting, eras.points_to_win, is 300 (402.2, P90).
@@ -52,15 +52,19 @@ test("402.2: the points that win are the setting eras.points_to_win", () => {
   assert.deepEqual(end({ a: 45 }, [{ player: "a", delta: 10 }], set), []);
 });
 
-// 402.5 (P102, P112): each night, the Champion, if living, gets 20 points.
+// 402.5 (P102, P112, P119): each night, the Champion, if living, gets 30 points.
 const pl = (ref: string, state = "living") => ({ ref, x: 0, y: ref.length, z: 0, state, hearts: 3, deadDay: state === "living" ? null : 1, items: {} });
 const era = (champion: string | null) => ({ era: 2, name: null, champion, startedDay: 10 });
 const night = (o: any) => rule.night!(makeCtx({ day: 20, ...o }), { applied: [] } as any) as any[];
 
-test("402.5: a living Champion gets 20 points each night", () => {
+test("402.5: a living Champion gets 30 points each night (P119)", () => {
   const out = night({ players: [pl("a"), pl("bb")], era: era("a") });
-  assert.deepEqual(out, [{ type: "points", player: "a", delta: 20, reason: "the Champion" }]);
+  assert.deepEqual(out, [{ type: "points", player: "a", delta: 30, reason: "the Champion" }]);
   for (const e of out) assert.equal(validateEffect(e), null);
+});
+test("402.5: the text says 30 points", async () => {
+  const { rulesMd } = await loadGame(import.meta.url);
+  assert.ok(rulesMd.replace(/\s+/g, " ").includes("**402.5** Each night, the Champion, if living, gets 30 points."));
 });
 test("402.5: a Champion who is dead or a Ghost gets nothing", () => {
   assert.deepEqual(night({ players: [pl("a", "dead"), pl("bb")], era: era("a") }), []);
