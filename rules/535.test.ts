@@ -16,11 +16,11 @@ const run = (o: any = {}) => {
   return rule.afterAction!(ctx, { ref: "a" } as any, { kind: o.kind ?? "move", to: o.to ?? { x: 3, y: 0, z: 0 } } as any) as any[];
 };
 
-test("535.1: a living player's move that charts a tile uncharted before it gives 15 points", () => {
+test("535.1: a living player's move that charts a tile uncharted before it gives 20 points", () => {
   const out = run();
   assert.equal(out.length, 1);
   assert.equal(validateEffect(out[0]), null);
-  assert.deepEqual(out[0], { type: "points", player: "a", delta: 15, reason: "charted new tiles" });
+  assert.deepEqual(out[0], { type: "points", player: "a", delta: 20, reason: "charted new tiles" });
 });
 
 test("535.1: a move that charts nothing new gives nothing", () => {
@@ -34,7 +34,7 @@ test("535.1: only a living player: a Ghost charting new tiles gets nothing", () 
 test("535.2: once a day: after an earlier own move today, a charting move gives nothing; another player's moves don't count", () => {
   assert.deepEqual(run({ moves: [{ player: "a", from: { x: 1, y: 0, z: 0 } }] }), []);
   const out = run({ moves: [{ player: "b", from: { x: -3, y: 0, z: 0 } }] });
-  assert.deepEqual(out, [{ type: "points", player: "a", delta: 15, reason: "charted new tiles" }]);
+  assert.deepEqual(out, [{ type: "points", player: "a", delta: 20, reason: "charted new tiles" }]);
 });
 
 test("535.2: the Flashlight's wider square counts for its holder", () => {
@@ -44,7 +44,7 @@ test("535.2: the Flashlight's wider square counts for its holder", () => {
   assert.deepEqual(run({ ...at, catalog: [flashlight], players: [{ ref: "a", x: 0, y: 0, z: 0, state: "living", items: {} }] }), [], "not holding it: nothing new");
   const out = run({ ...at, catalog: [flashlight] });
   assert.equal(validateEffect(out[0]), null);
-  assert.deepEqual(out, [{ type: "points", player: "a", delta: 15, reason: "charted new tiles" }]);
+  assert.deepEqual(out, [{ type: "points", player: "a", delta: 20, reason: "charted new tiles" }]);
 });
 
 test("535: other actions give nothing", () => {
