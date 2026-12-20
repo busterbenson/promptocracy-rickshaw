@@ -67,29 +67,30 @@ test("401.2: other creatures give nothing, and nothing without Charlie in the ca
   assert.deepEqual(charlieOnly({ players: [player("a", 1, 0)], creatures: [] }), []);
 });
 
-test("401.3 (P118): each night every living player gets 15 points; dead players and Ghosts get none", () => {
+test("401.3 (P126): each night every living player gets 20 points; dead players and Ghosts get none", () => {
   const out = night({ players: [player("a", 5, 5), player("d", 6, 6, "dead"), player("g", 7, 7, "ghost"), player("b", 9, 9)], creatures: [] });
   assert.deepEqual(out, [
-    { type: "points", player: "a", delta: 15, reason: "staying alive" },
-    { type: "points", player: "b", delta: 15, reason: "staying alive" },
+    { type: "points", player: "a", delta: 20, reason: "staying alive" },
+    { type: "points", player: "b", delta: 20, reason: "staying alive" },
   ]);
   for (const e of out) assert.equal(validateEffect(e), null);
 });
 
-test("401.3 (P118): no longer 3, 6 or 10 points for staying alive", () => {
+test("401.3 (P126): no longer 3, 6, 10 or 15 points for staying alive", () => {
   const out = night({ players: [player("a", 5, 5)], creatures: [] });
   assert.equal(out.length, 1);
   assert.notEqual(out[0].delta, 3);
   assert.notEqual(out[0].delta, 6);
   assert.notEqual(out[0].delta, 10);
-  assert.equal(out[0].delta, 15);
+  assert.notEqual(out[0].delta, 15);
+  assert.equal(out[0].delta, 20);
 });
 
 test("401.3: comes on top of 401.2's 40 points next to Charlie", () => {
   const out = night({ players: [player("a", 1, 0)], creatures: [at(0, 0)] });
   assert.deepEqual(out, [
     { type: "points", player: "a", delta: 40, reason: "next to Charlie" },
-    { type: "points", player: "a", delta: 15, reason: "staying alive" },
+    { type: "points", player: "a", delta: 20, reason: "staying alive" },
   ]);
   for (const e of out) assert.equal(validateEffect(e), null);
 });
