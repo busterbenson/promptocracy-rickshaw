@@ -219,7 +219,7 @@ midnight in the old zone.
 ### 401 Points [m]
 **401.1** A player whose proposal passes and is applied gets 100 points when it is applied (rule 107).
 
-**401.2** Once a day, a living player next to Charlie (C14) gets 30 points. Next to means 1 step away (602.2).
+**401.2** Once a day, a living player next to Charlie (C14) gets 40 points. Next to means 1 step away (602.2).
 
 **401.3** Each night, every living player gets 15 points for staying alive.
 
