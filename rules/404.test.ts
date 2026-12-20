@@ -10,6 +10,12 @@ test("404: one living after deaths is Last one standing, naming that player", ()
 test("404: none living is Everyone dead, with nobody named (the last two dying the same night)", () => {
   assert.deepEqual(rule.ending!(makeCtx({ players: [p("a", "dead"), p("b", "dead")] }), { died: ["a", "b"] }), { type: "game_over", ending: "everyone_dead", player: null, reason: "everyone died" });
 });
+test("404.5 is dormant: an Era won by the Champion who already held the title ends nothing yet", () => {
+  const ctx = makeCtx({ players: [p("a"), p("b"), p("c", "dead")], era: { era: 3, name: null, champion: "a", startedDay: 27 }, eraEnded: { era: 2, name: null, champion: "a", day: 26 } } as any);
+  assert.equal(rule.ending!(ctx, { died: ["c"] }), null);
+  assert.equal((rule as any).night, undefined);
+  assert.equal((rule as any).dayEnd, undefined);
+});
 test("404: two or more living: the game goes on", () => {
   assert.equal(rule.ending!(makeCtx({ players: [p("a"), p("b"), p("c", "dead")] }), { died: ["c"] }), null);
 });

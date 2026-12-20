@@ -248,6 +248,8 @@ precedence over every other rule about winning. (Suber's rule 213.)
 
 **404.4** Everyone dead: when a night's deaths leave no living player, the game ends and nobody wins.
 
+**404.5** Title defended: when a player wins an Era (rule 402.3) while they are already the Champion, the game ends at the end of that night and that player wins. This clause prevails over rule 402.3 (rule 108.2).
+
 ### 405 The Day Info Card [m]
 **405.1** A logged-in player sees the Day Info Card floating at the top left of the board, showing an emoji for the day's moon phase (205.1), the Era number (402.1), the day number (203.1), and which rules are active because of the moon phase.
 
