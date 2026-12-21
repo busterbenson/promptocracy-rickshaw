@@ -518,7 +518,7 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **608.2** A living player standing on a Water tile (T3) cannot be bitten by hostile creatures (602.5): they don't like getting wet. A living player next to Charlie (C14) (602.2) cannot be bitten by hostile creatures (602.5): Charlie's snowy bulk scares them off.
 
-**608.3** Each night, a living player standing on a Water tile (T3) gets 15 points.
+**608.3** Each night, a living player standing on a Water tile (T3) gets 20 points.
 
 ### 609 Flowers for creatures [m]
 **609.1** A player next to a creature can give it a flower; a hostile creature eats the flower and loses 1 heart, and a neutral creature keeps it.
