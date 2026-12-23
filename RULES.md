@@ -591,7 +591,7 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **622.2** A fur is got on the day it comes to its holder, by a move (621.1), a give or a pass. It can be turned in on any later day, only by a living player, and the oldest fur they hold goes first. It can still be turned in all through the 5th day after, and a fur not turned in by the end of that day disappears that night. [interpreted: W21]
 
-**622.3** Each night, a living player who holds at least one Charlie's Snowy Fur (W21) gets 10 points. A fur counts if it is held as the night begins, even one that disappears that night (622.2).
+**622.3** Each night, a living player who holds at least one Charlie's Snowy Fur (W21) gets 15 points. A fur counts if it is held as the night begins, even one that disappears that night (622.2).
 
 ## 700. Making things
 
