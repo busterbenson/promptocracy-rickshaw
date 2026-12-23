@@ -3,11 +3,11 @@
 // 608.2 (P87): a living player next to Charlie (C14, the creature commission W3 made) (602.2) can't be bitten by a hostile creature either. While Charlie is
 // not in the catalog or not on the board, 608.2 protects nobody.
 // 608.2 (P91): a living player standing on a Water tile (T3) can't be bitten by a hostile creature either.
-// 608.3 (P101, P108, P114, P121, P127): each night, a living player standing on a Water tile (T3) gets 20 points.
+// 608.3 (P101, P108, P114, P121, P127, P135): each night, a living player standing on a Water tile (T3) gets 25 points.
 import { attr, defineRule, effects, entryMadeBy, refuse, structureAt } from "promptocracy/engine";
 
 /** Points a living player on a Water tile gets each night. @rule 608.3 */
-const WATER_POINTS = 20;
+const WATER_POINTS = 25;
 
 /** The attribute this rule defines (703.1): whether a structure is a refuge. A structure without it is not. */
 export const attributes = [
@@ -32,7 +32,7 @@ export default defineRule({
     }
     return null;
   },
-  /** Each night, every living player standing on a Water tile (T3) gets 20 points. @rule 608.3 */
+  /** Each night, every living player standing on a Water tile (T3) gets 25 points. @rule 608.3 */
   night(ctx) {
     return ctx.players
       .filter((p) => p.state === "living" && ctx.tiles?.get(p.x, p.y, p.z)?.entry === "T3")

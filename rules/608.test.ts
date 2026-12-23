@@ -111,15 +111,15 @@ test("608.2 (P91): ctx.mayBite runs it", () => {
   assert.equal(ctx.mayBite(blob, "out"), true);
 });
 
-// 608.3 (P101, P108, P114, P121, P127): each night, a living player on a Water tile (T3) gets 20 points.
+// 608.3 (P101, P108, P114, P121, P127, P135): each night, a living player on a Water tile (T3) gets 25 points.
 const wet = (o: any) => rule.night!(makeCtx({ day: 19, catalog: catalogW, structures: [], creatures: [], ...o }), { applied: [] } as any) as any[];
-const waterPts = (player: string) => ({ type: "points", player, delta: 20, reason: "standing on a Water tile (608.3)" });
-test("608.3 (P127): each night a living player standing on a Water tile gets 20 points, a valid effect", () => {
+const waterPts = (player: string) => ({ type: "points", player, delta: 25, reason: "standing on a Water tile (608.3)" });
+test("608.3 (P135): each night a living player standing on a Water tile gets 25 points, a valid effect", () => {
   const out = wet({ tiles: [{ x: 9, y: 10, z: 0, entry: "T3" }], players: [{ ref: "a", x: 9, y: 10, z: 0 }] });
   assert.deepEqual(out, [waterPts("a")]);
   assert.equal(validateEffect(out[0]), null);
 });
-test("608.3 (P127): every living player on Water gets 20 points; a player on another tile, next to Water or on a tile with no entry gets none", () => {
+test("608.3 (P135): every living player on Water gets 25 points; a player on another tile, next to Water or on a tile with no entry gets none", () => {
   const tiles = [{ x: 0, y: 0, z: 0, entry: "T3" }, { x: 5, y: 5, z: 0, entry: "T3" }, { x: 1, y: 0, z: 0, entry: "T1" }, { x: 2, y: 2, z: 0 }];
   const players = [{ ref: "a", x: 0, y: 0, z: 0 }, { ref: "b", x: 5, y: 5, z: 0 }, { ref: "c", x: 1, y: 0, z: 0 }, { ref: "e", x: 2, y: 2, z: 0 }];
   assert.deepEqual(wet({ tiles, players }), [waterPts("a"), waterPts("b")]);
