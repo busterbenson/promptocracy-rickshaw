@@ -16,6 +16,12 @@ test("404.5 (P130) is dormant: an Era won by the player who was already the Cham
   assert.equal((rule as any).night, undefined);
   assert.equal((rule as any).dayEnd, undefined);
 });
+test("404.6 (P134) is dormant: an Era won by the player who also won the Era just before it ends nothing yet and records no winner", () => {
+  const ctx = makeCtx({ players: [p("a"), p("b")], era: { era: 4, name: null, champion: "a", startedDay: 29 }, eraEnded: { era: 3, name: null, champion: "a", day: 28 } } as any);
+  assert.equal(rule.ending!(ctx, { died: [] }), null);
+  assert.equal((rule as any).night, undefined);
+  assert.equal((rule as any).dayEnd, undefined);
+});
 test("404: two or more living: the game goes on", () => {
   assert.equal(rule.ending!(makeCtx({ players: [p("a"), p("b"), p("c", "dead")] }), { died: ["c"] }), null);
 });
