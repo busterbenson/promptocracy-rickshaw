@@ -462,6 +462,11 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **535.2** The points are given right after that move, and a tile counts when it is in the shape the move charts (504.1), or in the wider square of a Flashlight its holder carries (520.1). [interpreted: P84] The game keeps no record of points given during the day, so the day's points come only with the player's first own move of the day, when that move charts a new tile. [interpreted: P84]
 
+### 536 Seasons [m]
+**536.1** Each Era has a season, spring, summer, fall or winter, picked at random from the day number the Era started on (402.1), so every day of that Era has the same one. The board is drawn with the look of that season, such as blossoms, green leaves, falling leaves or snow, and the season changes no points. A Flower (W4) can appear on the board (511.1) only in spring or summer, and none appears in fall or winter.
+
+**536.2** Rule 511 prevails over this clause (108.4), so the Flower of 511.1 still appears at the start of every day in every season, and in fall or winter this clause keeps a Flower (W4) from appearing on the board only in any other way. [interpreted: P138]
+
 ## 600. Hearts and creatures
 
 ### 601 Hearts [m]
