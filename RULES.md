@@ -598,6 +598,21 @@ that a move onto it would chart (rule 504.1) is already charted.
 
 **622.3** Each night, a living player who holds at least one Charlie's Snowy Fur (W21) gets 15 points. A fur counts if it is held as the night begins, even one that disappears that night (622.2).
 
+### 623 The Water Fairy [m]
+**623.1** Once in each Era the Water Fairy appears at night on a random unoccupied charted tile, and rule 611 does not pick her.
+
+**623.2** The Water Fairy is the creature W29 makes, and the night she is built she is placed as rule 701.5 says, which is her appearance in that Era. [interpreted: W29] After that she appears at night, when this rule acts, on the first night after an Era ends (402.3), on a charted tile picked at random that no piece, creature or structure is on, and none appears when no tile qualifies. [interpreted: W29] While she is on the board she stays where she is, and that counts as her appearance in that Era. [interpreted: W29]
+
+**623.3** It gives way to rule 611 where they conflict. [interpreted: W29] So when she is off the board and rule 611 picks her, she appears by that rule. [interpreted: W29]
+
+### 624 The Water of Rest [m]
+**624.1** A living player next to the Water Fairy (602.2) gets one Water of Rest, once in each Era.
+
+**624.2** The Water of Rest is the item W29 makes. [interpreted: W29] A player gets it right after their own move that ends next to the Water Fairy, and at night, when this rule acts, each player living then who stands next to her gets it; next to means on her level, 1 step away. [interpreted: W29] Once in each Era means no player gets more than one Water of Rest in each Era, whether or not they still hold it. [interpreted: W29]
+
+### 625 The Rest Calendar [m]
+**625.1** A living player holding the Water of Rest picks any 5 later days on the Rest Calendar, the picked days are fixed once confirmed and can't be changed, and at night on each picked day they get 5 points if living, whether or not they played; the jug is then used up.
+
 ## 700. Making things
 
 ### 701 The catalog [m]

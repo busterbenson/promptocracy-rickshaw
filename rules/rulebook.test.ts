@@ -31,7 +31,7 @@ test("the modules assemble: exactly one spawn rule and one order rule", () => {
   assert.deepEqual(rules.implementers("useItem"), [622]);
   assert.deepEqual(rules.implementers("nameItem"), [517]);
   assert.deepEqual(rules.implementers("writeSpell"), [518]);
-  assert.deepEqual(rules.implementers("night"), [206, 208, 401, 402, 509, 510, 511, 512, 515, 516, 517, 518, 521, 528, 529, 531, 533, 602, 603, 606, 608, 610, 611, 612, 613, 614, 620, 622, 706]);
+  assert.deepEqual(rules.implementers("night"), [206, 208, 401, 402, 509, 510, 511, 512, 515, 516, 517, 518, 521, 528, 529, 531, 533, 602, 603, 606, 608, 610, 611, 612, 613, 614, 620, 622, 623, 624, 706]);
   assert.deepEqual(rules.implementers("placement"), [510, 511, 515, 516, 529, 602, 607, 612]);
   assert.deepEqual(rules.implementers("creatureDrawing"), [607]);
   assert.deepEqual(rules.implementers("biteAllowed"), [516, 518, 521, 608, 615]);
@@ -243,7 +243,7 @@ test("repeals and closed gaps: 102 ends at 102.4 (sign-in), 504 has 504.1 to 504
 test("block 600 and rule 404: hearts, hostile creatures, death, Ghosts and the three endings, with the core edits for the dead (603.1, 202.5)", () => {
   const book = parseRulesMd(rulesMd);
   const flat = rulesMd.replace(/\s+/g, " ");
-  assert.deepEqual(book.rules.filter((r) => Math.floor(r.number / 100) === 6).map((r) => r.number), [601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615, 616, 617, 618, 620, 621, 622]);
+  assert.deepEqual(book.rules.filter((r) => Math.floor(r.number / 100) === 6).map((r) => r.number), [601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615, 616, 617, 618, 620, 621, 622, 623, 624, 625]);
   assert.ok(book.rules.some((r) => r.number === 404));
   for (const c of ["601.1", "601.2", "601.3", "601.4", "602.1", "602.2", "602.3", "602.4", "602.5", "602.6", "603.1", "603.2", "603.3", "603.4", "604.1", "604.2", "202.5", "404.1", "404.2", "404.3", "404.4"]) assert.ok(flat.includes(`**${c}**`), c);
   for (const [k, v] of [["hearts.start", 5], ["creatures.appear_steps", 4], ["creatures.bite", 1], ["death.ghost_days", 3]] as const) {

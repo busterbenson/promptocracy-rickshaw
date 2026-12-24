@@ -1350,5 +1350,64 @@
       "default": "8004d12feeb07e22d1d506bc18a833b40df23dad6f06fc6b5628d9b0f16d94d4",
       "scale": "tiny"
     }
+  },
+  {
+    "id": "C17",
+    "name": "Water Fairy",
+    "kind": "creature",
+    "attrs": {
+      "hearts": 3,
+      "temper": "neutral"
+    },
+    "flavor": {},
+    "art": {
+      "saved": [
+        {
+          "key": "a46c4b8059c1e839f771717550844568260c9416ed234d35298b6da6f5be088c",
+          "prompt": "A small winged fairy with shimmering blue wings, holding a large glowing jug of water."
+        }
+      ],
+      "default": "a46c4b8059c1e839f771717550844568260c9416ed234d35298b6da6f5be088c"
+    },
+    "madeBy": "W29",
+    "day": 30
+  },
+  {
+    "id": "I12",
+    "name": "Water of Rest",
+    "kind": "item",
+    "attrs": {},
+    "flavor": {
+      "size": "large jug"
+    },
+    "art": {
+      "saved": [
+        {
+          "key": "de8ee7d4485b92d41d52681ed809626a6d8b32c08a84f14cc92cf66862fb80c6",
+          "prompt": "A large clay jug brimming with softly glowing blue water."
+        }
+      ],
+      "default": "de8ee7d4485b92d41d52681ed809626a6d8b32c08a84f14cc92cf66862fb80c6"
+    },
+    "madeBy": "W29",
+    "day": 30
+  },
+  {
+    "id": "F5",
+    "name": "Rest Calendar",
+    "kind": "feature",
+    "attrs": {},
+    "flavor": {},
+    "art": {
+      "saved": [
+        {
+          "key": "49891f79f8720e26cd6124ff21a21313e95d5551f979b55d054d03bb34004858",
+          "prompt": "A wall calendar with exactly five days circled in blue and one small water droplet in the corner."
+        }
+      ],
+      "default": "49891f79f8720e26cd6124ff21a21313e95d5551f979b55d054d03bb34004858"
+    },
+    "madeBy": "W29",
+    "day": 30
   }
 ]
