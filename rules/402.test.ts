@@ -52,21 +52,21 @@ test("402.2: the points that win are the setting eras.points_to_win", () => {
   assert.deepEqual(end({ a: 45 }, [{ player: "a", delta: 10 }], set), []);
 });
 
-// 402.5 (P102, P112, P119, P131): each night, the Champion, if living, gets 50 points.
+// 402.5 (P102, P112, P119, P131, P142): each night, the Champion, if living, gets 80 points.
 const pl = (ref: string, state = "living") => ({ ref, x: 0, y: ref.length, z: 0, state, hearts: 3, deadDay: state === "living" ? null : 1, items: {} });
 const era = (champion: string | null) => ({ era: 2, name: null, champion, startedDay: 10 });
 const night = (o: any) => rule.night!(makeCtx({ day: 20, ...o }), { applied: [] } as any) as any[];
 
-test("402.5: a living Champion gets 50 points each night (P131)", () => {
+test("402.5: a living Champion gets 80 points each night (P142)", () => {
   const out = night({ players: [pl("a"), pl("bb")], era: era("a") });
-  assert.deepEqual(out, [{ type: "points", player: "a", delta: 50, reason: "the Champion" }]);
+  assert.deepEqual(out, [{ type: "points", player: "a", delta: 80, reason: "the Champion" }]);
   for (const e of out) assert.equal(validateEffect(e), null);
 });
-test("402.5: the text says 50 points (P131)", async () => {
+test("402.5: the text says 80 points (P142)", async () => {
   const { rulesMd } = await loadGame(import.meta.url);
   const flat = rulesMd.replace(/\s+/g, " ");
-  assert.ok(flat.includes("**402.5** Each night, the Champion, if living, gets 50 points."));
-  assert.ok(!flat.includes("**402.5** Each night, the Champion, if living, gets 30 points."));
+  assert.ok(flat.includes("**402.5** Each night, the Champion, if living, gets 80 points."));
+  assert.ok(!flat.includes("**402.5** Each night, the Champion, if living, gets 50 points."));
 });
 test("402.5: a Champion who is dead or a Ghost gets nothing", () => {
   assert.deepEqual(night({ players: [pl("a", "dead"), pl("bb")], era: era("a") }), []);
