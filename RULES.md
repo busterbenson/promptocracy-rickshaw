@@ -217,7 +217,7 @@ midnight in the old zone.
 ## 400. Points and winning
 
 ### 401 Points [m]
-**401.1** A player whose proposal passes and is applied gets 100 points when it is applied (rule 107).
+**401.1** A player whose proposal passes and is applied gets 150 points when it is applied (rule 107).
 
 **401.2** Once a day, a living player next to Charlie (C14) gets 50 points. Next to means 1 step away (602.2).
 

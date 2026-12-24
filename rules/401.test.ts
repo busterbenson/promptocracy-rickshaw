@@ -3,13 +3,13 @@ import assert from "node:assert/strict";
 import { makeCtx, validateEffect } from "promptocracy/engine/testing";
 import rule from "./401.ts";
 
-test("401.1 (P124): the proposer of an applied proposal gets 100 points", () => {
+test("401.1 (P141): the proposer of an applied proposal gets 150 points", () => {
   const out = rule.onEnacted!(makeCtx(), { number: 8, player: "p1" } as any) as any[];
-  assert.deepEqual(out, [{ type: "points", player: "p1", delta: 100, reason: "P8 was applied" }]);
+  assert.deepEqual(out, [{ type: "points", player: "p1", delta: 150, reason: "P8 was applied" }]);
   for (const e of out) assert.equal(validateEffect(e), null);
 });
 
-test("401.1 (P124): no longer 10, 15, 20, 30, 40, 50, 65 or 85 points", () => {
+test("401.1 (P141): no longer 10, 15, 20, 30, 40, 50, 65, 85 or 100 points", () => {
   const out = rule.onEnacted!(makeCtx(), { number: 92, player: "p2" } as any) as any[];
   assert.equal(out.length, 1);
   assert.notEqual(out[0].delta, 10);
@@ -20,8 +20,10 @@ test("401.1 (P124): no longer 10, 15, 20, 30, 40, 50, 65 or 85 points", () => {
   assert.notEqual(out[0].delta, 50);
   assert.notEqual(out[0].delta, 65);
   assert.notEqual(out[0].delta, 85);
-  assert.equal(out[0].delta, 100);
+  assert.notEqual(out[0].delta, 100);
+  assert.equal(out[0].delta, 150);
   assert.equal(out[0].player, "p2");
+  assert.equal(validateEffect(out[0]), null);
 });
 
 const charlie = { id: "C14", kind: "creature", name: "Charlie", madeBy: "W3", attrs: {} };
