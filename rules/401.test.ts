@@ -70,31 +70,27 @@ test("401.2: other creatures give nothing, and nothing without Charlie in the ca
   assert.deepEqual(charlieOnly({ players: [player("a", 1, 0)], creatures: [] }), []);
 });
 
-test("401.3 (P132): each night every living player gets 30 points; dead players and Ghosts get none", () => {
+test("401.3 (P143): each night every living player gets 40 points; dead players and Ghosts get none", () => {
   const out = night({ players: [player("a", 5, 5), player("d", 6, 6, "dead"), player("g", 7, 7, "ghost"), player("b", 9, 9)], creatures: [] });
   assert.deepEqual(out, [
-    { type: "points", player: "a", delta: 30, reason: "staying alive" },
-    { type: "points", player: "b", delta: 30, reason: "staying alive" },
+    { type: "points", player: "a", delta: 40, reason: "staying alive" },
+    { type: "points", player: "b", delta: 40, reason: "staying alive" },
   ]);
   for (const e of out) assert.equal(validateEffect(e), null);
 });
 
-test("401.3 (P132): no longer 3, 6, 10, 15 or 20 points for staying alive", () => {
+test("401.3 (P143): no longer 3, 6, 10, 15, 20 or 30 points for staying alive", () => {
   const out = night({ players: [player("a", 5, 5)], creatures: [] });
   assert.equal(out.length, 1);
-  assert.notEqual(out[0].delta, 3);
-  assert.notEqual(out[0].delta, 6);
-  assert.notEqual(out[0].delta, 10);
-  assert.notEqual(out[0].delta, 15);
-  assert.notEqual(out[0].delta, 20);
-  assert.equal(out[0].delta, 30);
+  for (const old of [3, 6, 10, 15, 20, 30]) assert.notEqual(out[0].delta, old);
+  assert.equal(out[0].delta, 40);
 });
 
 test("401.3: comes on top of 401.2's 50 points next to Charlie", () => {
   const out = night({ players: [player("a", 1, 0)], creatures: [at(0, 0)] });
   assert.deepEqual(out, [
     { type: "points", player: "a", delta: 50, reason: "next to Charlie" },
-    { type: "points", player: "a", delta: 30, reason: "staying alive" },
+    { type: "points", player: "a", delta: 40, reason: "staying alive" },
   ]);
   for (const e of out) assert.equal(validateEffect(e), null);
 });
