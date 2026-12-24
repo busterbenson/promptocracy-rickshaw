@@ -252,6 +252,8 @@ precedence over every other rule about winning. (Suber's rule 213.)
 
 **404.6** Back to back: when a player wins an Era (rule 402.3) and the same player also won the Era just before it, as the history of Eras' final scores shows (402.3), the game ends at the end of that night and that player wins: the game is marked ended, with that player recorded as its winner, as rule 404.1 says. This clause prevails over rule 402.3 (rule 108.2).
 
+**404.7** Endings carried out: the endings of this rule are carried out by code, built with its tests (rule 107.4) in the same step as this clause, so that they act at the end of each night, from the night this clause is applied, after the night decides the Era (rule 402.3). For Title defended (rule 404.5), the Champion is the one the game records as Champion when the night begins, before the night decides the Era. When an ending holds, the game is marked ended, with the ending, the day and the winning player when the ending names one, and play stops as rule 404.1 says. This clause prevails over rule 402.3 (rule 108.2). Passed as 404.6, it stands as 404.7 because P134 took 404.6 the night before; the endings it carries out are Title defended (404.5) and Back to back (404.6), each named by its title when the game is marked ended, and Back to back reads the winner of the Era just before from the Eras' final scores (402.3). [interpreted: P140]
+
 ### 405 The Day Info Card [m]
 **405.1** A logged-in player sees the Day Info Card floating at the top left of the board, showing an emoji for the day's moon phase (205.1), the Era number (402.1), the day number (203.1), and which rules are active because of the moon phase.
 
