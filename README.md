@@ -27,4 +27,4 @@ moderator's `day-N` tags count.
 
 ## Game 1 is over
 
-The game ended on 2026-12-25. What went well, what didn't, and what to change for the next game: [retrospective/game-1.md](retrospective/game-1.md).
+The game ended on 2026-12-25. What went well, what didn't, and what to change for the next game: [docs/retrospective-game-1.md](docs/retrospective-game-1.md).
