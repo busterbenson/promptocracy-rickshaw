@@ -24,3 +24,7 @@ The platform builds a game from its latest `day-N` tag: it fetches the tag, lint
 tag exists, nothing here changes how the live game plays. While the game is being set up (before day 1), a direct
 edit goes live with the next setup tag, `day-0.1`, `day-0.2` and so on; tags are never moved. From day 1 on, only the
 moderator's `day-N` tags count.
+
+## Game 1 is over
+
+The game ended on 2026-12-25. What went well, what didn't, and what to change for the next game: [retrospective/game-1.md](retrospective/game-1.md).
